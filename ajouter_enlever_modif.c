@@ -509,6 +509,7 @@ void enlever_arme(GtkWidget *appel, FenetrePerso * _perso)
          }
          gtk_widget_show_all(wid1);
          fenetre[1]=_perso->modif;
+         g_object_set_data(G_OBJECT(fenetre[1]->window),"perso",_perso);
          g_signal_connect (G_OBJECT (gtk_builder_get_object(fenetre[0]->builder,"valide")), "clicked", G_CALLBACK (callback_enlever_arme),fenetre);
          gtk_builder_connect_signals(fenetre[0]->builder,fenetre);
      }
@@ -551,6 +552,14 @@ void callback_enlever_arme(GtkWidget *appel, struct widgets ** fenetre)
          }
      }
      g_list_free(gl1);
+     FenetrePerso * _perso=(FenetrePerso *)g_object_get_data(G_OBJECT(fenetre[1]->window),"perso");
+     if (_perso!=NULL)
+     {
+        donne_arme_modif(_perso);
+     }
+     else
+     {
+     }
      ferme_glade(appel,fenetre[0]);
      wid=gtk_get_widget_by_name(GTK_CONTAINER(wid_perso),"arme_0");
      cl=gtk_combo_box_get_active(GTK_COMBO_BOX(wid));

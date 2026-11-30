@@ -1327,7 +1327,7 @@ void verif_armes_simplifie(FenetrePerso * _perso)
                 }
             }
             else /* c'est la seconde fois qu'on tombe sur cette arme : ce cas est conservé pour diminuer le temps de calcul */
-            { /* ça peut être valable si le personnage utilse l'arme avec deux niveaux de magie */
+            { /* ça peut être valable si le personnage utilise l'arme avec deux niveaux de magie */
                 sprintf(ch,"mag_arme_%hd",unefois[arme[nb_arme]]); /* le niveau de magie de l'autre arme */
                 mag1=gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(gtk_get_widget_by_name(GTK_CONTAINER(wid_util),ch)));
                 if (mag==mag1)
@@ -1782,6 +1782,7 @@ void verif_arme(FenetrePerso * _perso)
                     else
                     { /* ce n'est pas un petit groupe désectionné */
                     }
+                    donne_arme_modif(_perso);
                 }
                 gtk_widget_destroy(p_dialog);
                 break;
