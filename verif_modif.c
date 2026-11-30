@@ -1780,10 +1780,10 @@ void verif_arme(FenetrePerso * _perso)
                         enleve_ligne_arme(_perso->modif,i+1);
                     }
                     else
-                    { /* ce n'est pas un petit groupe désectionné */
+                    { /* ce n'est pas un petit groupe désélectionné */
                     }
-                    donne_arme_modif(_perso);
                 }
+                donne_arme_modif(_perso);
                 gtk_widget_destroy(p_dialog);
                 break;
         }
