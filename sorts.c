@@ -2145,7 +2145,7 @@ void affiche_sort_pretre(char * pantheon,char * dieu,GMarkupDomNode * ooo,unsign
         if (i>=0) /* c'est le bon panthéon */
         {
           j=dieu_entier(dieu,i);
-          if (j>=0 || compare_sans_casse(CLASSE[cl].nom,"Druide")==0) /* c'est le bon dieu ou n druide peut ne pas avoir de dieu */
+          if (j>=0 || compare_sans_casse(CLASSE[cl].nom,"Druide")==0) /* c'est le bon dieu ou un druide peut ne pas avoir de dieu */
           {
                 for (niveau=1; niveau<=3; niveau++)
                 {
@@ -2213,7 +2213,14 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
     unsigned long ecole_OK=0,ecole_=0;
 
 
-    node=nv_tableau_sort(ooo,niveau+1,"mago");
+    if (_perso->perso.aff_sort!=0)
+    {
+       node=nv_tableau_sort(ooo,niveau+1,"mago");
+    }
+    else
+    {
+       node=NULL; /* pas de tableau : on ne fera que remplir liste_mag/liste_su */
+    }
     for (k=0;_perso->perso.classe[k]>=0;k++)
     { /* parcours des classes */
         if (CLASSE[_perso->perso.classe[k]].add[ADD2].nom!=NULL)
@@ -2252,28 +2259,6 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                     }
                     else
                     {
-                         if ((_perso->perso.sort_su[niveau][j]==1 || _perso->perso.sort_su[niveau][j]==-1) && (ecole_&sortileges_mag[ADD2][niveau][i].sphere)!=0) /* 1 => lu, 2 => Pas compris, 3 pas lu */
-                         {	/* si le sort est entropique, alors le magicien est entropiste                                   ---                                                                                     ecole_ l'école est sitée 2 fois => spécialité */
-                              if (_perso->perso.sort_su[niveau][j]>0)
-                              {
-                                  insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,5);
-                              }
-                              else
-                              {
-                                  insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,15);
-                              }
-                         }
-                         else
-                         {
-                             if (_perso->perso.sort_su[niveau][j]>0)
-                             {
-                              insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,_perso->perso.sort_su[niveau][j]);
-                             }
-                             else
-                             {
-                              insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,10-_perso->perso.sort_su[niveau][j]);
-                             }
-                         }
                          if (_perso->perso.sort_su[niveau][j]==1 || _perso->perso.sort_su[niveau][j]==-1)
                          { /* page sue */
                            pages++;
@@ -2287,6 +2272,31 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                          }
                          else
                          { /* page non sue */
+                         }
+                         if (node!=NULL)
+                         {
+                             if ((_perso->perso.sort_su[niveau][j]==1 || _perso->perso.sort_su[niveau][j]==-1) && (ecole_&sortileges_mag[ADD2][niveau][i].sphere)!=0) /* 1 => lu, 2 => Pas compris, 3 pas lu */
+                             {	/* si le sort est entropique, alors le magicien est entropiste                                   ---                                                                                     ecole_ l'école est sitée 2 fois => spécialité */
+                                  if (_perso->perso.sort_su[niveau][j]>0)
+                                  {
+                                      insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,5);
+                                  }
+                                  else
+                                  {
+                                      insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,15);
+                                  }
+                             }
+                             else
+                             {
+                                 if (_perso->perso.sort_su[niveau][j]>0)
+                                 {
+                                  insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,_perso->perso.sort_su[niveau][j]);
+                                 }
+                                 else
+                                 {
+                                  insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,10-_perso->perso.sort_su[niveau][j]);
+                                 }
+                             }
                          }
                      }
                      for (;i<nb_sort_mag[ADD2][niveau];i++);  /* sortie de la boucle       */
@@ -2363,8 +2373,10 @@ void init_liste_mag()
     {
         g_free(liste_mag[i]);
         g_free(liste_mag_id[i]);
+        g_free(liste_su[i]);
         liste_mag[i]=NULL;
         liste_mag_id[i]=NULL;
+        liste_su[i]=NULL;
         sort_nb_sort_mag_connu[i]=0;
     }
 }
