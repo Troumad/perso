@@ -937,6 +937,9 @@ void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,
     unsigned char add_;
     so_add * nb_sorts=NULL;
     unsigned short tps_sort,tps_sort_total;
+    unsigned long spe;
+    unsigned long sphere_=0;
+    unsigned short ii;
 
     if ((version_ ==ADD1 && s_c->add[ADD].nom!=NULL) || s_c->add[ADD2].nom==NULL)
     {
@@ -954,6 +957,7 @@ void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,
         nb_sorts=NULL;
         metier=NULL;
     }
+    spe=s_c->add[add_].sort_mago_ecole_spe;
 
     if ((add_==ADD  && (s_c->add[ADD ].sort_clerc!=NULL || s_c->add[ADD].sort_druide!=NULL))
      || (add_==ADD2 &&  s_c->add[ADD2].sort_clerc!=NULL))
@@ -1530,6 +1534,7 @@ void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,
                                          xml_ajoute_fin_texte(node_lien_sorts);
                                          xml_ecrit_dernier_texte(node_lien_sorts," ; ");
                                     }
+
                                     tmp3_node=xml_ajoute_fin(node_lien_sorts,"text:a");
                                     xml_ajoute_fin_attribut(tmp3_node);
                                     xml_ecrit_dernier_attribut(tmp3_node,"xlink:type","simple");
@@ -1537,7 +1542,24 @@ void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,
                                     xml_ecrit_dernier_attribut(tmp3_node,"xlink:href",aff);
                                     tmp3_node=xml_ajoute_fin(tmp3_node,"text:span");
                                     xml_ajoute_fin_attribut(tmp3_node);
-                                    xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T0");
+                                    for (ii=0;ii<nb_sort_mag[ADD2][k-1];ii++)
+                                    {
+                                        if (sortileges_mag[ADD2][k-1][ii].clef==liste_mag_id[k-1][m])
+                                        {
+                                            sphere_=sortileges_mag[ADD2][k-1][ii].sphere;
+                                        }
+                                        else
+                                        {
+                                        }
+                                    }
+                                    if ((spe & sphere_)!=0)
+                                    {
+                                        xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T8"); /* fond vert */
+                                    }
+                                    else
+                                    {
+                                        xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T0");
+                                    }
                                     xml_ajoute_fin_texte(tmp3_node);
                                     xml_ecrit_dernier_texte(tmp3_node,liste_mag[k-1][m]);
                                 }

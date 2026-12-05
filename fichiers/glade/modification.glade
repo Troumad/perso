@@ -2165,6 +2165,27 @@ d'éventuels doublons.</property>
                             <property name="position">1</property>
                           </packing>
                         </child>
+                        <child>
+                          <object class="GtkLabel" id="feuille_sort">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="label" translatable="yes">---------------</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="aff_sort">
+                            <property name="label" translatable="yes">Impression de la liste de sorts complète</property>
+                            <property name="visible">True</property>
+                            <property name="can-focus">True</property>
+                            <property name="draw-indicator">True</property>
+                            <signal name="toggled" handler="modif_aff_sort" swapped="no"/>
+                          </object>
+                          <packing>
+                            <property name="expand">False</property>
+                            <property name="fill">False</property>
+                            <property name="position">6</property>
+                          </packing>
+                        </child>
                       </object>
                       <packing>
                         <property name="expand">False</property>

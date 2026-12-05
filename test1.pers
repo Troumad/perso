@@ -1,0 +1,162 @@
+<document type="perso">
+ <caracteristique>
+  <c name="force">14</c>
+  <c name="intelligence">13</c>
+  <c name="sagesse">11</c>
+  <c name="dexterite">9</c>
+  <c name="constitution">13</c>
+  <c name="charisme">9</c>
+  <c name="beaute">10</c>
+  <c name="humour">13</c>
+  <c name="pourcentage">00</c>
+ </caracteristique>
+ <race>Humain</race>
+ <sexe>Masculin</sexe>
+ <version>ADD2</version>
+ <profession>
+ <p niv="1" xp="0">Barbare</p>
+ </profession>
+ <armure>
+  <armure1 mag='0' ac='10'>Aucune</armure1>
+  <armure2 mag='0' ac='10'>Aucune</armure2>
+ </armure>
+ <save spmp='14' sbb='16' spp='15' ssor='17' ssoo='17' />
+ <armes>
+  <arme niv='1' num='0' taco='20' degat='0' mag='0' autre_t='0' autre_d='0'>arbalète de poing</arme>
+  <arme niv='1' num='11' taco='20' degat='0' mag='0' autre_t='0' autre_d='0'>Carreau lourd</arme>
+  <arme niv='1' num='23' taco='20' degat='0' mag='0' autre_t='0' autre_d='0'>Lance de fantassin lancé</arme>
+ </armes>
+ <pdv>
+  <pdv_n niv='1'>5</pdv_n>
+ </pdv>
+ <competence>
+ </competence>
+ <voleur>
+  <vol name='pickpoket'>0</vol>
+  <vol name='crochetage'>0</vol>
+  <vol name='reperage'>0</vol>
+  <vol name='dpl_sil'>0</vol>
+  <vol name='dis_ombre'>0</vol>
+  <vol name='ecoute_porte'>0</vol>
+  <vol name='escalade'>60</vol>
+  <vol name='lecture'>15</vol>
+  <vol name='marcher_corde_raide'>0</vol>
+  <vol name='saut_perche'>0</vol>
+  <vol name='saut_hauteur'>1</vol>
+  <vol name='saut_longueur_sans_elan'>3</vol>
+  <vol name='saut_longueur_elan'>2</vol>
+  <vol name='man_acrobat_attaque'>0</vol>
+  <vol name='man_acrobat_evasion'>0</vol>
+  <vol name='man_acrobat_chute'>0</vol>
+  <vol name='Pickpocket'>1</vol>
+ </voleur>
+ <pantheon>
+  <dieu>  Aucun</dieu>
+ Général
+ </pantheon>
+ <com>
+
+ </com>
+ <taille>0</taille>
+ <poids>0</poids>
+ <nom>
+  <perso>  </perso>
+  <joueur>  </joueur>
+ </nom>
+ <couleur>
+  <cheveux></cheveux>
+  <peau></peau>
+  <yeux></yeux>
+ </couleur>
+ <classoc></classoc>
+ <age>0 ans</age>
+ <alignement>NN</alignement>
+ <cap>n</cap>
+ <affichage_sorts><aff_sort>1</aff_sort></affichage_sorts>
+ <origines>
+  <version>1</version>
+  <add1>
+   <ori>1</ori>
+   <ori>ind</ori>
+   <ori>arc</ori>
+  </add1>
+  <add2>
+   <ori>2</ori>
+   <ori>arc</ori>
+   <ori>grey</ori>
+   <ori>Gyb</ori>
+   <ori>CoD</ori>
+   <ori>Drac</ori>
+   <ori>perso</ori>
+   <ori>Drag</ori>
+   <ori>Drow</ori>
+   <ori>Dun</ori>
+   <ori>LoD</ori>
+   <ori>MoT</ori>
+   <ori>Bard</ori>
+   <ori>mag</ori>
+   <ori>Orien</ori>
+   <ori>Arab</ori>
+   <ori>Raven</ori>
+   <ori>RO</ori>
+   <ori>Sotl</ori>
+   <ori>Shair</ori>
+   <ori>MS</ori>
+   <ori>magie</ori>
+   <ori>TSR</ori>
+   <ori>Under</ori>
+   <ori>R_Inc</ori>
+   <ori>MeL</ori>
+   <ori>prretre</ori>
+   <ori>D_Monstres</ori>
+   <ori>psi</ori>
+   <ori>nain</ori>
+   <ori>gnome</ori>
+   <ori>ind</ori>
+   <ori>bar</ori>
+   <ori>humanoide</ori>
+   <ori>elfe</ori>
+   <ori>necro</ori>
+   <ori>u_mag</ori>
+   <ori>chrono</ori>
+   <ori>Wiz_S_Comp_IV</ori>
+   <ori>V_Rich_Lich</ori>
+   <ori>TSB</ori>
+   <ori>Vale_M</ori>
+   <ori>Cult_Drag</ori>
+   <ori>D_Red_W</ori>
+   <ori>Aven_RO</ori>
+   <ori>Old_E</ori>
+   <ori>Spe_Bou</ori>
+   <ori>P_f_Mage</ori>
+   <ori>Ruine_Mont</ori>
+   <ori>Volo_Mag</ori>
+   <ori>Magister</ori>
+   <ori>CoSplendors</ori>
+   <ori>R_Myth_Dra</ori>
+   <ori>7sœurs</ori>
+   <ori>Anaur</ori>
+   <ori>Menzo</ori>
+   <ori>Pire_Fall_Star</ori>
+   <ori>Cata_Soir_E</ori>
+   <ori>Sea_Fall_Star</ori>
+   <ori>TshSo</ori>
+   <ori>Hal_Hi_Ki</ori>
+   <ori>Wy_Throne</ori>
+   <ori>F_Myth_Dra</ori>
+   <ori>Elf_Etern_Ren</ori>
+   <ori>P_Ravens_Bl</ori>
+   <ori>Pow_Pant</ori>
+   <ori>Sec_Spiderhau</ori>
+   <ori>Rel_Avartar</ori>
+   <ori>R_Chat_Zhen</ori>
+   <ori>Cor_Emp_Elf</ori>
+   <ori>Un_Mon_T_III</ori>
+   <ori>Bald_Gate</ori>
+   <ori>Hall_Heros</ori>
+   <ori>DS_Base</ori>
+   <ori>rodeur</ori>
+   <ori>druide</ori>
+  </add2>
+ </origines>
+</document>

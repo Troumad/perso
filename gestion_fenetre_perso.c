@@ -970,6 +970,7 @@ void init_perso(perso * pers)
             pers->origine[j][i]=1; /* par défaut, on active toutes les origines */
         }
     }
+    pers->aff_sort=0;
 }
 
 static gboolean libere_final_fenetre(gpointer data)

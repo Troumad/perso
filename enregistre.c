@@ -3120,7 +3120,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                              {
                                  ecrit_ch(fichier,TALENTS_PSI[j][k][l].nom);
                                  l=0;
-                                 k=2; /* onaccélère la sortie */
+                                 k=2; /* on accélère la sortie */
                                  j=NB_DISCIPLINE_PSI;
                              }
                              else
@@ -3137,6 +3137,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
          { /* perso sans pouvoir psi */
          }
          g_fprintf(fichier," <cap>%c</cap>\n",_perso->perso.cap);
+         g_fprintf(fichier," <aff_sort>%d</aff_sort>\n",(int)_perso->perso.aff_sort);
          g_fprintf(fichier," <origines>\n  <version>%hd</version>\n",_perso->perso.ori_add1_add2);
          for(i=0;i<2;i++)
          {

@@ -481,6 +481,7 @@ typedef struct
     char cap;
     char ** origine;
     char ori_add1_add2;
+    char aff_sort; /* impression de la liste de sorts complète */
 } perso;
 
 struct _FenetrePerso
@@ -876,6 +877,7 @@ void modif_voleur(GtkWidget *appel, FenetrePerso * _perso);
 void modif_active(GtkWidget *appel, FenetrePerso * _perso);
 void modif_psi(GtkWidget *appel, FenetrePerso * _perso);
 void modif_origine(GtkWidget *appel, FenetrePerso * _perso);
+void modif_aff_sort(GtkWidget *appel, FenetrePerso * _perso);
 void simplifier_arme(GtkWidget *appel, FenetrePerso * _perso);
 GtkComboBox * creation_combo_armure(void);
 GtkComboBox * creation_combo_race(void);
