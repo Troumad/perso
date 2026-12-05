@@ -606,7 +606,7 @@ void feuille_groupe(FenetrePerso * fenetre)
                                                     }
                                                 }
                                             }
-                                            aff_nb_sort(node->fils+node->nb_fils-3,CLASSE+num_classe,&clerc,&mag,sage,inte,k,version_);
+                                            aff_nb_sort(node->fils+node->nb_fils-3,CLASSE+num_classe,&clerc,&mag,sage,inte,k,version_,0);
                                             k=tmp_node->fils[i].nb_att; /* sortie de la boucle : on a trouvé le niveau */
                                         }
                                     }

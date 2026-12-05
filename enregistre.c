@@ -1167,7 +1167,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                             }
                         }
                     }
-                    aff_nb_sort(g_markup_dom_nom (ooo,"section_sorts","name"),_classe+classe[i],&clerc,&mag,caract[SAGESSE],caract[INTELLIGENCE],niv_cl[i],_version);
+                    aff_nb_sort(g_markup_dom_nom (ooo,"section_sorts","name"),_classe+classe[i],&clerc,&mag,caract[SAGESSE],caract[INTELLIGENCE],niv_cl[i],_version,_perso->perso.aff_choix_sort);
                     bt=max(bt,bt_tmp); /* backstab */
                     /* CALCUL DE VADE-RETRO */
                     if (((_classe[classe[i]].add[ADD2].nom==NULL || _version==ADD1) && _classe[classe[i]].add[ADD].vade_retro!=NON) || ((_classe[classe[i]].add[ADD].nom==NULL || _version==ADD2) && _classe[classe[i]].add[ADD2].vade_retro!=NON))

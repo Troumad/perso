@@ -741,7 +741,7 @@ void ecrit_xml(FILE * sortie, char * ch); /* prise en compte des caract√®res sp√
 
 /* sorts.c */
 void lire_sorts(char * ici);
-void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,signed short * mag,signed short sage,signed short inte,unsigned short niv,signed short version_);
+void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,signed short * mag,signed short sage,signed short inte,unsigned short niv,signed short version, char aff_choix_sort);
 void affiche_sort_pretre(char * pantheon,char * dieu,GMarkupDomNode * ooo,unsigned short _cl,char ** origine, char aff_sort);
 
 #define DISCIPLINE_PSI donne_discipline_psi()

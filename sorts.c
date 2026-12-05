@@ -928,7 +928,7 @@ struct_psi *** lire_struct_psi(char *fichier)
      return talents_psi;
 }
 
-void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,signed short * mag,signed short sage,signed short inte,unsigned short niv,signed short version_)
+void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,signed short * mag,signed short sage,signed short inte,unsigned short niv,signed short version_, char aff_choix_sort)
 {
     GMarkupDomNode * tmp1_node=NULL,* tmp2_node=NULL,* tmp3_node=NULL,* tmp4_node=NULL,* tmp5_node=NULL, *node_lien_sorts=NULL;
     gint tmp_sort=0,max_sort=0;
@@ -1107,93 +1107,109 @@ void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,
             if (g_markup_dom_nom (node->parent,"formulaire_perso","name")!=NULL)  /* if : ne pas le faire pour le groupe */
             for (l=0;l<max_sort;l++)
             {
-                tmp2_node=ajoute_node(g_markup_dom_nom(node,"clerc","name")->parent,2+l,"table:table-row");
-                sprintf(aff,"sort n°%hd",l+1);
-                tmp3_node=xml_ajoute_fin(tmp2_node,"table:table-cell");
-                xml_ajoute_fin(tmp3_node,"text:p");
-                xml_ecrit_dernier_texte(tmp3_node->fils,aff);
-                xml_ajoute_fin_attribut(tmp3_node->fils);
-                xml_ecrit_dernier_attribut(tmp3_node->fils,"text:style-name","P15");
-                xml_ajoute_fin_attribut(tmp3_node); /* rajouter un élément attribut */
-                xml_ecrit_dernier_attribut(tmp3_node,"table:style-name","Tableau3.A2"); /* remplace le dernier attribut */
+                if (aff_choix_sort!=0)
+                {
+                    tmp2_node=ajoute_node(g_markup_dom_nom(node,"clerc","name")->parent,2+l,"table:table-row");
+                    sprintf(aff,"sort n°%hd",l+1);
+                    tmp3_node=xml_ajoute_fin(tmp2_node,"table:table-cell");
+                    xml_ajoute_fin(tmp3_node,"text:p");
+                    xml_ecrit_dernier_texte(tmp3_node->fils,aff);
+                    xml_ajoute_fin_attribut(tmp3_node->fils);
+                    xml_ecrit_dernier_attribut(tmp3_node->fils,"text:style-name","P15");
+                    xml_ajoute_fin_attribut(tmp3_node); /* rajouter un élément attribut */
+                    xml_ecrit_dernier_attribut(tmp3_node,"table:style-name","Tableau3.A2"); /* remplace le dernier attribut */
+                }
                 for (k=1;k<7;k++)
                 {
-                    tmp3_node=xml_ajoute_fin(tmp2_node,"table:table-cell");
-                    xml_ajoute_fin_attribut(tmp3_node); /* rajouter un élément attribut */
-                    if (k>j)
+                    if (aff_choix_sort!=0)
                     {
-                        tmp_sort=0;
-                    }
-                    else if ((k<5 || sage>17 || (sage==17 && k==5)) && ((add_==ADD1 && (s_c->add[ADD].bonus_clerc=='b' || s_c->add[ADD].bonus_druide=='b') )|| (add_==ADD2 && s_c->add[ADD2].bonus_clerc=='b')))
-                    { /* l => k */
-                        tmp_sort=nb_sorts->nb[i][k];
-                        if (tmp_sort==0 || tabl_sagesse[sage-1][k][0]==0)
-                        { /* pas de bonus si pas de sorts */
+                        tmp3_node=xml_ajoute_fin(tmp2_node,"table:table-cell");
+                        xml_ajoute_fin_attribut(tmp3_node); /* rajouter un élément attribut */
+                        if (k>j)
+                        {
+                            tmp_sort=0;
+                        }
+                        else if ((k<5 || sage>17 || (sage==17 && k==5)) && ((add_==ADD1 && (s_c->add[ADD].bonus_clerc=='b' || s_c->add[ADD].bonus_druide=='b') )|| (add_==ADD2 && s_c->add[ADD2].bonus_clerc=='b')))
+                        { /* l => k */
+                            tmp_sort=nb_sorts->nb[i][k];
+                            if (tmp_sort==0 || tabl_sagesse[sage-1][k][0]==0)
+                            { /* pas de bonus si pas de sorts */
+                            }
+                            else
+                            {
+                                tmp_sort=tmp_sort+tabl_sagesse[sage-1][k][0]-'0';
+                            }
                         }
                         else
                         {
-                            tmp_sort=tmp_sort+tabl_sagesse[sage-1][k][0]-'0';
+                            tmp_sort=nb_sorts->nb[i][k];
+                        }
+                    }
+                    if (l>=tmp_sort)
+                    {
+                        if (aff_choix_sort!=0)
+                        {
+                            xml_ecrit_dernier_attribut(tmp3_node,"table:style-name","Tableau1.VD21.n"); /* remplace le dernier attribut */
                         }
                     }
                     else
-                    {
-                        tmp_sort=nb_sorts->nb[i][k];
-                    }
-
-                    if (l>=tmp_sort)
-                    {
-                        xml_ecrit_dernier_attribut(tmp3_node,"table:style-name","Tableau1.VD21.n"); /* remplace le dernier attribut */
-                    }
-                    else
                     { /* il faut inscrire le sort mémorisé pour la journée */
-                        xml_ecrit_dernier_attribut(tmp3_node,"table:style-name","Tableau1.VD21"); /* remplace le dernier attribut */
-                        tmp3_node=xml_ajoute_fin(tmp3_node,"text:p");
+                        if (aff_choix_sort!=0)
+                        {
+                            xml_ecrit_dernier_attribut(tmp3_node,"table:style-name","Tableau1.VD21"); /* remplace le dernier attribut */
+                            tmp3_node=xml_ajoute_fin(tmp3_node,"text:p");
+                        }
                         //if (sort_nb_sort_clerc_connu[k-1]!=0)
                         if (tmp_sort!=0)
                         {
-                            tmp4_node=xml_ajoute_fin(tmp3_node,"draw:control");
+                            if (aff_choix_sort!=0)
+                            {
+                                tmp4_node=xml_ajoute_fin(tmp3_node,"draw:control");
 
-                            xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
-                            xml_ecrit_dernier_attribut(tmp4_node,"text:anchor-type","as-char");
-                            xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
-                            xml_ecrit_dernier_attribut(tmp4_node,"draw:z-index","5");
+                                xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
+                                xml_ecrit_dernier_attribut(tmp4_node,"text:anchor-type","as-char");
+                                xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
+                                xml_ecrit_dernier_attribut(tmp4_node,"draw:z-index","5");
 
-                            xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
-                            xml_ecrit_dernier_attribut(tmp4_node,"draw:name","Forme1");
-                            xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
-                            xml_ecrit_dernier_attribut(tmp4_node,"draw:style-name","gr2");
-                            xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
-                            xml_ecrit_dernier_attribut(tmp4_node,"draw:text-style-name","P41");
-                            xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
-                            xml_ecrit_dernier_attribut(tmp4_node,"svg:width","2.5cm");
-                            xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
-                            xml_ecrit_dernier_attribut(tmp4_node,"svg:height","0.4cm");
-                            xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
-                            sprintf(aff,"control_%hd",nb_forme);
-                            nb_forme++;
-                            xml_ecrit_dernier_attribut(tmp4_node,"draw:control",aff);
-                            xml_ajoute_fin(tmp3_node,"text:s");
+                                xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
+                                xml_ecrit_dernier_attribut(tmp4_node,"draw:name","Forme1");
+                                xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
+                                xml_ecrit_dernier_attribut(tmp4_node,"draw:style-name","gr2");
+                                xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
+                                xml_ecrit_dernier_attribut(tmp4_node,"draw:text-style-name","P41");
+                                xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
+                                xml_ecrit_dernier_attribut(tmp4_node,"svg:width","2.5cm");
+                                xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
+                                xml_ecrit_dernier_attribut(tmp4_node,"svg:height","0.4cm");
+                                xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
+                                sprintf(aff,"control_%hd",nb_forme);
+                                nb_forme++;
+                                xml_ecrit_dernier_attribut(tmp4_node,"draw:control",aff);
+                                xml_ajoute_fin(tmp3_node,"text:s");
 
-                            /* faire la liste de sort pour le niveau k, la ligne l */
-                            tmp3_node=g_markup_dom_nom (node->parent,"formulaire_perso","name");
+                                /* faire la liste de sort pour le niveau k, la ligne l */
+                                tmp3_node=g_markup_dom_nom (node->parent,"formulaire_perso","name");
+                            }
                             node_lien_sorts=g_markup_dom_nom(node,"suppr_clerc0","name");
                             if (tmp3_node!=NULL)
                             {
-                                tmp4_node=xml_ajoute_fin(tmp3_node,"form:form");
-                                copie_node(tmp4_node,tmp3_node->fils);
-                                xml_ecrit_attribut(tmp4_node,"form:name",aff);
-                                tmp5_node=g_markup_dom_node(tmp4_node,"form:listbox");
-                                xml_ajoute_fin_attribut(tmp5_node); /* rajouter un élément attribut */
-                                xml_ecrit_dernier_attribut(tmp5_node,"xml:id",aff);
-                                xml_ajoute_fin_attribut(tmp5_node); /* rajouter un élément attribut */
-                                xml_ecrit_dernier_attribut(tmp5_node,"form:id",aff);
-                                //xml_ajoute_fin_attribut(tmp5_node); /* rajouter un élément attribut */
-                                sprintf(aff,"scontrol_%hd",nb_forme-1);
-                                xml_ecrit_attribut(tmp5_node,"form:name",aff);
-        /*					<form:listbox form:name="Zone de liste 1" form:control-implementation="ooo:com.sun.star.form.component.ListBox" xml:id="control1" form:id="control1" form:dropdown="true" form:printable="true" form:size="10" form:bound-column="1"> */
-                                tmp5_node=g_markup_dom_node(tmp4_node,"form:listbox");
-                                /* variable disponible : m */
-
+                                if (aff_choix_sort!=0)
+                                {
+                                    tmp4_node=xml_ajoute_fin(tmp3_node,"form:form");
+                                    copie_node(tmp4_node,tmp3_node->fils);
+                                    xml_ecrit_attribut(tmp4_node,"form:name",aff);
+                                    tmp5_node=g_markup_dom_node(tmp4_node,"form:listbox");
+                                    xml_ajoute_fin_attribut(tmp5_node); /* rajouter un élément attribut */
+                                    xml_ecrit_dernier_attribut(tmp5_node,"xml:id",aff);
+                                    xml_ajoute_fin_attribut(tmp5_node); /* rajouter un élément attribut */
+                                    xml_ecrit_dernier_attribut(tmp5_node,"form:id",aff);
+                                    //xml_ajoute_fin_attribut(tmp5_node); /* rajouter un élément attribut */
+                                    sprintf(aff,"scontrol_%hd",nb_forme-1);
+                                    xml_ecrit_attribut(tmp5_node,"form:name",aff);
+            /*					<form:listbox form:name="Zone de liste 1" form:control-implementation="ooo:com.sun.star.form.component.ListBox" xml:id="control1" form:id="control1" form:dropdown="true" form:printable="true" form:size="10" form:bound-column="1"> */
+                                    tmp5_node=g_markup_dom_node(tmp4_node,"form:listbox");
+                                    /* variable disponible : m */
+                                }
                                 if (l==0)
                                 {
                                     sprintf(aff,"Niveau %hd : ",k);
@@ -1206,9 +1222,12 @@ void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,
                                 }
                                 for(m=0;m<sort_nb_sort_clerc_connu[k-1];m++)
                                 {
-                                    tmp4_node=xml_ajoute_fin(tmp5_node,"form:option");
-                                    xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
-                                    xml_ecrit_dernier_attribut(tmp4_node,"form:label",liste_clerc[k-1][m]);
+                                    if (aff_choix_sort!=0)
+                                    {
+                                        tmp4_node=xml_ajoute_fin(tmp5_node,"form:option");
+                                        xml_ajoute_fin_attribut(tmp4_node); /* rajouter un élément attribut */
+                                        xml_ecrit_dernier_attribut(tmp4_node,"form:label",liste_clerc[k-1][m]);
+                                    }
                                     if (l==0)
                                     {
                                         if (m!=0)
