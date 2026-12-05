@@ -2278,9 +2278,6 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
             xml_ajoute_fin_texte(tmp3_node);
             xml_ecrit_dernier_texte(tmp3_node,"Étudié et pas compris");
         }
-        node_lien_sorts=g_markup_dom_node(ooo,"office:text");
-        xml_ajoute_fin(node_lien_sorts,"text:p");
-        node_lien_sorts=node_lien_sorts->fils+node_lien_sorts->nb_fils-1; /* nouveau paragraphe, fin de document */
         premier_du_niveau=1; /* pour le séparateur " ; " */
     }
     for (k=0;_perso->perso.classe[k]>=0;k++)
@@ -2327,6 +2324,9 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                             {
                                 if (premier_du_niveau)
                                 {
+                                    node_lien_sorts=g_markup_dom_node(ooo,"office:text");
+                                    xml_ajoute_fin(node_lien_sorts,"text:p");
+                                    node_lien_sorts=node_lien_sorts->fils+node_lien_sorts->nb_fils-1; /* paragraphe créé seulement s'il y a un sort à écrire */
                                     tmp3_node=xml_ajoute_fin(node_lien_sorts,"text:span");
                                     xml_ajoute_fin_attribut(tmp3_node);
                                     xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T13");
@@ -2404,6 +2404,9 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                             {
                                 if (premier_du_niveau)
                                 {
+                                    node_lien_sorts=g_markup_dom_node(ooo,"office:text");
+                                    xml_ajoute_fin(node_lien_sorts,"text:p");
+                                    node_lien_sorts=node_lien_sorts->fils+node_lien_sorts->nb_fils-1; /* paragraphe créé seulement s'il y a un sort à écrire */
                                     tmp3_node=xml_ajoute_fin(node_lien_sorts,"text:span");
                                     xml_ajoute_fin_attribut(tmp3_node);
                                     xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T13");
@@ -2431,7 +2434,8 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                                 else
                                 {
                                     xml_ecrit_dernier_attribut(tmp3_node,"text:style-name",(_perso->perso.sort_su[niveau][j]<0)?"T0u":"T0"); /* non regardé = normal */
-                                }                               xml_ajoute_fin_texte(tmp3_node);
+                                }
+                                xml_ajoute_fin_texte(tmp3_node);
                                 xml_ecrit_dernier_texte(tmp3_node,sortileges_mag[ADD2][niveau][i].nom);
                             }
                             else
