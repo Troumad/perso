@@ -97,6 +97,7 @@
  <alignement>NN</alignement>
  <cap>n</cap>
  <aff_sort>0</aff_sort>
+ <aff_choix_sort>0</aff_choix_sort>
  <origines>
   <version>1</version>
   <add1>

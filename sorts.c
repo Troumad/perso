@@ -1454,8 +1454,8 @@ void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,
             tmp3_node=xml_ajoute_fin(tmp2_node,"table:table-cell");
             xml_ajoute_fin(tmp3_node,"text:p");
             xml_ecrit_dernier_texte(tmp3_node->fils,aff);
-                xml_ajoute_fin_attribut(tmp3_node->fils);
-                xml_ecrit_dernier_attribut(tmp3_node->fils,"text:style-name","P15");
+            xml_ajoute_fin_attribut(tmp3_node->fils);
+            xml_ecrit_dernier_attribut(tmp3_node->fils,"text:style-name","P15");
             xml_ajoute_fin_attribut(tmp3_node); /* rajouter un élément attribut */
             xml_ecrit_dernier_attribut(tmp3_node,"table:style-name","Tableau3.A2"); /* remplace le dernier attribut */
             for (k=1;k<9;k++)

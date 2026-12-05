@@ -492,6 +492,7 @@ void init_fichier_modif(GtkWidget *appel, FenetrePerso * _perso)
         wid=gtk_get_widget_by_name(GTK_CONTAINER(wid_util),"mag_armure2");
         gtk_spin_button_set_value(GTK_SPIN_BUTTON(wid),_perso->perso.mag_armure2);
         gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(gtk_builder_get_object(_perso->modif->builder,"aff_sort")), _perso->perso.aff_sort!=0);
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(gtk_builder_get_object(_perso->modif->builder,"aff_choix_sort")), _perso->perso.aff_choix_sort!=0);
         if (_perso->perso.cap!='o')
         {
             wid=GTK_WIDGET(gtk_builder_get_object(_perso->modif->builder,"Vit/Long"));
@@ -1335,6 +1336,15 @@ void valid_fichier_modif(GtkWidget *appel, FenetrePerso * _perso)
         {
             _perso->perso.aff_sort=0;
         }
+        wid=GTK_WIDGET(gtk_builder_get_object(_perso->modif->builder,"aff_choix_sort"));
+        if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(wid)))
+        {
+            _perso->perso.aff_choix_sort=1;
+        }
+        else
+        {
+            _perso->perso.aff_choix_sort=0;
+        }
 
         /* les armures */
         wid_util=GTK_WIDGET(gtk_builder_get_object(_perso->modif->builder,"b_droite_2"));
@@ -1540,6 +1550,7 @@ void valid_fichier_modif(GtkWidget *appel, FenetrePerso * _perso)
 }
 
 /* modif_aff_sort mémoriser la gestion de l'affichage des sorts */
+/* modif_aff_choix sort affichage liste pour choix des sorts    */
 /* modif_perso_mag_niv afficher un autre niveau                 */
 /* modif_perso_mag : ouverture du premier niveau                */
 /* init_mag : mettre ce qui est mémorisé au niveau affiché      */
@@ -1547,6 +1558,20 @@ void valid_fichier_modif(GtkWidget *appel, FenetrePerso * _perso)
 /* void valid_perso_mag : enregistrer les modif d'un niveau     */
 
 void modif_aff_sort(GtkWidget *appel, FenetrePerso * _perso)
+{
+    if (drap==1)
+    {
+        drap=0;
+        _perso->d_m=1;
+        drap=1;
+    }
+    else
+    {
+    }
+    (void)appel;
+}
+
+void modif_aff_choix_sort(GtkWidget *appel, FenetrePerso * _perso)
 {
     if (drap==1)
     {

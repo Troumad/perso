@@ -971,6 +971,7 @@ void init_perso(perso * pers)
         }
     }
     pers->aff_sort=0;
+    pers->aff_choix_sort=0;
 }
 
 static gboolean libere_final_fenetre(gpointer data)

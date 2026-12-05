@@ -3140,7 +3140,8 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
          { /* perso sans pouvoir psi */
          }
          g_fprintf(fichier," <cap>%c</cap>\n",_perso->perso.cap);
-         g_fprintf(fichier," <aff_sort>%d</aff_sort>\n",_perso->perso.aff_sort);
+         g_fprintf(fichier," <aff_sort>%hhd</aff_sort>\n",_perso->perso.aff_sort);
+         g_fprintf(fichier," <aff_choix_sort>%hhd</aff_choix_sort>\n",_perso->perso.aff_choix_sort);
          g_fprintf(fichier," <origines>\n  <version>%hd</version>\n",_perso->perso.ori_add1_add2);
          for(i=0;i<2;i++)
          {

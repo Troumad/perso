@@ -366,6 +366,15 @@ FenetrePerso * ouvre_perso(char * _nom)
                                 { /* ancien .pers sans la balise : désactivé */
                                     _perso->perso.aff_sort=0;
                                 }
+                                noded=g_markup_dom_node(nodeo,"aff_choix_sort");
+                                if (noded!=NULL && noded->nb_texte>0)
+                                {
+                                    sscanf(noded->texte[0].texte,"%hhd",&_perso->perso.aff_choix_sort);
+                                }
+                                else
+                                { /* ancien .pers sans la balise : désactivé */
+                                    _perso->perso.aff_choix_sort=0;
+                                }
                                 noded=g_markup_dom_node(nodeo,"cap");
                                 if (noded!=NULL && noded->nb_texte>0 )
                                 {
