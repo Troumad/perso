@@ -14,13 +14,13 @@
  <sexe>Masculin</sexe>
  <version>ADD2</version>
  <profession>
- <p niv="1" xp="0">Barbare</p>
+ <p niv="1" xp="0">Magicien</p>
  </profession>
  <armure>
   <armure1 mag='0' ac='10'>Aucune</armure1>
   <armure2 mag='0' ac='10'>Aucune</armure2>
  </armure>
- <save spmp='14' sbb='16' spp='15' ssor='17' ssoo='17' />
+ <save spmp='14' sbb='11' spp='13' ssor='12' ssoo='15' />
  <armes>
   <arme niv='1' num='0' taco='20' degat='0' mag='0' autre_t='0' autre_d='0'>arbalète de poing</arme>
   <arme niv='1' num='11' taco='20' degat='0' mag='0' autre_t='0' autre_d='0'>Carreau lourd</arme>
@@ -57,6 +57,16 @@
  <com>
 
  </com>
+ <mag>
+  <niv niv='1'>
+  <sort niv="3" clef="1811" voyage="0">Acier noir</sort>
+  <sort niv="2" clef="7" voyage="0">Adoucir la chaleur / Augmenter la chaleur</sort>
+  <sort niv="1" clef="8" voyage="0">Agrandissement / Réduction</sort>
+  <sort niv="3" clef="1812" voyage="1">Agrandissement de Squelette</sort>
+  <sort niv="2" clef="9" voyage="1">Alarme</sort>
+  <sort niv="1" clef="12" voyage="1">Altération d'instrument</sort>
+  </niv>
+ </mag>
  <taille>0</taille>
  <poids>0</poids>
  <nom>
@@ -72,7 +82,7 @@
  <age>0 ans</age>
  <alignement>NN</alignement>
  <cap>n</cap>
- <affichage_sorts><aff_sort>1</aff_sort></affichage_sorts>
+ <aff_sort>0</aff_sort>
  <origines>
   <version>1</version>
   <add1>

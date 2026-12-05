@@ -115,9 +115,9 @@
 
 #define FEUILLE_LAR_VOL     17
 
-#define PAS_REGARDE 3
 #define COMPRIS     1
 #define PAS_COMPRIS 2
+#define PAS_REGARDE 3
 
 #define nom_sexe(i) i==0?"Masculin":"Féminin"
 #define maitrise_arme(i) i==0?"Non maitrisée":(i==1?"Maitrisée":(i==2?"Spécialisation":"Double spécialisation"))
@@ -473,7 +473,7 @@ typedef struct
     gchar * pantheon; /* on ne peut mettre un entier car on peut rajouter des items en cours d'utilisation */
     gchar * dieu;
     signed long ** livre_sorts;
-    signed short ** sort_su; /* négatif si pas dans le livre de voyage, 0 si pas du tout, 1 pas regardé, 2 compris, 3 pas compris : voir # define */
+    signed short ** sort_su; /* négatif si pas dans le livre de voyage, 0 si pas du tout, COMPRIS=1, PAS_COMPRIS=2, PAS_REGARDE=3, opposé = hors livre de voyage : voir # define */
     signed short * psi;
     signed short * niv_psi;
     signed short * natif_psi;

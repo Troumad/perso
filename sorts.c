@@ -22,7 +22,8 @@ struct_psi *** talents_psi;
 unsigned short ** nb_talent_psi;
 unsigned short nb_discipline_psi=0;
 
-signed long * liste_mag_id[9]={0,0,0,0,0,0,0,0,0};
+signed long * liste_mag_id[9]={NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL};
+signed short * liste_su[9]={NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL};
 char ** liste_mag[9]={NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL};
 char ** liste_clerc[7]={NULL,NULL,NULL,NULL,NULL,NULL,NULL};
 signed long * liste_clerc_id[7]={0,0,0,0,0,0,0};
@@ -1554,11 +1555,25 @@ void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,
                                     }
                                     if ((spe & sphere_)!=0)
                                     {
-                                        xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T8"); /* fond vert */
+                                        if (liste_su[k-1][m]<0)
+                                        {
+                                            xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T8u"); /* fond vert */
+                                        }
+                                        else
+                                        {
+                                            xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T8"); /* fond vert */
+                                        }
                                     }
                                     else
                                     {
-                                        xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T0");
+                                        if (liste_su[k-1][m]<0)
+                                        {
+                                            xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T0u"); /* fond vert */
+                                        }
+                                        else
+                                        {
+                                            xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T0"); /* fond vert */
+                                        }
                                     }
                                     xml_ajoute_fin_texte(tmp3_node);
                                     xml_ecrit_dernier_texte(tmp3_node,liste_mag[k-1][m]);
@@ -2267,6 +2282,8 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                            liste_mag[niveau][sort_nb_sort_mag_connu[niveau]-1]=sortileges_mag[ADD2][niveau][i].nom;
                            liste_mag_id[niveau]=(signed long *)g_realloc(liste_mag_id[niveau],sort_nb_sort_mag_connu[niveau]*sizeof(signed long));
                            liste_mag_id[niveau][sort_nb_sort_mag_connu[niveau]-1]=sortileges_mag[ADD2][niveau][i].clef;
+                           liste_su[niveau]=(signed short *)g_realloc(liste_su[niveau],sort_nb_sort_mag_connu[niveau]*sizeof(signed short));
+                           liste_su[niveau][sort_nb_sort_mag_connu[niveau]-1]=_perso->perso.sort_su[niveau][j];
                          }
                          else
                          { /* page non sue */
