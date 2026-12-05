@@ -2208,9 +2208,10 @@ void affiche_sort_pretre(char * pantheon,char * dieu,GMarkupDomNode * ooo,unsign
 unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMarkupDomNode * ooo, unsigned short * pages_voy, unsigned short * pages_t)
 { /* niveau actuel, pointeur général , node fichier, nombre de page sur le livre de voyage */
     unsigned short i,j,k,pages=0;
-    GMarkupDomNode * node;
-    char ch[LONG];
+    GMarkupDomNode * node=NULL, * node_lien_sorts=NULL, * tmp3_node=NULL;
+    char ch[LONG]={0};
     unsigned long ecole_OK=0,ecole_=0;
+    unsigned short premier_du_niveau;
 
 
     if (_perso->perso.aff_sort!=0)
@@ -2219,7 +2220,9 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
     }
     else
     {
-       node=NULL; /* pas de tableau : on ne fera que remplir liste_mag/liste_su */
+        node=NULL; /* pas de tableau : on ne fera que remplir liste_mag/liste_su */
+        node_lien_sorts=g_markup_dom_nom(ooo,"suppr_mag0","name"); /* zone de fin de section sorts */
+        premier_du_niveau=1; /* pour le séparateur " ; " */
     }
     for (k=0;_perso->perso.classe[k]>=0;k++)
     { /* parcours des classes */
@@ -2261,7 +2264,38 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                         }
                         else
                         {   /* n'affiche que les sorts que le perso ne peut pas apprendre en fin de page */
-
+                            if (node_lien_sorts!=NULL)
+                            {
+                                if (premier_du_niveau)
+                                {
+                                    tmp3_node=xml_ajoute_fin(node_lien_sorts,"text:span");
+                                    xml_ajoute_fin_attribut(tmp3_node);
+                                    xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T13");
+                                    xml_ajoute_fin_texte(tmp3_node);
+                                    sprintf(ch,"Niveau %hd : ",niveau+1);
+                                    xml_ecrit_dernier_texte(tmp3_node,ch);
+                                    premier_du_niveau=0;
+                                }
+                                else
+                                {
+                                    xml_ajoute_fin_texte(node_lien_sorts);
+                                    xml_ecrit_dernier_texte(node_lien_sorts," ; ");
+                                }
+                                tmp3_node=xml_ajoute_fin(node_lien_sorts,"text:a");
+                                xml_ajoute_fin_attribut(tmp3_node);
+                                xml_ecrit_dernier_attribut(tmp3_node,"xlink:type","simple");
+                                sprintf(ch,"https://dnd.siaud.org/mago.php?sort=%ld",sortileges_mag[ADD2][niveau][i].clef);
+                                xml_ecrit_dernier_attribut(tmp3_node,"xlink:href",ch);
+                                tmp3_node=xml_ajoute_fin(tmp3_node,"text:span");
+                                xml_ajoute_fin_attribut(tmp3_node);
+                                xml_ecrit_dernier_attribut(tmp3_node,"text:style-name",(_perso->perso.sort_su[niveau][j]<0)?"T0u":"T0"); /* hors livre = italique */
+                                xml_ajoute_fin_texte(tmp3_node);
+                                xml_ecrit_dernier_texte(tmp3_node,sortileges_mag[ADD2][niveau][i].nom);
+                            }
+                            else
+                            {
+                                printf("On ne devrait pas passer par là ! Fichier sorts.c, if (node_lien_sorts!=NULL)\n");
+                            }
                         }
                     }
                     else
@@ -2307,7 +2341,38 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                          }
                         else
                         {   /* n'affiche que les sorts que le perso ne peut pas apprendre en fin de page */
-
+                            if (node_lien_sorts!=NULL)
+                            {
+                                if (premier_du_niveau)
+                                {
+                                    tmp3_node=xml_ajoute_fin(node_lien_sorts,"text:span");
+                                    xml_ajoute_fin_attribut(tmp3_node);
+                                    xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T13");
+                                    xml_ajoute_fin_texte(tmp3_node);
+                                    sprintf(ch,"Niveau %hd : ",niveau+1);
+                                    xml_ecrit_dernier_texte(tmp3_node,ch);
+                                    premier_du_niveau=0;
+                                }
+                                else
+                                {
+                                    xml_ajoute_fin_texte(node_lien_sorts);
+                                    xml_ecrit_dernier_texte(node_lien_sorts," ; ");
+                                }
+                                tmp3_node=xml_ajoute_fin(node_lien_sorts,"text:a");
+                                xml_ajoute_fin_attribut(tmp3_node);
+                                xml_ecrit_dernier_attribut(tmp3_node,"xlink:type","simple");
+                                sprintf(ch,"https://dnd.siaud.org/mago.php?sort=%ld",sortileges_mag[ADD2][niveau][i].clef);
+                                xml_ecrit_dernier_attribut(tmp3_node,"xlink:href",ch);
+                                tmp3_node=xml_ajoute_fin(tmp3_node,"text:span");
+                                xml_ajoute_fin_attribut(tmp3_node);
+                                xml_ecrit_dernier_attribut(tmp3_node,"text:style-name",(_perso->perso.sort_su[niveau][j]<0)?"T0u":"T0"); /* hors livre = italique */
+                                xml_ajoute_fin_texte(tmp3_node);
+                                xml_ecrit_dernier_texte(tmp3_node,sortileges_mag[ADD2][niveau][i].nom);
+                            }
+                            else
+                            {
+                                printf("On ne devrait pas passer par là ! Fichier sorts.c, if (node_lien_sorts!=NULL)\n");
+                            }
                         }
                      }
                      for (;i<nb_sort_mag[ADD2][niveau];i++);  /* sortie de la boucle       */

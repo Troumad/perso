@@ -67,6 +67,14 @@
   <sort niv="2" clef="9" voyage="1">Alarme</sort>
   <sort niv="1" clef="12" voyage="1">Altération d'instrument</sort>
   </niv>
+  <niv niv='2'>
+  <sort niv="3" clef="165" voyage="0">Action illusoire</sort>
+  <sort niv="2" clef="166" voyage="0">Agrandissement / Réduction d’une créature du désert</sort>
+  <sort niv="1" clef="1473" voyage="0">Ailes</sort>
+  <sort niv="3" clef="277" voyage="1">Ajout d'effets de sorts</sort>
+  <sort niv="2" clef="167" voyage="1">Alarme silencieuse</sort>
+  <sort niv="1" clef="327" voyage="1">Alerte de profondeur</sort>
+  </niv>
  </mag>
  <taille>0</taille>
  <poids>0</poids>
