@@ -2248,13 +2248,20 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                     }
                     if (((ecole_OK&sortileges_mag[ADD2][niveau][i].sphere)==0 )|| ((entropie&sortileges_mag[ADD2][niveau][i].sphere)!=0 && (entropie&ecole_OK)==0 ))
                     { /* non mago ou sort dans une sphere non comprise + supprimer l'entropie si le magicien n'est pas entropiste */
-                        if (_perso->perso.sort_su[niveau][j]>0)
-                        { /* dans le livre de voyage */
-                            insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,4);
+                        if (node!=NULL)
+                        {   /* on écrit le tableau complet des sorts en fin de page */
+                            if (_perso->perso.sort_su[niveau][j]>0)
+                            { /* dans le livre de voyage */
+                                insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,4);
+                            }
+                            else
+                            {
+                                insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,14);
+                            }
                         }
                         else
-                        {
-                            insere_ligne_pretre(node,sortileges_mag[ADD2][niveau]+i,14);
+                        {   /* n'affiche que les sorts que le perso ne peut pas apprendre en fin de page */
+
                         }
                     }
                     else
@@ -2274,7 +2281,7 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                          { /* page non sue */
                          }
                          if (node!=NULL)
-                         {
+                         {   /* on écrit le tableau complet des sorts en fin de page */
                              if ((_perso->perso.sort_su[niveau][j]==1 || _perso->perso.sort_su[niveau][j]==-1) && (ecole_&sortileges_mag[ADD2][niveau][i].sphere)!=0) /* 1 => lu, 2 => Pas compris, 3 pas lu */
                              {	/* si le sort est entropique, alors le magicien est entropiste                                   ---                                                                                     ecole_ l'école est sitée 2 fois => spécialité */
                                   if (_perso->perso.sort_su[niveau][j]>0)
@@ -2298,6 +2305,10 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                                  }
                              }
                          }
+                        else
+                        {   /* n'affiche que les sorts que le perso ne peut pas apprendre en fin de page */
+
+                        }
                      }
                      for (;i<nb_sort_mag[ADD2][niveau];i++);  /* sortie de la boucle       */
                 }                                       /* dès qu'on a trouvé le bon */

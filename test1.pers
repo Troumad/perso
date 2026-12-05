@@ -15,12 +15,13 @@
  <version>ADD2</version>
  <profession>
  <p niv="1" xp="0">Magicien</p>
+ <p niv="1" xp="0">Prêtre</p>
  </profession>
  <armure>
   <armure1 mag='0' ac='10'>Aucune</armure1>
   <armure2 mag='0' ac='10'>Aucune</armure2>
  </armure>
- <save spmp='14' sbb='11' spp='13' ssor='12' ssoo='15' />
+ <save spmp='10' sbb='11' spp='13' ssor='12' ssoo='15' />
  <armes>
   <arme niv='1' num='0' taco='20' degat='0' mag='0' autre_t='0' autre_d='0'>arbalète de poing</arme>
   <arme niv='1' num='11' taco='20' degat='0' mag='0' autre_t='0' autre_d='0'>Carreau lourd</arme>
