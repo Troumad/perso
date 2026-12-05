@@ -2320,7 +2320,7 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                         }
                         else
                         {   /* n'affiche que les sorts que le perso ne peut pas apprendre en fin de page */
-                            if (node_lien_sorts!=NULL  && (_perso->perso.sort_su[niveau][j]!=1 && _perso->perso.sort_su[niveau][j]!=-1))
+                            if (_perso->perso.sort_su[niveau][j]!=1 && _perso->perso.sort_su[niveau][j]!=-1)
                             {
                                 if (premier_du_niveau)
                                 {
@@ -2400,7 +2400,7 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                          }
                         else
                         {   /* n'affiche que les sorts que le perso ne peut pas apprendre en fin de page */
-                            if (node_lien_sorts!=NULL && (_perso->perso.sort_su[niveau][j]!=1 && _perso->perso.sort_su[niveau][j]!=-1))
+                            if (_perso->perso.sort_su[niveau][j]!=1 && _perso->perso.sort_su[niveau][j]!=-1)
                             {
                                 if (premier_du_niveau)
                                 {
