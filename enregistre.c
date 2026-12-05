@@ -915,7 +915,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                     }
                 }
             }
-            if (page_t>0)
+            if (page_t>0 && _perso->perso.aff_sort!=0)
             {
                 if (page_t==1)
                 {

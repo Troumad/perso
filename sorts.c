@@ -2241,6 +2241,43 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
     else
     {
         node=NULL; /* pas de tableau : on ne fera que remplir liste_mag/liste_su */
+        if (niveau==0)
+        { /* titre + légende, une seule fois, en fin de document */
+            /* paragraphe titre */
+            node_lien_sorts=g_markup_dom_node(ooo,"office:text");
+            xml_ajoute_fin(node_lien_sorts,"text:p");
+            node_lien_sorts=node_lien_sorts->fils+node_lien_sorts->nb_fils-1;
+            tmp3_node=xml_ajoute_fin(node_lien_sorts,"text:span");
+            xml_ajoute_fin_attribut(tmp3_node);
+            xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T13");
+            xml_ajoute_fin_texte(tmp3_node);
+            xml_ecrit_dernier_texte(tmp3_node,"Sorts non utilisables dans le livre");
+            /* paragraphe légende : un span par style */
+            node_lien_sorts=g_markup_dom_node(ooo,"office:text");
+            xml_ajoute_fin(node_lien_sorts,"text:p");
+            node_lien_sorts=node_lien_sorts->fils+node_lien_sorts->nb_fils-1;
+            xml_ajoute_fin_texte(node_lien_sorts);
+            xml_ecrit_dernier_texte(node_lien_sorts,"Légende : ");
+            tmp3_node=xml_ajoute_fin(node_lien_sorts,"text:span");
+            xml_ajoute_fin_attribut(tmp3_node);
+            xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T0");
+            xml_ajoute_fin_texte(tmp3_node);
+            xml_ecrit_dernier_texte(tmp3_node,"Dans le livre");
+            xml_ajoute_fin_texte(node_lien_sorts);
+            xml_ecrit_dernier_texte(node_lien_sorts," ; ");
+            tmp3_node=xml_ajoute_fin(node_lien_sorts,"text:span");
+            xml_ajoute_fin_attribut(tmp3_node);
+            xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T0b");   /* barré : "Pas la bonne école" */
+            xml_ajoute_fin_texte(tmp3_node);
+            xml_ecrit_dernier_texte(tmp3_node,"Pas la bonne école");
+            xml_ajoute_fin_texte(node_lien_sorts);
+            xml_ecrit_dernier_texte(node_lien_sorts," ; ");
+            tmp3_node=xml_ajoute_fin(node_lien_sorts,"text:span");
+            xml_ajoute_fin_attribut(tmp3_node);
+            xml_ecrit_dernier_attribut(tmp3_node,"text:style-name","T0g");   /* fond gris : "Étudié et pas compris" */
+            xml_ajoute_fin_texte(tmp3_node);
+            xml_ecrit_dernier_texte(tmp3_node,"Étudié et pas compris");
+        }
         node_lien_sorts=g_markup_dom_node(ooo,"office:text");
         xml_ajoute_fin(node_lien_sorts,"text:p");
         node_lien_sorts=node_lien_sorts->fils+node_lien_sorts->nb_fils-1; /* nouveau paragraphe, fin de document */
@@ -2310,7 +2347,7 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                                 xml_ecrit_dernier_attribut(tmp3_node,"xlink:href",ch);
                                 tmp3_node=xml_ajoute_fin(tmp3_node,"text:span");
                                 xml_ajoute_fin_attribut(tmp3_node);
-                                xml_ecrit_dernier_attribut(tmp3_node,"text:style-name",(_perso->perso.sort_su[niveau][j]<0)?"T0u":"T0"); /* hors livre = italique */
+                                xml_ecrit_dernier_attribut(tmp3_node,"text:style-name",(_perso->perso.sort_su[niveau][j]<0)?"T0ub":"T0b");  /* non apprenable = barré, hors livre = aussi italique */
                                 xml_ajoute_fin_texte(tmp3_node);
                                 xml_ecrit_dernier_texte(tmp3_node,sortileges_mag[ADD2][niveau][i].nom);
                             }
@@ -2387,8 +2424,14 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                                 xml_ecrit_dernier_attribut(tmp3_node,"xlink:href",ch);
                                 tmp3_node=xml_ajoute_fin(tmp3_node,"text:span");
                                 xml_ajoute_fin_attribut(tmp3_node);
-                                xml_ecrit_dernier_attribut(tmp3_node,"text:style-name",(_perso->perso.sort_su[niveau][j]<0)?"T0u":"T0"); /* hors livre = italique */
-                                xml_ajoute_fin_texte(tmp3_node);
+                                if ((_perso->perso.sort_su[niveau][j]<0?-_perso->perso.sort_su[niveau][j]:_perso->perso.sort_su[niveau][j])==PAS_COMPRIS)
+                                {
+                                    xml_ecrit_dernier_attribut(tmp3_node,"text:style-name",(_perso->perso.sort_su[niveau][j]<0)?"T0ug":"T0g"); /* non compris = fond gris */
+                                }
+                                else
+                                {
+                                    xml_ecrit_dernier_attribut(tmp3_node,"text:style-name",(_perso->perso.sort_su[niveau][j]<0)?"T0u":"T0"); /* non regardé = normal */
+                                }                               xml_ajoute_fin_texte(tmp3_node);
                                 xml_ecrit_dernier_texte(tmp3_node,sortileges_mag[ADD2][niveau][i].nom);
                             }
                             else
