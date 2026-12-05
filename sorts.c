@@ -2221,7 +2221,9 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
     else
     {
         node=NULL; /* pas de tableau : on ne fera que remplir liste_mag/liste_su */
-        node_lien_sorts=g_markup_dom_nom(ooo,"suppr_mag0","name"); /* zone de fin de section sorts */
+        node_lien_sorts=g_markup_dom_node(ooo,"office:text");
+        xml_ajoute_fin(node_lien_sorts,"text:p");
+        node_lien_sorts=node_lien_sorts->fils+node_lien_sorts->nb_fils-1; /* nouveau paragraphe, fin de document */
         premier_du_niveau=1; /* pour le séparateur " ; " */
     }
     for (k=0;_perso->perso.classe[k]>=0;k++)

@@ -832,84 +832,87 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                 {
                         page+=affiche_sort_mag(i,_perso,ooo,&pages_voy,&page_t);
 
-                        node=g_markup_dom_node(ooo,"office:text");
-                        /* affichage des codes : sorts compris, non compris, dans le livre */
-                        xml_ajoute_fin(node,"text:p");
-                        xml_ajoute_fin(node,"table:table");
-                        node=node->fils+node->nb_fils-1; /* on arrive sur la dernière node */
-                        for (j=0;j<6;j++) xml_ajoute_fin(node,"table:table-column");
-                        xml_ajoute_fin_attribut(node->fils); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(node->fils,"table:style-name","Tableau1.VDA_L"); /* remplace le dernier attribut */
-                        for (j=1;j<6;j++)
+                        if (_perso->perso.aff_sort!=0)
                         {
-                            xml_ajoute_fin_attribut(node->fils+j); /* rajouter un élément attribut */
-                            xml_ecrit_dernier_attribut(node->fils+j,"table:style-name","Tableau1.VDA"); /* remplace le dernier attribut */
-                        }
-                        xml_ajoute_fin(node,"table:table-row"); /* node pointera sur le tableau du niveau */
-                        tmp_node=node->fils+node->nb_fils-1; /* on arrive sur la dernière node */
-                        xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
-                        xml_ajoute_fin_attribut(tmp_node->fils); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils,"table:style-name","Tableau1.VD1"); /* remplace le dernier attribut */
-                        xml_ajoute_fin_attribut(tmp_node->fils); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils,"office:value-type","string"); /* remplace le dernier attribut */
-                        xml_ajoute_fin(tmp_node->fils,"text:p");
-                        xml_ajoute_fin_texte(tmp_node->fils->fils);
-                        xml_ecrit_dernier_texte(tmp_node->fils->fils,"Légende : couleur des sorts");
-                        /* compris */
-                        xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
-                        xml_ajoute_fin(tmp_node->fils+1,"text:p");
-                        xml_ajoute_fin_texte(tmp_node->fils[1].fils);
-                        xml_ecrit_dernier_texte(tmp_node->fils[1].fils,"Compris");
-                        xml_ajoute_fin_attribut(tmp_node->fils+1); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils+1,"table:style-name","Tableau1.VD2"); /* remplace le dernier attribut */
-                        xml_ajoute_fin_attribut(tmp_node->fils+1); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils+1,"office:value-type","string"); /* remplace le dernier attribut */
-                        xml_ajoute_fin_attribut(tmp_node->fils[1].fils); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils[1].fils,"text:style-name","sort"); /* remplace le dernier attribut */
-                        /* pas_compris */
-                        xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
-                        xml_ajoute_fin(tmp_node->fils+2,"text:p");
-                        xml_ajoute_fin_texte(tmp_node->fils[2].fils);
-                        xml_ecrit_dernier_texte(tmp_node->fils[2].fils,"Pas compris");
-                        xml_ajoute_fin_attribut(tmp_node->fils+2); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils+2,"table:style-name","Tableau1.VD2"); /* remplace le dernier attribut */
-                        xml_ajoute_fin_attribut(tmp_node->fils+2); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils+2,"office:value-type","string"); /* remplace le dernier attribut */
-                        xml_ajoute_fin_attribut(tmp_node->fils[2].fils); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils[2].fils,"text:style-name","pas_compris"); /* remplace le dernier attribut */
-                        /* pas_lu */
-                        xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
-                        xml_ajoute_fin(tmp_node->fils+3,"text:p");
-                        xml_ajoute_fin_texte(tmp_node->fils[3].fils);
-                        xml_ecrit_dernier_texte(tmp_node->fils[3].fils,"Pas regardé");
-                        xml_ajoute_fin_attribut(tmp_node->fils+3); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils+3,"table:style-name","Tableau1.VD2"); /* remplace le dernier attribut */
-                        xml_ajoute_fin_attribut(tmp_node->fils+3); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils+3,"office:value-type","string"); /* remplace le dernier attribut */
-                        xml_ajoute_fin_attribut(tmp_node->fils[3].fils); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils[3].fils,"text:style-name","pas_lu"); /* remplace le dernier attribut */
-                        /* mauvaise école */
-                        xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
-                        xml_ajoute_fin(tmp_node->fils+4,"text:p");
-                        xml_ajoute_fin_texte(tmp_node->fils[4].fils);
-                        xml_ecrit_dernier_texte(tmp_node->fils[4].fils,"Mauvaise École");
-                        xml_ajoute_fin_attribut(tmp_node->fils+4); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils+4,"table:style-name","Tableau1.VD2"); /* remplace le dernier attribut */
-                        xml_ajoute_fin_attribut(tmp_node->fils+4); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils+4,"office:value-type","string"); /* remplace le dernier attribut */
-                        xml_ajoute_fin_attribut(tmp_node->fils[4].fils); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils[4].fils,"text:style-name","pas_ecole"); /* remplace le dernier attribut */
-                        /* École spécialiste */
-                        xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
-                        xml_ajoute_fin(tmp_node->fils+5,"text:p");
-                        xml_ajoute_fin_texte(tmp_node->fils[5].fils);
-                        xml_ecrit_dernier_texte(tmp_node->fils[5].fils,"École Spécialiste");
-                        xml_ajoute_fin_attribut(tmp_node->fils+5); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils+5,"table:style-name","Tableau1.VD3"); /* remplace le dernier attribut */
-                        xml_ajoute_fin_attribut(tmp_node->fils+5); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils+5,"office:value-type","string"); /* remplace le dernier attribut */
-                        xml_ajoute_fin_attribut(tmp_node->fils[5].fils); /* rajouter un élément attribut */
-                        xml_ecrit_dernier_attribut(tmp_node->fils[5].fils,"text:style-name","ecole_OK"); /* remplace le dernier attribut */
+                            node=g_markup_dom_node(ooo,"office:text");
+                            /* affichage des codes : sorts compris, non compris, dans le livre */
+                            xml_ajoute_fin(node,"text:p");
+                            xml_ajoute_fin(node,"table:table");
+                            node=node->fils+node->nb_fils-1; /* on arrive sur la dernière node */
+                            for (j=0;j<6;j++) xml_ajoute_fin(node,"table:table-column");
+                            xml_ajoute_fin_attribut(node->fils); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(node->fils,"table:style-name","Tableau1.VDA_L"); /* remplace le dernier attribut */
+                            for (j=1;j<6;j++)
+                            {
+                                xml_ajoute_fin_attribut(node->fils+j); /* rajouter un élément attribut */
+                                xml_ecrit_dernier_attribut(node->fils+j,"table:style-name","Tableau1.VDA"); /* remplace le dernier attribut */
+                            }
+                            xml_ajoute_fin(node,"table:table-row"); /* node pointera sur le tableau du niveau */
+                            tmp_node=node->fils+node->nb_fils-1; /* on arrive sur la dernière node */
+                            xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
+                            xml_ajoute_fin_attribut(tmp_node->fils); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils,"table:style-name","Tableau1.VD1"); /* remplace le dernier attribut */
+                            xml_ajoute_fin_attribut(tmp_node->fils); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils,"office:value-type","string"); /* remplace le dernier attribut */
+                            xml_ajoute_fin(tmp_node->fils,"text:p");
+                            xml_ajoute_fin_texte(tmp_node->fils->fils);
+                            xml_ecrit_dernier_texte(tmp_node->fils->fils,"Légende : couleur des sorts");
+                            /* compris */
+                            xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
+                            xml_ajoute_fin(tmp_node->fils+1,"text:p");
+                            xml_ajoute_fin_texte(tmp_node->fils[1].fils);
+                            xml_ecrit_dernier_texte(tmp_node->fils[1].fils,"Compris");
+                            xml_ajoute_fin_attribut(tmp_node->fils+1); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils+1,"table:style-name","Tableau1.VD2"); /* remplace le dernier attribut */
+                            xml_ajoute_fin_attribut(tmp_node->fils+1); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils+1,"office:value-type","string"); /* remplace le dernier attribut */
+                            xml_ajoute_fin_attribut(tmp_node->fils[1].fils); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils[1].fils,"text:style-name","sort"); /* remplace le dernier attribut */
+                            /* pas_compris */
+                            xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
+                            xml_ajoute_fin(tmp_node->fils+2,"text:p");
+                            xml_ajoute_fin_texte(tmp_node->fils[2].fils);
+                            xml_ecrit_dernier_texte(tmp_node->fils[2].fils,"Pas compris");
+                            xml_ajoute_fin_attribut(tmp_node->fils+2); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils+2,"table:style-name","Tableau1.VD2"); /* remplace le dernier attribut */
+                            xml_ajoute_fin_attribut(tmp_node->fils+2); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils+2,"office:value-type","string"); /* remplace le dernier attribut */
+                            xml_ajoute_fin_attribut(tmp_node->fils[2].fils); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils[2].fils,"text:style-name","pas_compris"); /* remplace le dernier attribut */
+                            /* pas_lu */
+                            xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
+                            xml_ajoute_fin(tmp_node->fils+3,"text:p");
+                            xml_ajoute_fin_texte(tmp_node->fils[3].fils);
+                            xml_ecrit_dernier_texte(tmp_node->fils[3].fils,"Pas regardé");
+                            xml_ajoute_fin_attribut(tmp_node->fils+3); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils+3,"table:style-name","Tableau1.VD2"); /* remplace le dernier attribut */
+                            xml_ajoute_fin_attribut(tmp_node->fils+3); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils+3,"office:value-type","string"); /* remplace le dernier attribut */
+                            xml_ajoute_fin_attribut(tmp_node->fils[3].fils); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils[3].fils,"text:style-name","pas_lu"); /* remplace le dernier attribut */
+                            /* mauvaise école */
+                            xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
+                            xml_ajoute_fin(tmp_node->fils+4,"text:p");
+                            xml_ajoute_fin_texte(tmp_node->fils[4].fils);
+                            xml_ecrit_dernier_texte(tmp_node->fils[4].fils,"Mauvaise École");
+                            xml_ajoute_fin_attribut(tmp_node->fils+4); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils+4,"table:style-name","Tableau1.VD2"); /* remplace le dernier attribut */
+                            xml_ajoute_fin_attribut(tmp_node->fils+4); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils+4,"office:value-type","string"); /* remplace le dernier attribut */
+                            xml_ajoute_fin_attribut(tmp_node->fils[4].fils); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils[4].fils,"text:style-name","pas_ecole"); /* remplace le dernier attribut */
+                            /* École spécialiste */
+                            xml_ajoute_fin(tmp_node,"table:table-cell"); /* création de la case */
+                            xml_ajoute_fin(tmp_node->fils+5,"text:p");
+                            xml_ajoute_fin_texte(tmp_node->fils[5].fils);
+                            xml_ecrit_dernier_texte(tmp_node->fils[5].fils,"École Spécialiste");
+                            xml_ajoute_fin_attribut(tmp_node->fils+5); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils+5,"table:style-name","Tableau1.VD3"); /* remplace le dernier attribut */
+                            xml_ajoute_fin_attribut(tmp_node->fils+5); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils+5,"office:value-type","string"); /* remplace le dernier attribut */
+                            xml_ajoute_fin_attribut(tmp_node->fils[5].fils); /* rajouter un élément attribut */
+                            xml_ecrit_dernier_attribut(tmp_node->fils[5].fils,"text:style-name","ecole_OK"); /* remplace le dernier attribut */
+                    }
                 }
             }
             if (page_t>0)
