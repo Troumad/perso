@@ -2381,48 +2381,52 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                 }                                       /* dès qu'on a trouvé le bon */
             }
     }
-    node=g_markup_dom_node(ooo,"office:text");
-    node=xml_ajoute_fin(node,"text:p");
     *pages_t+=j*(niveau+1);
-    if (pages==0)
+    if (_perso->perso.aff_sort!=0)
     {
-        sprintf(ch,"Bien qu'aucun sort de niveau %hu ne soit compris, le livre contient %hu page%s de sorts de ce niveau.",niveau+1,j*(niveau+1),niveau==0?"":"s");
-    }
-    else
-    {
-        if (pages==1)
+        node=g_markup_dom_node(ooo,"office:text");
+        node=xml_ajoute_fin(node,"text:p");
+        *pages_t+=j*(niveau+1);
+        if (pages==0)
         {
-            if (j==1)
+            sprintf(ch,"Bien qu'aucun sort de niveau %hu ne soit compris, le livre contient %hu page%s de sorts de ce niveau.",niveau+1,j*(niveau+1),niveau==0?"":"s");
+        }
+        else
+        {
+            if (pages==1)
             {
-                 sprintf(ch,"Le livre contient 1 seul sort de niveau %hu, il est compris et occupe %hu page%s.",pages*(niveau+1),j*(niveau+1),niveau==0?"":"s");
-            }
-            else
-            {
-                if (niveau==0)
+                if (j==1)
                 {
-                    sprintf(ch,"Le livre contient %hu pages de sorts de niveau 1 dont 1 seule contient un sort compris.",j);
+                     sprintf(ch,"Le livre contient 1 seul sort de niveau %hu, il est compris et occupe %hu page%s.",pages*(niveau+1),j*(niveau+1),niveau==0?"":"s");
                 }
                 else
                 {
-                    sprintf(ch,"Le livre contient %hu pages de sorts de niveau %hu dont %hu contiennent un sort compris.",j*(niveau+1),(niveau+1),(niveau+1));
+                    if (niveau==0)
+                    {
+                        sprintf(ch,"Le livre contient %hu pages de sorts de niveau 1 dont 1 seule contient un sort compris.",j);
+                    }
+                    else
+                    {
+                        sprintf(ch,"Le livre contient %hu pages de sorts de niveau %hu dont %hu contiennent un sort compris.",j*(niveau+1),(niveau+1),(niveau+1));
+                    }
+
                 }
+            }
+            else if (pages>=1)
+            {
+                if (pages==j)
+                {
+                     sprintf(ch,"Le livre contient %hu pages de sorts de niveau %hu. Toutes les pages sont comprises.",pages*(niveau+1),niveau+1);
+                }
+                else
+                {
+                     sprintf(ch,"Le livre contient %hu pages de sorts de niveau %hu. %hu pages sont comprises.",j*(niveau+1),niveau+1,pages*(niveau+1));
+                }
+            }
+        }
 
-            }
-        }
-        else if (pages>=1)
-        {
-            if (pages==j)
-            {
-                 sprintf(ch,"Le livre contient %hu pages de sorts de niveau %hu. Toutes les pages sont comprises.",pages*(niveau+1),niveau+1);
-            }
-            else
-            {
-                 sprintf(ch,"Le livre contient %hu pages de sorts de niveau %hu. %hu pages sont comprises.",j*(niveau+1),niveau+1,pages*(niveau+1));
-            }
-        }
+        xml_ecrit_dernier_texte(node,ch);
     }
-
-    xml_ecrit_dernier_texte(node,ch);
 
     pages*=(niveau+1);
     return pages;
