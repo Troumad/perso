@@ -1112,11 +1112,11 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                         {
                             if (_classe[classe[i]].add[ADD2].sort_clerc_sphere[0][0]=='*' || (_perso->perso.dieu!=NULL && _perso->perso.dieu[0]!=0 && compare_sans_casse(_classe[classe[i]].nom,"druide")==0)) /* cas du prêtre ou du druide affilié à un dieu*/
                             {
-                               affiche_sort_pretre(_perso->perso.pantheon,_perso->perso.dieu,ooo,classe[i],_perso->perso.origine);
+                               affiche_sort_pretre(_perso->perso.pantheon,_perso->perso.dieu,ooo,classe[i],_perso->perso.origine,_perso->perso.aff_sort);
                             }
                             else
                             {
-                              affiche_sort_pretre(_classe[classe[i]].add[ADD2].sort_clerc_sphere[0],_classe[classe[i]].add[ADD2].sort_clerc_sphere[1],ooo,classe[i],_perso->perso.origine);
+                              affiche_sort_pretre(_classe[classe[i]].add[ADD2].sort_clerc_sphere[0],_classe[classe[i]].add[ADD2].sort_clerc_sphere[1],ooo,classe[i],_perso->perso.origine,_perso->perso.aff_sort);
                             }
                             /* rajoute les compétences données par le dieu */
                             if (_perso->perso.dieu!=NULL && _perso->perso.dieu[0]!=0 && (compare_sans_casse(_classe[classe[i]].nom,"prêtre")==0 || compare_sans_casse(_classe[classe[i]].nom,"druide")==0))

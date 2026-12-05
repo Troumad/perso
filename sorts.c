@@ -2130,7 +2130,7 @@ void insere_ligne_pretre(GMarkupDomNode * node,struct_sortileges * sort_,unsigne
 }
 
 
-void affiche_sort_pretre(char * pantheon,char * dieu,GMarkupDomNode * ooo,unsigned short cl,char ** source)
+void affiche_sort_pretre(char * pantheon,char * dieu,GMarkupDomNode * ooo,unsigned short cl,char ** source, char aff_sort)
 {
     /* couple panthéon/dieu si deux dieux même nom dans deux panthéons différents */
     signed short niveau,sort_,i,j;
@@ -2149,14 +2149,24 @@ void affiche_sort_pretre(char * pantheon,char * dieu,GMarkupDomNode * ooo,unsign
           {
                 for (niveau=1; niveau<=3; niveau++)
                 {
-                    node=nv_tableau_sort(ooo,niveau,CLASSE[cl].nom);
+                    if (aff_sort!=0)
+                    {
+                         node=nv_tableau_sort(ooo,niveau,CLASSE[cl].nom);
+                    }
+                    else
+                    {
+                         node=NULL;
+                    }
 
                     /* trouver les sorts de ce niveau */
                      for(sort_=0; sort_<nb_sort_clerc[ADD2][niveau-1]; sort_++)
                      {
                         if (( sortileges[ADD2][niveau-1][sort_].sphere & (PANTHEONS[i].dieu[j].mineure | PANTHEONS[i].dieu[j].majeure)) && dans_source(sortileges[ADD2][niveau-1][sort_].source,source))
                         {
-                            insere_ligne_pretre(node,sortileges[ADD2][niveau-1]+sort_,0);
+                            if (node!=NULL)
+                            {
+                                insere_ligne_pretre(node,sortileges[ADD2][niveau-1]+sort_,0);
+                            }
                             sort_nb_sort_clerc_connu[niveau-1]++;
                             liste_clerc[niveau-1]=(char **)g_realloc(liste_clerc[niveau-1],sort_nb_sort_clerc_connu[niveau-1]*sizeof(char *));
                             liste_clerc[niveau-1][sort_nb_sort_clerc_connu[niveau-1]-1]=sortileges[ADD2][niveau-1][sort_].nom;
@@ -2171,13 +2181,23 @@ void affiche_sort_pretre(char * pantheon,char * dieu,GMarkupDomNode * ooo,unsign
                 }
                 if (PANTHEONS[i].dieu[j].majeure>0) for (niveau=4; niveau<=7; niveau++)
                 {
-                    node=nv_tableau_sort(ooo,niveau,CLASSE[cl].nom);
+                    if (aff_sort!=0)
+                    {
+                         node=nv_tableau_sort(ooo,niveau,CLASSE[cl].nom);
+                    }
+                    else
+                    {
+                         node=NULL;
+                    }
 
                      for(sort_=0; sort_<nb_sort_clerc[ADD2][niveau-1]; sort_++)
                      {
                              if (sortileges[ADD2][niveau-1][sort_].sphere&PANTHEONS[i].dieu[j].majeure)
                              {
-                                insere_ligne_pretre(node,sortileges[ADD2][niveau-1]+sort_,0);
+                                if (node!=NULL)
+                                {
+                                    insere_ligne_pretre(node,sortileges[ADD2][niveau-1]+sort_,0);
+                                }
                                 sort_nb_sort_clerc_connu[niveau-1]++;
                                 liste_clerc[niveau-1]=(char **)g_realloc(liste_clerc[niveau-1],sort_nb_sort_clerc_connu[niveau-1]*sizeof(char *));
                                 liste_clerc[niveau-1][sort_nb_sort_clerc_connu[niveau-1]-1]=sortileges[ADD2][niveau-1][sort_].nom;
@@ -2266,7 +2286,7 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                         }
                         else
                         {   /* n'affiche que les sorts que le perso ne peut pas apprendre en fin de page */
-                            if (node_lien_sorts!=NULL)
+                            if (node_lien_sorts!=NULL  && (_perso->perso.sort_su[niveau][j]!=1 && _perso->perso.sort_su[niveau][j]!=-1))
                             {
                                 if (premier_du_niveau)
                                 {
@@ -2296,7 +2316,7 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                             }
                             else
                             {
-                                printf("On ne devrait pas passer par là ! Fichier sorts.c, if (node_lien_sorts!=NULL)\n");
+
                             }
                         }
                     }
@@ -2343,7 +2363,7 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                          }
                         else
                         {   /* n'affiche que les sorts que le perso ne peut pas apprendre en fin de page */
-                            if (node_lien_sorts!=NULL && (_perso->perso.sort_su[niveau][j]!=1 || _perso->perso.sort_su[niveau][j]!=-1))
+                            if (node_lien_sorts!=NULL && (_perso->perso.sort_su[niveau][j]!=1 && _perso->perso.sort_su[niveau][j]!=-1))
                             {
                                 if (premier_du_niveau)
                                 {
