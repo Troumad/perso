@@ -14,7 +14,7 @@
  <sexe>Masculin</sexe>
  <version>ADD2</version>
  <profession>
- <p niv="1" xp="0">Magicien</p>
+ <p niv="1" xp="0">Illusionniste</p>
  <p niv="1" xp="0">Prêtre</p>
  </profession>
  <armure>
@@ -66,6 +66,7 @@
   <sort niv="3" clef="1812" voyage="1">Agrandissement de Squelette</sort>
   <sort niv="2" clef="9" voyage="1">Alarme</sort>
   <sort niv="1" clef="12" voyage="1">Altération d'instrument</sort>
+  <sort niv="3" clef="145" voyage="0">Projectile Magique</sort>
   </niv>
   <niv niv='2'>
   <sort niv="3" clef="165" voyage="0">Action illusoire</sort>
@@ -74,6 +75,10 @@
   <sort niv="3" clef="277" voyage="1">Ajout d'effets de sorts</sort>
   <sort niv="2" clef="167" voyage="1">Alarme silencieuse</sort>
   <sort niv="1" clef="327" voyage="1">Alerte de profondeur</sort>
+  </niv>
+  <niv niv='3'>
+  <sort niv="3" clef="431" voyage="0">Boule de feu</sort>
+  <sort niv="1" clef="491" voyage="0">Éclair</sort>
   </niv>
  </mag>
  <taille>0</taille>

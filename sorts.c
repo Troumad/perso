@@ -2343,7 +2343,7 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                          }
                         else
                         {   /* n'affiche que les sorts que le perso ne peut pas apprendre en fin de page */
-                            if (node_lien_sorts!=NULL)
+                            if (node_lien_sorts!=NULL && (_perso->perso.sort_su[niveau][j]!=1 || _perso->perso.sort_su[niveau][j]!=-1))
                             {
                                 if (premier_du_niveau)
                                 {
@@ -2373,7 +2373,7 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
                             }
                             else
                             {
-                                printf("On ne devrait pas passer par là ! Fichier sorts.c, if (node_lien_sorts!=NULL)\n");
+                                /* sort à ne pas afficher */
                             }
                         }
                      }
@@ -2386,7 +2386,6 @@ unsigned short affiche_sort_mag(unsigned short niveau,FenetrePerso * _perso,GMar
     {
         node=g_markup_dom_node(ooo,"office:text");
         node=xml_ajoute_fin(node,"text:p");
-        *pages_t+=j*(niveau+1);
         if (pages==0)
         {
             sprintf(ch,"Bien qu'aucun sort de niveau %hu ne soit compris, le livre contient %hu page%s de sorts de ce niveau.",niveau+1,j*(niveau+1),niveau==0?"":"s");
