@@ -1125,25 +1125,25 @@ void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,
                     {
                         tmp3_node=xml_ajoute_fin(tmp2_node,"table:table-cell");
                         xml_ajoute_fin_attribut(tmp3_node); /* rajouter un élément attribut */
-                        if (k>j)
-                        {
-                            tmp_sort=0;
-                        }
-                        else if ((k<5 || sage>17 || (sage==17 && k==5)) && ((add_==ADD1 && (s_c->add[ADD].bonus_clerc=='b' || s_c->add[ADD].bonus_druide=='b') )|| (add_==ADD2 && s_c->add[ADD2].bonus_clerc=='b')))
-                        { /* l => k */
-                            tmp_sort=nb_sorts->nb[i][k];
-                            if (tmp_sort==0 || tabl_sagesse[sage-1][k][0]==0)
-                            { /* pas de bonus si pas de sorts */
-                            }
-                            else
-                            {
-                                tmp_sort=tmp_sort+tabl_sagesse[sage-1][k][0]-'0';
-                            }
+                    }
+                    if (k>j)
+                    {
+                        tmp_sort=0;
+                    }
+                    else if ((k<5 || sage>17 || (sage==17 && k==5)) && ((add_==ADD1 && (s_c->add[ADD].bonus_clerc=='b' || s_c->add[ADD].bonus_druide=='b') )|| (add_==ADD2 && s_c->add[ADD2].bonus_clerc=='b')))
+                    { /* l => k */
+                        tmp_sort=nb_sorts->nb[i][k];
+                        if (tmp_sort==0 || tabl_sagesse[sage-1][k][0]==0)
+                        { /* pas de bonus si pas de sorts */
                         }
                         else
                         {
-                            tmp_sort=nb_sorts->nb[i][k];
+                            tmp_sort=tmp_sort+tabl_sagesse[sage-1][k][0]-'0';
                         }
+                    }
+                    else
+                    {
+                        tmp_sort=nb_sorts->nb[i][k];
                     }
                     if (l>=tmp_sort)
                     {
