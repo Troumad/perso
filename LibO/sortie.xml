@@ -646,6 +646,21 @@
 	<style:style style:name="T0" style:family="text">
 		<style:text-properties style:text-underline-style="none"/>
 	</style:style>
+    <style:style style:name="T0u" style:family="text">
+        <style:text-properties style:text-underline-style="none" fo:font-style="italic" style:font-style-asian="italic"/>
+    </style:style>
+	<style:style style:name="T0g" style:family="text">
+		<style:text-properties style:text-underline-style="none"  style:text-line-through-style="solid"/>
+	</style:style>
+    <style:style style:name="T0ug" style:family="text">
+        <style:text-properties style:text-underline-style="none" fo:font-style="italic" style:font-style-asian="italic"  style:text-line-through-style="solid"/>
+    </style:style>
+    <style:style style:name="T0b" style:family="text">
+        <style:text-properties style:text-underline-style="none" style:text-line-through-style="solid" style:text-line-through-type="double"/>
+    </style:style>
+    <style:style style:name="T0ub" style:family="text">
+        <style:text-properties style:text-underline-style="none" fo:font-style="italic" style:font-style-asian="italic" style:text-line-through-style="solid" style:text-line-through-type="double"/>
+    </style:style>
 	<style:style style:name="T1" style:family="text">
 		<style:text-properties fo:font-size="8pt" fo:font-style="italic" style:font-style-asian="italic"  fo:font-weight="normal"/>
 	</style:style>
@@ -672,6 +687,15 @@
 	</style:style>
 	<style:style style:name="T8" style:family="text">
 		<style:text-properties fo:font-size="9pt" fo:background-color="#b2ffb2" style:font-size-asian="9pt"/>
+	</style:style>
+	<style:style style:name="T8u" style:family="text">
+		<style:text-properties fo:font-size="9pt" fo:background-color="#b2ffb2" style:font-size-asian="9pt" fo:font-style="italic" style:font-style-asian="italic"/>
+	</style:style>
+	<style:style style:name="T8g" style:family="text">
+		<style:text-properties fo:font-size="9pt" fo:background-color="#b2ffb2" style:font-size-asian="9pt"  style:text-line-through-style="solid"/>
+	</style:style>
+	<style:style style:name="T8ug" style:family="text">
+		<style:text-properties fo:font-size="9pt" fo:background-color="#b2ffb2" style:font-size-asian="9pt" fo:font-style="italic" style:font-style-asian="italic" style:text-line-through-style="solid"/>
 	</style:style>
 	<style:style style:name="T9" style:family="text">
 		<style:text-properties fo:font-size="5pt" style:font-size-asian="5pt" style:font-size-complex="5pt"/>

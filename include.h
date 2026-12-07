@@ -115,9 +115,9 @@
 
 #define FEUILLE_LAR_VOL     17
 
-#define PAS_REGARDE 3
 #define COMPRIS     1
 #define PAS_COMPRIS 2
+#define PAS_REGARDE 3
 
 #define nom_sexe(i) i==0?"Masculin":"Féminin"
 #define maitrise_arme(i) i==0?"Non maitrisée":(i==1?"Maitrisée":(i==2?"Spécialisation":"Double spécialisation"))
@@ -473,7 +473,7 @@ typedef struct
     gchar * pantheon; /* on ne peut mettre un entier car on peut rajouter des items en cours d'utilisation */
     gchar * dieu;
     signed long ** livre_sorts;
-    signed short ** sort_su; /* négatif si pas dans le livre de voyage, 0 si pas du tout, 1 pas regardé, 2 compris, 3 pas compris : voir # define */
+    signed short ** sort_su; /* négatif si pas dans le livre de voyage, 0 si pas du tout, COMPRIS=1, PAS_COMPRIS=2, PAS_REGARDE=3, opposé = hors livre de voyage : voir # define */
     signed short * psi;
     signed short * niv_psi;
     signed short * natif_psi;
@@ -481,6 +481,8 @@ typedef struct
     char cap;
     char ** origine;
     char ori_add1_add2;
+    char aff_sort; /* impression de la liste de sorts complète */
+    char aff_choix_sort; /* affichage de la liste déroulante de sorts */
 } perso;
 
 struct _FenetrePerso
@@ -739,8 +741,8 @@ void ecrit_xml(FILE * sortie, char * ch); /* prise en compte des caractères sp�
 
 /* sorts.c */
 void lire_sorts(char * ici);
-void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,signed short * mag,signed short sage,signed short inte,unsigned short niv,signed short version_);
-void affiche_sort_pretre(char * pantheon,char * dieu,GMarkupDomNode * ooo,unsigned short _cl,char ** origine);
+void aff_nb_sort(GMarkupDomNode * node,struct_classe * s_c,signed short * clerc,signed short * mag,signed short sage,signed short inte,unsigned short niv,signed short version, char aff_choix_sort);
+void affiche_sort_pretre(char * pantheon,char * dieu,GMarkupDomNode * ooo,unsigned short _cl,char ** origine, char aff_sort);
 
 #define DISCIPLINE_PSI donne_discipline_psi()
 struct_sphere * donne_discipline_psi (void);
@@ -876,6 +878,8 @@ void modif_voleur(GtkWidget *appel, FenetrePerso * _perso);
 void modif_active(GtkWidget *appel, FenetrePerso * _perso);
 void modif_psi(GtkWidget *appel, FenetrePerso * _perso);
 void modif_origine(GtkWidget *appel, FenetrePerso * _perso);
+void modif_aff_sort(GtkWidget *appel, FenetrePerso * _perso);
+void modif_aff_choix_sort(GtkWidget *appel, FenetrePerso * _perso);
 void simplifier_arme(GtkWidget *appel, FenetrePerso * _perso);
 GtkComboBox * creation_combo_armure(void);
 GtkComboBox * creation_combo_race(void);

@@ -2,74 +2,35 @@
 <CodeBlocks_layout_file>
 	<FileVersion major="1" minor="0" />
 	<ActiveTarget name="Debug" />
-	<File name="tableaux.c" open="0" top="0" tabpos="2" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="11998" topLine="285" />
-		</Cursor>
-	</File>
 	<File name="tirage.c" open="0" top="0" tabpos="5" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
 			<Cursor1 position="16762" topLine="382" />
 		</Cursor>
 	</File>
-	<File name="fichiers/glade/groupe.glade" open="0" top="0" tabpos="8" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="include.h" open="1" top="0" tabpos="1" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="7010" topLine="124" />
+			<Cursor1 position="20915" topLine="716" />
 		</Cursor>
 	</File>
-	<File name="style.c" open="0" top="0" tabpos="5" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="verif_modif.c" open="0" top="0" tabpos="10" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="10274" topLine="286" />
+			<Cursor1 position="76826" topLine="1770" />
 		</Cursor>
+	</File>
+	<File name="sorts.c" open="1" top="1" tabpos="3" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="39487" topLine="1082" />
+		</Cursor>
+		<Folding>
+			<Collapse line="1698" />
+			<Collapse line="1719" />
+			<Collapse line="1738" />
+			<Collapse line="1873" />
+		</Folding>
 	</File>
 	<File name="main.c" open="0" top="0" tabpos="2" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
 			<Cursor1 position="5477" topLine="156" />
-		</Cursor>
-	</File>
-	<File name="lecture_fichier.c" open="0" top="0" tabpos="10" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="20368" topLine="670" />
-		</Cursor>
-	</File>
-	<File name="chaine.c" open="1" top="0" tabpos="4" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="807" topLine="0" />
-		</Cursor>
-	</File>
-	<File name="gestion_glade.c" open="0" top="0" tabpos="4" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="1872" topLine="31" />
-		</Cursor>
-	</File>
-	<File name="verif_modif.c" open="1" top="0" tabpos="10" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="76834" topLine="1763" />
-		</Cursor>
-	</File>
-	<File name="gestion_fenetre_perso.c" open="1" top="0" tabpos="8" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="17949" topLine="0" />
-		</Cursor>
-	</File>
-	<File name="fichiers/glade/resume.glade" open="0" top="0" tabpos="7" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="5840" topLine="81" />
-		</Cursor>
-	</File>
-	<File name="sorts.c" open="0" top="0" tabpos="8" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="22159" topLine="706" />
-		</Cursor>
-	</File>
-	<File name="modif_perso.c" open="0" top="0" tabpos="4" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="12820" topLine="303" />
-		</Cursor>
-	</File>
-	<File name="fichiers/mongtk.css" open="0" top="0" tabpos="8" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="302" topLine="18" />
 		</Cursor>
 	</File>
 	<File name="fichiers/glade/Dieux.glade" open="0" top="0" tabpos="9" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
@@ -77,59 +38,69 @@
 			<Cursor1 position="1955" topLine="39" />
 		</Cursor>
 	</File>
-	<File name="xml.c" open="0" top="0" tabpos="12" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="6032" topLine="149" />
-		</Cursor>
-	</File>
-	<File name="messages.c" open="1" top="0" tabpos="9" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="messages.c" open="0" top="0" tabpos="9" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
 			<Cursor1 position="808" topLine="50" />
 		</Cursor>
 	</File>
-	<File name="include.h" open="1" top="0" tabpos="1" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="modif_perso.c" open="1" top="0" tabpos="5" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="29328" topLine="888" />
-		</Cursor>
-	</File>
-	<File name="aide_modif.c" open="0" top="0" tabpos="3" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="12342" topLine="234" />
-		</Cursor>
-	</File>
-	<File name="envp.c" open="1" top="0" tabpos="6" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
-		<Cursor>
-			<Cursor1 position="0" topLine="0" />
+			<Cursor1 position="46631" topLine="1320" />
 		</Cursor>
 	</File>
 	<File name="enregistre.c" open="1" top="0" tabpos="2" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="136" topLine="0" />
+			<Cursor1 position="50328" topLine="1167" />
 		</Cursor>
 	</File>
-	<File name="ouverture.c" open="1" top="0" tabpos="5" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="ajouter_enlever_modif.c" open="0" top="0" tabpos="11" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="137" topLine="0" />
+			<Cursor1 position="22575" topLine="573" />
 		</Cursor>
 	</File>
-	<File name="fichiers/glade/menu_perso.glade" open="0" top="0" tabpos="5" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="groupe.c" open="1" top="0" tabpos="9" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="88417" topLine="1268" />
+			<Cursor1 position="26603" topLine="581" />
 		</Cursor>
 	</File>
-	<File name="change_modif.c" open="0" top="0" tabpos="2" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="fichiers/glade/groupe.glade" open="0" top="0" tabpos="8" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="4979" topLine="162" />
+			<Cursor1 position="7010" topLine="124" />
 		</Cursor>
 	</File>
-	<File name="utile.c" open="1" top="0" tabpos="7" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="fichiers/glade/resume.glade" open="0" top="0" tabpos="7" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="5840" topLine="81" />
+		</Cursor>
+	</File>
+	<File name="fichiers/glade/modification.glade" open="1" top="0" tabpos="8" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="116854" topLine="2167" />
+		</Cursor>
+	</File>
+	<File name="fichiers/mongtk.css" open="0" top="0" tabpos="8" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="302" topLine="18" />
+		</Cursor>
+	</File>
+	<File name="tableaux.c" open="0" top="0" tabpos="2" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="11998" topLine="285" />
+		</Cursor>
+	</File>
+	<File name="gestion_glade.c" open="0" top="0" tabpos="4" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="1872" topLine="31" />
+		</Cursor>
+	</File>
+	<File name="utile.c" open="0" top="0" tabpos="7" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
 			<Cursor1 position="13813" topLine="457" />
 		</Cursor>
 	</File>
-	<File name="menu.c" open="0" top="0" tabpos="3" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="envp.c" open="0" top="0" tabpos="6" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="14461" topLine="363" />
+			<Cursor1 position="0" topLine="0" />
 		</Cursor>
 	</File>
 	<File name="dieux.c" open="0" top="0" tabpos="6" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
@@ -137,14 +108,59 @@
 			<Cursor1 position="1007" topLine="3" />
 		</Cursor>
 	</File>
-	<File name="ajouter_enlever_modif.c" open="1" top="1" tabpos="11" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="aide_modif.c" open="0" top="0" tabpos="3" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="22575" topLine="573" />
+			<Cursor1 position="12342" topLine="234" />
 		</Cursor>
 	</File>
-	<File name="groupe.c" open="1" top="0" tabpos="3" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="LibO/sortie.xml" open="1" top="0" tabpos="7" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="15112" topLine="411" />
+			<Cursor1 position="57495" topLine="643" />
+		</Cursor>
+	</File>
+	<File name="menu.c" open="0" top="0" tabpos="3" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="14461" topLine="363" />
+		</Cursor>
+	</File>
+	<File name="lecture_fichier.c" open="0" top="0" tabpos="10" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="20368" topLine="670" />
+		</Cursor>
+	</File>
+	<File name="change_modif.c" open="0" top="0" tabpos="2" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="4979" topLine="162" />
+		</Cursor>
+	</File>
+	<File name="ouverture.c" open="1" top="0" tabpos="6" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="16558" topLine="344" />
+		</Cursor>
+	</File>
+	<File name="fichiers/glade/menu_perso.glade" open="0" top="0" tabpos="5" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="88417" topLine="1268" />
+		</Cursor>
+	</File>
+	<File name="style.c" open="0" top="0" tabpos="5" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="10274" topLine="286" />
+		</Cursor>
+	</File>
+	<File name="gestion_fenetre_perso.c" open="1" top="0" tabpos="4" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="32407" topLine="952" />
+		</Cursor>
+	</File>
+	<File name="xml.c" open="0" top="0" tabpos="12" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="6032" topLine="149" />
+		</Cursor>
+	</File>
+	<File name="chaine.c" open="0" top="0" tabpos="4" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="807" topLine="0" />
 		</Cursor>
 	</File>
 </CodeBlocks_layout_file>

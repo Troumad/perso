@@ -774,7 +774,14 @@ void xml_ecrit_dernier_texte(GMarkupDomNode * node,const char *ch)
         else
         {
         }
-        node->texte[node->nb_texte-1].texte=g_strdup(ch); /* copie du texte                         */
+        if (ch != NULL)
+        {
+            node->texte[node->nb_texte-1].texte=g_strdup(ch); /* copie du texte                         */
+        }
+        else
+        {
+            //node->texte[node->nb_texte-1].texte=g_strdup(" -=- "); /* copie du texte                         */
+        }
     }
     else
     {
