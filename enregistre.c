@@ -575,7 +575,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
     struct_classe * _classe=CLASSE;
     char ch[LONG],aff[LONG],affichage[LONG], * chemin=NULL, * tmp1=NULL, * nom_de_fichier=NULL;
     FILE * fichier;
-    GMarkupDomNode * ooo,* tmp_node, *tmp1_node,* node;
+    GMarkupDomNode * ooo, * ooo_GM,* tmp_node, *tmp1_node,* node;
     signed short bonus=0,taco=20,taco_lan,spmp=20,spp=20,sbb=20,ssou=20,ssor=20,nm=-5,bt=1,taco_tmp=20,bt_tmp=1;
     signed short ca1=0,ca2=0,bonus_ca=0;
     char but_xp[LONG]={0};
@@ -610,34 +610,35 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
          /* début de la construction du corps du fichier odt */
          chemin=chemin_exe();
          sprintf(ch,"%s%cLibO%csortie.xml",chemin,SEPARATEUR,SEPARATEUR);
-         g_free(chemin);
          ooo=g_markup_dom_new(ch,NULL);
+         sprintf(ch,"%s%cLibO%cGM%ccontent.xml",chemin,SEPARATEUR,SEPARATEUR,SEPARATEUR);
+         ooo_GM=g_markup_dom_new(ch,NULL);
+         g_free(chemin);
 
-          if (g_markup_dom_nom (ooo,"actu_xp","name")==NULL)
+          if (g_markup_dom_nom (ooo,"actu_xp","name")==NULL || g_markup_dom_nom (ooo_GM,"intelligence2","name")==NULL) /* test rapide de la présence d'un marqueur spécifique)
           {
-             p_dialog = gtk_message_dialog_new (GTK_WINDOW(_perso->resume->window),GTK_DIALOG_MODAL,GTK_MESSAGE_INFO,GTK_BUTTONS_CLOSE,"Erreur système :\n fichier sortie.xml corrompu");
-             gtk_dialog_run(GTK_DIALOG(p_dialog));
-             gtk_widget_destroy(p_dialog);
+             //p_dialog = gtk_message_dialog_new (GTK_WINDOW(_perso->resume->window),GTK_DIALOG_MODAL,GTK_MESSAGE_INFO,GTK_BUTTONS_CLOSE,"Erreur système :\n fichier sortie.xml corrompu");
+             //gtk_dialog_run(GTK_DIALOG(p_dialog));
+             //gtk_widget_destroy(p_dialog);
           }  /* dernier nom => trouver une erreur dans le fichier xml */
           else
           {
             sprintf(ch,"%s",_perso->perso.nom_fichier);
-            i=strlen(ch);
-            ch[i-4]='o';
-            ch[i-3]='d';
-            ch[i-2]='t';
-            ch[i-1]=0;
-            p_dialog = gtk_message_dialog_new (GTK_WINDOW(_perso->resume->window),GTK_DIALOG_MODAL,GTK_MESSAGE_INFO,GTK_BUTTONS_CLOSE,"Fichier xml : %s\nFichier LibO : %s",_perso->perso.nom_fichier,ch);
+            k=strlen(ch);
+            ch[k-4]=0;
+            p_dialog = gtk_message_dialog_new (GTK_WINDOW(_perso->resume->window),GTK_DIALOG_MODAL,GTK_MESSAGE_INFO,GTK_BUTTONS_CLOSE,"Fichier xml : %s\nFichiers LibO : %s.odt\n              : %s_add2.odt\n              : %s_GM.odt",_perso->perso.nom_fichier,ch,ch,ch);
             gtk_dialog_run(GTK_DIALOG(p_dialog));
             gtk_widget_destroy(p_dialog);
 
             if (!str_isspace (_perso->perso.nom))
             {
                 modif_xml(g_markup_dom_nom (ooo,"nom","name"),_perso->perso.nom);
+                modif_xml(g_markup_dom_nom (ooo_GM,"nom","name"),_perso->perso.nom);
             }
             else
             {
                 modif_xml(g_markup_dom_nom (ooo,"nom","name"),_perso->perso.nom_fichier);
+                modif_xml(g_markup_dom_nom (ooo_GM,"nom","name"),_perso->perso.nom_fichier);
             }
             if (!str_isspace (_perso->perso.joueur))
             {
@@ -650,6 +651,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             if (caract[FORCE]!=18 || caract[POURCENTAGE]==00)
             {
                 modif_xml(g_markup_dom_nom (ooo,"force1","name"),nb_texte(ch,caract[FORCE]));
+                modif_xml(g_markup_dom_nom (ooo_GM,"force1","name"),nb_texte(ch,caract[FORCE]));
             }
             else
             {
@@ -660,6 +662,18 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                 node=node->fils+node->nb_fils-1;  /* accès au dernier fils        */
                 xml_ajoute_fin_attribut(node);    /* rajouter un élément attribut */
                 xml_ecrit_dernier_attribut(node,"text:style-name","T12");
+                sprintf(ch,"%02hd %%",caract[POURCENTAGE]);
+                xml_ajoute_fin_texte(node);
+                xml_ecrit_dernier_texte(node,ch);
+                node=g_markup_dom_nom (ooo,"force1","name");
+                modif_xml(node,"18 ");
+
+                node=g_markup_dom_nom (ooo_gm,"force1","name");
+                modif_xml(node,"18 ");
+                xml_ajoute_fin(node,"text:span"); /* ajout du pourcentage         */
+                node=node->fils+node->nb_fils-1;  /* accès au dernier fils        */
+                xml_ajoute_fin_attribut(node);    /* rajouter un élément attribut */
+                xml_ecrit_dernier_attribut(node,"text:style-name","T2");
                 sprintf(ch,"%02hd %%",caract[POURCENTAGE]);
                 xml_ajoute_fin_texte(node);
                 xml_ecrit_dernier_texte(node,ch);
@@ -2792,6 +2806,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
 
          sprintf(ch,"%s",_perso->perso.nom_fichier);
          i=strlen(ch);
+         ch[i-5]='.';
          ch[i-4]='o';
          ch[i-3]='d';
          ch[i-2]='t';
@@ -2812,7 +2827,6 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
          {
              /* le fichier n'existe pas */
          }
-         tmp1=chemin_exe();
          nom_de_fichier=NULL;
          fichier=enregistre_tmp_xml(ooo,&nom_de_fichier);
          sprintf(affichage,"%s%cLibO%cfeuille.zip",tmp1,SEPARATEUR,SEPARATEUR);
@@ -2943,9 +2957,94 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             g_free(nom_de_fichier);
             nom_de_fichier=NULL;
         }
+         sprintf(ch,"%s",_perso->perso.nom_fichier);
+         i=strlen(ch);
+         ch[i-4]='_';
+         ch[i-3]='G';
+         ch[i-2]='M';
+         ch[i-1]='.';
+         ch[i]='o';
+         ch[i+1]='d';
+         ch[i+2]='t';
+         ch[i+3]=0;
+         fichier = g_fopen(ch, "rb");
+         if (fichier!=NULL) /* Le fichier existe déjà */
+         {
+            fclose(fichier);
+            for (i=0;ch[i]!=0;i++)
+            {
+                aff[i]=ch[i];
+            }
+            aff[i]='~';
+            aff[i+1]=0;
+            copie_fichier(aff,ch);
+         }
+         else
+         {
+             /* le fichier n'existe pas */
+         }
+         tmp1=chemin_exe();
+         nom_de_fichier=NULL;
+         fichier=enregistre_tmp_xml(ooo,&nom_de_fichier);
+         sprintf(affichage,"%s%cLibO%cGM%cfeuille_GM.odt",tmp1,SEPARATEUR,SEPARATEUR,SEPARATEUR);
+         copie_fichier(ch,affichage);
+         if (nom_de_fichier)
+         {
+            fclose(fichier);
+            fichier=g_fopen(nom_de_fichier,"r");
+         }
+         else
+         { /* le vrai fichier temporaire est actif */
+         }
+        f_zip=zip_open(ch,ZIP_CREATE,NULL);
+        if (f_zip==NULL)
+        {
+            printf("Erreur lors de l'ouverture de %s : %s\n",ch,zip_strerror(f_zip));
+        }
+        else
+        { /* l'ouverture de xml bien passée */
+        }
+        n_zip=zip_source_filep(f_zip,fichier,0,0); /* récupération du fichier sous forme FILE * sans avoir à le copier sur le disque */
+        if (n_zip==NULL)
+        {
+            printf("Erreur lors de l'ouverture de content.xml : %s\n",zip_strerror(f_zip));
+        }
+        else
+        { /* l'ouverture de xml bien passée */
+        }
+        if (zip_file_replace(f_zip,zip_name_locate(f_zip,"content.xml",ZIP_FL_NOCASE) ,n_zip,ZIP_FL_OVERWRITE)!=0) /* on l'injecte dans l'archive en lui donnant un nom */
+        {
+            printf("Erreur lors de l'insertion de content.xml dans %s : %s\n",ch,zip_strerror(f_zip));
+        }
+        else
+        { /* l'insertion c'est bien faite */
+        }
+        if (zip_close(f_zip)!=0)   /* on ferme l'archive */
+        {
+            printf("Erreur lors de la fermeture du fichier %s : %s\n",ch,zip_strerror(f_zip));
+        }
+        else
+        { /* l'enregistrement c'est bien fait */
+        }
+        if (nom_de_fichier)
+        {
+            fclose(fichier);
+            g_free(nom_de_fichier);
+            nom_de_fichier=NULL;
+        }
+        else
+        { /* le vrai fichier temporaire est actif */
+        }
+
         g_free(tmp1);
     }
     g_markup_dom_free(ooo);
+    g_markup_dom_free(ooo_GM);
+
+
+
+
+
     /* fin enregistement .odt */
 
     /* début enregistrement .pers */
