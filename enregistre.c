@@ -615,11 +615,20 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
          ooo_GM=g_markup_dom_new(ch,NULL);
          g_free(chemin);
 
-          if (g_markup_dom_nom (ooo,"actu_xp","name")==NULL || g_markup_dom_nom (ooo_GM,"intelligence2","name")==NULL) /* test rapide de la présence d'un marqueur spécifique)
+          if (g_markup_dom_nom (ooo,"actu_xp","name")==NULL || g_markup_dom_nom (ooo_GM,"intelligence2","name")==NULL) /* test rapide de la présence d'un marqueur spécifique) */
           {
-             p_dialog = gtk_message_dialog_new (GTK_WINDOW(_perso->resume->window),GTK_DIALOG_MODAL,GTK_MESSAGE_INFO,GTK_BUTTONS_CLOSE,"Erreur système :\n fichier sortie.xml corrompu");
-             gtk_dialog_run(GTK_DIALOG(p_dialog));
-             gtk_widget_destroy(p_dialog);
+             if (g_markup_dom_nom (ooo,"actu_xp","name")==NULL)
+             {
+                 p_dialog = gtk_message_dialog_new (GTK_WINDOW(_perso->resume->window),GTK_DIALOG_MODAL,GTK_MESSAGE_INFO,GTK_BUTTONS_CLOSE,"Erreur système :\n fichier sortie.xml corrompu");
+                 gtk_dialog_run(GTK_DIALOG(p_dialog));
+                 gtk_widget_destroy(p_dialog);
+             }
+             if (g_markup_dom_nom (ooo_GM,"intelligence2","name")==NULL)
+             {
+                 p_dialog = gtk_message_dialog_new (GTK_WINDOW(_perso->resume->window),GTK_DIALOG_MODAL,GTK_MESSAGE_INFO,GTK_BUTTONS_CLOSE,"Erreur système :\n fichier content.xml de GM corrompu");
+                 gtk_dialog_run(GTK_DIALOG(p_dialog));
+                 gtk_widget_destroy(p_dialog);
+             }
           }  /* dernier nom => trouver une erreur dans le fichier xml */
           else
           {
@@ -668,7 +677,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                 node=g_markup_dom_nom (ooo,"force1","name");
                 modif_xml(node,"18 ");
 
-                node=g_markup_dom_nom (ooo_gm,"force1","name");
+                node=g_markup_dom_nom (ooo_GM,"force1","name");
                 modif_xml(node,"18 ");
                 xml_ajoute_fin(node,"text:span"); /* ajout du pourcentage         */
                 node=node->fils+node->nb_fils-1;  /* accès au dernier fils        */

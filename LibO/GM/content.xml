@@ -2687,7 +2687,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.a15" table:number-columns-spanned="15" office:value-type="string">
-						<text:p text:style-name="P4" loext:marker-style-name="T2"/>
+						<text:p text:style-name="P4" loext:marker-style-name="T2">
 							<text:span text:style-name="T2" name="intelligence7" />
 						</text.p>
 					</table:table-cell>
@@ -2706,7 +2706,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.p15" table:number-columns-spanned="19" office:value-type="string">
-						<text:p text:style-name="P4" loext:marker-style-name="T2"/>
+						<text:p text:style-name="P4" loext:marker-style-name="T2">
 							<text:span text:style-name="T2" name="intelligence5" />
 						</text.p>
 					</table:table-cell>

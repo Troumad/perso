@@ -1,0 +1,145 @@
+<document type="perso">
+ <caracteristique>
+  <c name="force">9</c>
+  <c name="intelligence">18</c>
+  <c name="sagesse">8</c>
+  <c name="dexterite">19</c>
+  <c name="constitution">16</c>
+  <c name="charisme">8</c>
+  <c name="beaute">13</c>
+  <c name="humour">15</c>
+  <c name="pourcentage">48</c>
+ </caracteristique>
+ <race>Gnome des profondeurs</race>
+ <sexe>Masculin</sexe>
+ <version>ADD2</version>
+ <profession>
+ <p niv="7" xp="62500">Illusionniste</p>
+ <p niv="7" xp="62500">Voleur</p>
+ </profession>
+ <armure>
+   <bague mag='1' />
+  <armure1 mag='0' ac='-3'>Bracelets CA 6</armure1>
+  <armure2 mag='0' ac='1'>Aucune</armure2>
+ </armure>
+ <save spmp='9' sbb='5' spp='7' ssor='6' ssoo='9' />
+ <armes>
+ </armes>
+ <pdv>
+  <pdv_n niv='1'>6</pdv_n>
+  <pdv_n niv='2'>7</pdv_n>
+  <pdv_n niv='3'>6</pdv_n>
+  <pdv_n niv='4'>6</pdv_n>
+  <pdv_n niv='5'>6</pdv_n>
+  <pdv_n niv='6'>6</pdv_n>
+  <pdv_n niv='7'>7</pdv_n>
+ </pdv>
+ <competence>
+  <comp niv='1'>Acrobatie</comp>
+  <comp niv='1'>Canotage</comp>
+  <comp niv='1'>Connaissance des Sorts</comp>
+  <comp niv='1'>Cordonnerie</comp>
+  <comp niv='1'>Équitation à Terre</comp>
+  <comp niv='1'>Funambulisme</comp>
+  <comp niv='1'>Lecture/Écriture</comp>
+  <comp niv='1'>Nage</comp>
+  <comp niv='1'>Pose de Collets</comp>
+  <comp niv='1'>Sens des distances</comp>
+  <comp niv='1'>Chasse</comp>
+ </competence>
+ <voleur>
+  <vol name='pickpoket'>35</vol>
+  <vol name='crochetage'>75</vol>
+  <vol name='reperage'>65</vol>
+  <vol name='dpl_sil'>65</vol>
+  <vol name='dis_ombre'>70</vol>
+  <vol name='ecoute_porte'>60</vol>
+  <vol name='escalade'>80</vol>
+  <vol name='lecture'>0</vol>
+  <vol name='marcher_corde_raide'>0</vol>
+  <vol name='saut_perche'>0</vol>
+  <vol name='saut_hauteur'>0</vol>
+  <vol name='saut_longueur_sans_elan'>0</vol>
+  <vol name='saut_longueur_elan'>0</vol>
+  <vol name='man_acrobat_attaque'>0</vol>
+  <vol name='man_acrobat_evasion'>0</vol>
+  <vol name='man_acrobat_chute'>0</vol>
+  <vol name='Pickpocket'>0</vol>
+ </voleur>
+ <pantheon>
+  <dieu>  Aucun</dieu>
+ Celte
+ </pantheon>
+ <com>
+Épée courte +3(+ anneau de protection +1, protection de 2 conte derros)
+ </com>
+ <mag>
+  <niv niv='1'>
+  <sort niv="2" clef="14" voyage="0">Amitié</sort>
+  <sort niv="1" clef="44" voyage="0">Changement d'Apparence</sort>
+  <sort niv="2" clef="70" voyage="0">Eau de feu</sort>
+  <sort niv="1" clef="82" voyage="0">Familier</sort>
+  <sort niv="1" clef="96" voyage="0">Force Fantasmatique</sort>
+  <sort niv="1" clef="120" voyage="0">Message</sort>
+  <sort niv="1" clef="136" voyage="0">Patte d'Araignée</sort>
+  <sort niv="1" clef="140" voyage="0">Poing de pierre</sort>
+  <sort niv="1" clef="145" voyage="0">Projectile Magique</sort>
+  <sort niv="3" clef="159" voyage="0">Saut</sort>
+  <sort niv="1" clef="251" voyage="0">Sommeil</sort>
+  </niv>
+  <niv niv='2'>
+  <sort niv="1" clef="275" voyage="0">Cécité</sort>
+  <sort niv="2" clef="283" voyage="0">Conjuration d'un essaim</sort>
+  <sort niv="3" clef="285" voyage="0">Corde enchantée</sort>
+  <sort niv="1" clef="343" voyage="0">Force fantasmatique majeure</sort>
+  <sort niv="1" clef="354" voyage="0">Invisibilité</sort>
+  <sort niv="3" clef="1245" voyage="0">Toile d'Araignée</sort>
+  </niv>
+  <niv niv='3'>
+  <sort niv="3" clef="431" voyage="0">Boule de feu</sort>
+  <sort niv="2" clef="447" voyage="0">Conjuration de monstres I</sort>
+  <sort niv="3" clef="486" voyage="0">Dissipation de la magie</sort>
+  <sort niv="1" clef="505" voyage="0">Forme ectoplasmique</sort>
+  <sort niv="1" clef="511" voyage="0">Immobilisation des personnes</sort>
+  <sort niv="2" clef="513" voyage="0">Infravision</sort>
+  <sort niv="1" clef="515" voyage="0">Invisibilité, rayon de 3 mètres</sort>
+  <sort niv="1" clef="640" voyage="0">Révélation de l’Invisible</sort>
+  </niv>
+ </mag>
+ <taille>107</taille>
+ <poids>29</poids>
+ <nom>
+  <perso>Foncix  </perso>
+  <joueur>Samuel  </joueur>
+ </nom>
+ <couleur>
+  <cheveux>Chauve</cheveux>
+  <peau>Noire</peau>
+  <yeux>Violet</yeux>
+ </couleur>
+ <classoc></classoc>
+ <age>0 ans</age>
+ <alignement>BC</alignement>
+ <cap>o</cap>
+ <origines>
+  <version>1</version>
+  <add1>
+   <ori>1</ori>
+   <ori>ind</ori>
+   <ori>arc</ori>
+  </add1>
+  <add2>
+   <ori>2</ori>
+   <ori>perso</ori>
+   <ori>RO</ori>
+   <ori>magie</ori>
+   <ori>psi</ori>
+   <ori>nain</ori>
+   <ori>gnome</ori>
+   <ori>ind</ori>
+   <ori>bar</ori>
+   <ori>humanoide</ori>
+   <ori>elfe</ori>
+  </add2>
+ </origines>
+</document>
