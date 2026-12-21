@@ -617,9 +617,9 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
 
           if (g_markup_dom_nom (ooo,"actu_xp","name")==NULL || g_markup_dom_nom (ooo_GM,"intelligence2","name")==NULL) /* test rapide de la présence d'un marqueur spécifique)
           {
-             //p_dialog = gtk_message_dialog_new (GTK_WINDOW(_perso->resume->window),GTK_DIALOG_MODAL,GTK_MESSAGE_INFO,GTK_BUTTONS_CLOSE,"Erreur système :\n fichier sortie.xml corrompu");
-             //gtk_dialog_run(GTK_DIALOG(p_dialog));
-             //gtk_widget_destroy(p_dialog);
+             p_dialog = gtk_message_dialog_new (GTK_WINDOW(_perso->resume->window),GTK_DIALOG_MODAL,GTK_MESSAGE_INFO,GTK_BUTTONS_CLOSE,"Erreur système :\n fichier sortie.xml corrompu");
+             gtk_dialog_run(GTK_DIALOG(p_dialog));
+             gtk_widget_destroy(p_dialog);
           }  /* dernier nom => trouver une erreur dans le fichier xml */
           else
           {
