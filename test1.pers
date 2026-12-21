@@ -19,10 +19,10 @@
  </profession>
  <armure>
    <bague mag='1' />
-  <armure1 mag='0' ac='0'>Bracelets CA 6</armure1>
-  <armure2 mag='0' ac='0'>Aucune</armure2>
+  <armure1 mag='0' ac='-3'>Bracelets CA 6</armure1>
+  <armure2 mag='0' ac='1'>Aucune</armure2>
  </armure>
- <save spmp='20' sbb='20' spp='20' ssor='20' ssoo='20' />
+ <save spmp='9' sbb='5' spp='7' ssor='6' ssoo='9' />
  <armes>
  </armes>
  <pdv>

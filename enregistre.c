@@ -24,11 +24,11 @@
 #include <math.h>
 
 void ecrit_ch(FILE * sortie, char * ch);
-void force_xml(GMarkupDomNode * ooo,gchar * ch2,gchar * ch3,gchar * ch4,gchar * ch5,gchar * ch6);
-void intelligence_xml(GMarkupDomNode * ooo,unsigned short inte,unsigned short version_);
-void sagesse_xml(GMarkupDomNode * ooo,unsigned short sage);
-void dexterite_xml(GMarkupDomNode * ooo,unsigned short dexterite,signed short vers_);
-void constitution_xml(GMarkupDomNode * ooo,unsigned short constit);
+void force_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,gchar * ch2,gchar * ch3,gchar * ch4,gchar * ch5,gchar * ch6);
+void intelligence_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned short inte,unsigned short version_);
+void sagesse_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned short sage);
+void dexterite_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned short dexterite,signed short vers_);
+void constitution_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned short constit);
 void charisme_xml(GMarkupDomNode * ooo,gchar * ch2,gchar * ch3,gchar * ch4);
 void vade_retro(signed short niv, signed short vers_, GMarkupDomNode * ooo );
 signed long but_xp_classe(struct_classe * s_c,struct_race * s_r,unsigned short niv,unsigned short version_t);
@@ -100,28 +100,41 @@ char * verif_ext(char * _nom,char * ext)
     return pt;
 }
 
-void force_xml(GMarkupDomNode * ooo,gchar * ch2,gchar * ch3,gchar * ch4,gchar * ch5,gchar * ch6)
+void force_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,gchar * ch2,gchar * ch3,gchar * ch4,gchar * ch5,gchar * ch6)
 {
     modif_xml(g_markup_dom_nom (ooo,"force2","name"),ch2);
     modif_xml(g_markup_dom_nom (ooo,"force3","name"),ch3);
     modif_xml(g_markup_dom_nom (ooo,"force4","name"),ch4);
     modif_xml(g_markup_dom_nom (ooo,"force5","name"),ch5);
     modif_xml(g_markup_dom_nom (ooo,"force6","name"),ch6);
+
+    modif_xml(g_markup_dom_nom (ooo_GM,"force2","name"),ch2);
+    modif_xml(g_markup_dom_nom (ooo_GM,"force3","name"),ch3);
+    modif_xml(g_markup_dom_nom (ooo_GM,"force4","name"),ch4);
+    modif_xml(g_markup_dom_nom (ooo_GM,"force5","name"),ch5);
+    modif_xml(g_markup_dom_nom (ooo_GM,"force6","name"),ch6);
 }
 
-void intelligence_xml(GMarkupDomNode * ooo,unsigned short inte,unsigned short version_)
+void intelligence_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned short inte,unsigned short version_)
 {
     inte--;
     if (version_==ADD1)
     {
         /*if (tabl_inte1[inte][0][1]==0 && tabl_inte1[inte][0][0]>'1')
             modif_xml(g_markup_dom_nom (ooo,"nb_lang_int","name"),"Nombre de langues");*/
-        modif_xml(g_markup_dom_nom (ooo,"intelligence2","name"),tabl_inte1[inte][0]);
+        modif_xml(g_markup_dom_nom (ooo,"","name"),tabl_inte1[inte][0]);
         modif_xml(g_markup_dom_nom (ooo,"intelligence3","name"),tabl_inte1[inte][1]);
         modif_xml(g_markup_dom_nom (ooo,"intelligence4","name"),tabl_inte1[inte][2]);
         modif_xml(g_markup_dom_nom (ooo,"intelligence5","name"),tabl_inte1[inte][3]);
         modif_xml(g_markup_dom_nom (ooo,"intelligence6","name"),tabl_inte1[inte][4]);
-        modif_xml(g_markup_dom_nom (ooo,"intelligence6_com","name"),"nb min sort");
+        modif_xml(g_markup_dom_nom (ooo,"intelligence6_com","name"),"nb min sorts");
+
+        modif_xml(g_markup_dom_nom (ooo_GM,"intelligence2","name"),tabl_inte1[inte][0]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"intelligence3","name"),tabl_inte1[inte][1]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"intelligence4","name"),tabl_inte1[inte][2]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"intelligence5","name"),tabl_inte1[inte][3]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"intelligence6","name"),tabl_inte1[inte][4]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"intelligence6_com","name"),"Nb. min. de sorts");
     }
     else
     {
@@ -132,10 +145,16 @@ void intelligence_xml(GMarkupDomNode * ooo,unsigned short inte,unsigned short ve
         modif_xml(g_markup_dom_nom (ooo,"intelligence4","name"),tabl_inte2[inte][2]);
         modif_xml(g_markup_dom_nom (ooo,"intelligence5","name"),tabl_inte2[inte][3]);
         modif_xml(g_markup_dom_nom (ooo,"intelligence6","name"),tabl_inte2[inte][4]);
+
+        modif_xml(g_markup_dom_nom (ooo_GM,"intelligence2","name"),tabl_inte2[inte][0]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"intelligence3","name"),tabl_inte2[inte][1]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"intelligence4","name"),tabl_inte2[inte][2]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"intelligence5","name"),tabl_inte2[inte][3]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"intelligence6","name"),tabl_inte2[inte][4]);
     }
 }
 
-void sagesse_xml(GMarkupDomNode * ooo,unsigned short sage)
+void sagesse_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned short sage)
 {
     char ch[LONG];
     signed short i;
@@ -155,9 +174,15 @@ void sagesse_xml(GMarkupDomNode * ooo,unsigned short sage)
     modif_xml(g_markup_dom_nom (ooo,"sagesse3","name"),tabl_sagesse[sage][1]);
     modif_xml(g_markup_dom_nom (ooo,"sagesse4","name"),tabl_sagesse[sage][2]);
     modif_xml(g_markup_dom_nom (ooo,"sagesse5","name"),tabl_sagesse[sage][3]);
+
+    modif_xml(g_markup_dom_nom (ooo_GM,"sagesse3","name"),tabl_sagesse[sage][1]);
+    modif_xml(g_markup_dom_nom (ooo_GM,"sagesse4","name"),tabl_sagesse[sage][2]);
+    modif_xml(g_markup_dom_nom (ooo_GM,"sagesse5","name"),tabl_sagesse[sage][3]);
+
     if (tabl_sagesse[sage][5][0]==0 || tabl_sagesse[sage][5][0]=='0')
     {
         modif_xml(g_markup_dom_nom (ooo,"sagesse6","name"),tabl_sagesse[sage][4]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"sagesse6","name"),tabl_sagesse[sage][4]);
     }
     else
     {
@@ -174,12 +199,16 @@ void sagesse_xml(GMarkupDomNode * ooo,unsigned short sage)
             sprintf(ch,"%s+%s+%s+%s",tabl_sagesse[sage][4],tabl_sagesse[sage][5],tabl_sagesse[sage][6],tabl_sagesse[sage][7]);
         }
         modif_xml(g_markup_dom_nom (ooo,"sagesse6","name"),ch);
+        modif_xml(g_markup_dom_nom (ooo_GM,"sagesse6","name"),ch);
     }
     modif_xml(g_markup_dom_nom (ooo,"sagesse7","name"),tabl_sagesse[sage][8]);
     modif_xml(g_markup_dom_nom (ooo,"sagesse8","name"),tabl_sagesse[sage][10]);
+
+    modif_xml(g_markup_dom_nom (ooo_GM,"sagesse7","name"),tabl_sagesse[sage][8]);
+    //modif_xml(g_markup_dom_nom (ooo_GM,"sagesse8","name"),tabl_sagesse[sage][10]);
 }
 
-void dexterite_xml(GMarkupDomNode * ooo,unsigned short dexterite, signed short vers_)
+void dexterite_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned short dexterite, signed short vers_)
 {
     signed short i;
     gchar ch[16];
@@ -188,6 +217,11 @@ void dexterite_xml(GMarkupDomNode * ooo,unsigned short dexterite, signed short v
         modif_xml(g_markup_dom_nom (ooo,"dexterite2","name"),tabl_dexterite[vers_][dexterite][0]);
         modif_xml(g_markup_dom_nom (ooo,"dexterite3","name"),tabl_dexterite[vers_][dexterite][1]);
         modif_xml(g_markup_dom_nom (ooo,"dexterite4","name"),tabl_dexterite[vers_][dexterite][2]);
+
+        modif_xml(g_markup_dom_nom (ooo_GM,"dexterite2","name"),tabl_dexterite[vers_][dexterite][0]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"dexterite3","name"),tabl_dexterite[vers_][dexterite][1]);
+        modif_xml(g_markup_dom_nom (ooo_GM,"dexterite4","name"),tabl_dexterite[vers_][dexterite][2]);
+
         sscanf(tabl_dexterite[vers_][dexterite][2],"%hd",&i);
         if (i>0)
         {
@@ -200,9 +234,12 @@ void dexterite_xml(GMarkupDomNode * ooo,unsigned short dexterite, signed short v
         modif_xml(g_markup_dom_nom (ooo,"sdext","name"),ch);
         modif_xml(g_markup_dom_nom (ooo,"dext1","name"),tabl_dexterite[vers_][dexterite][2]);
         modif_xml(g_markup_dom_nom (ooo,"dext2","name"),tabl_dexterite[vers_][dexterite][2]);
+
+        //modif_xml(g_markup_dom_nom (ooo,"sdext","name"),ch);
+        modif_xml(g_markup_dom_nom (ooo_GM,"dext1","name"),tabl_dexterite[vers_][dexterite][2]);
 }
 
-void constitution_xml(GMarkupDomNode * ooo,unsigned short constit)
+void constitution_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned short constit)
 {
     constit--;
     modif_xml(g_markup_dom_nom (ooo,"constitution2","name"),tabl_constit[constit][0]);
@@ -210,6 +247,12 @@ void constitution_xml(GMarkupDomNode * ooo,unsigned short constit)
     modif_xml(g_markup_dom_nom (ooo,"constitution4","name"),tabl_constit[constit][2]);
     modif_xml(g_markup_dom_nom (ooo,"constitution5","name"),tabl_constit[constit][3]);
     modif_xml(g_markup_dom_nom (ooo,"constitution6","name"),tabl_constit[constit][4]);
+
+    modif_xml(g_markup_dom_nom (ooo_GM,"constitution2","name"),tabl_constit[constit][0]);
+    modif_xml(g_markup_dom_nom (ooo_GM,"constitution3","name"),tabl_constit[constit][1]);
+    modif_xml(g_markup_dom_nom (ooo_GM,"constitution4","name"),tabl_constit[constit][2]);
+    modif_xml(g_markup_dom_nom (ooo_GM,"constitution5","name"),tabl_constit[constit][3]);
+    modif_xml(g_markup_dom_nom (ooo_GM,"constitution6","name"),tabl_constit[constit][4]);
 }
 
 void charisme_xml(GMarkupDomNode * ooo,gchar * ch2,gchar * ch3,gchar * ch4)
@@ -690,7 +733,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
 
             sprintf(affichage,"Sexe : %s",nom_sexe[sexe]);
             modif_xml(g_markup_dom_nom (ooo,"sexe","name"),affichage);
-            modif_xml(g_markup_dom_nom (ooo_GM,"sexe","name"),affichage);
+            modif_xml(g_markup_dom_nom (ooo_GM,"sexe","name"),nom_sexe[sexe]);
             if (_version==ADD || race->add[ADD2].nom==NULL)
             { /* choix de la version pour afficher la race */
                 vers_race=ADD;
@@ -701,7 +744,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             }
             sprintf(affichage,"Race : %s",race->add[vers_race].nom);
             modif_xml(g_markup_dom_nom (ooo,"race","name"),affichage);
-            modif_xml(g_markup_dom_nom (ooo_GM,"race","name"),affichage);
+            modif_xml(g_markup_dom_nom (ooo_GM,"race","name"),race->add[vers_race].nom);
 
             ch[0]=0;
             if (caract[SAGESSE]>18 && _version!=ADD1)
@@ -825,6 +868,27 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             modif_xml(g_markup_dom_nom (ooo,"age","name"),nb_texte(ch,_perso->perso.age));
             modif_xml(g_markup_dom_nom (ooo_GM,"age","name"),nb_texte(ch,_perso->perso.age));
             modif_xml(g_markup_dom_nom (ooo,"alignement","name"),algnm[_perso->perso.alignement]);
+            if ((_perso->perso.dieu!=NULL && _perso->perso.dieu[0]!=0) || (_perso->perso.pantheon!=NULL && _perso->perso.pantheon[0]!=0) )
+            {
+                if (_perso->perso.pantheon!=NULL && _perso->perso.pantheon[0]!=0)
+                {
+                    sprintf(ch,"%s/",_perso->perso.pantheon);
+                }
+                else
+                {
+                    ch[0]='/';
+                    ch[1]=0;
+                }
+                if (_perso->perso.dieu!=NULL && _perso->perso.dieu[0]!=0)
+                {
+                    g_strlcat(ch,_perso->perso.dieu,LONG);
+                }
+                else
+                {
+                    g_strlcat(ch,"-",LONG);
+                }
+                modif_xml(g_markup_dom_nom (ooo_GM,"dieu","name"),ch);
+            }
             if (_perso->perso.dieu!=NULL && _perso->perso.dieu[0]!=0)
             {
                 sprintf(ch,"Dieu : %s",_perso->perso.dieu);
@@ -1308,43 +1372,43 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             {
                switch(caract[FORCE])
                {
-                    case 1  : force_xml(ooo,"-5","-4","-450","1","0%");taco_tmp=taco+5;bonus=-4;break;
-                    case 2  : force_xml(ooo,"-3","-2","-400","1","0%");taco_tmp=taco+4;bonus=-2;break;
-                    case 3  : force_xml(ooo,"-3","-1","-350","2","0%");taco_tmp=taco+3;bonus=-1;break;
+                    case 1  : force_xml(ooo,ooo_GM,"-5","-4","-450","1","0%");taco_tmp=taco+5;bonus=-4;break;
+                    case 2  : force_xml(ooo,ooo_GM,"-3","-2","-400","1","0%");taco_tmp=taco+4;bonus=-2;break;
+                    case 3  : force_xml(ooo,ooo_GM,"-3","-1","-350","2","0%");taco_tmp=taco+3;bonus=-1;break;
                     case 4  :
-                    case 5  : force_xml(ooo,"-2","-1","-250","2","0%");taco_tmp=taco+2;bonus=-1;break;
+                    case 5  : force_xml(ooo,ooo_GM,"-2","-1","-250","2","0%");taco_tmp=taco+2;bonus=-1;break;
                     case 6  :
-                    case 7  : force_xml(ooo,"-1","","-150","2","0%");taco_tmp=taco+1;break;
+                    case 7  : force_xml(ooo,ooo_GM,"-1","","-150","2","0%");taco_tmp=taco+1;break;
                     case 8  :
-                    case 9  : force_xml(ooo,"","","","2","1%");break;
+                    case 9  : force_xml(ooo,ooo_GM,"","","","2","1%");break;
                     case 10 :
-                    case 11 : force_xml(ooo,"","","","2","2%");break;
+                    case 11 : force_xml(ooo,ooo_GM,"","","","2","2%");break;
                     case 12 :
-                    case 13 : force_xml(ooo,"","","+100","2","4%");break;
+                    case 13 : force_xml(ooo,ooo_GM,"","","+100","2","4%");break;
                     case 14 :
-                    case 15 : force_xml(ooo,"","","+200","2","7%");break;
-                    case 16 : force_xml(ooo,"","+1","+350","3","10%");bonus=+1;break;
-                    case 17 : force_xml(ooo,"+1","+1","+500","3","13%");taco_tmp=taco-1;bonus=+1;break;
+                    case 15 : force_xml(ooo,ooo_GM,"","","+200","2","7%");break;
+                    case 16 : force_xml(ooo,ooo_GM,"","+1","+350","3","10%");bonus=+1;break;
+                    case 17 : force_xml(ooo,ooo_GM,"+1","+1","+500","3","13%");taco_tmp=taco-1;bonus=+1;break;
                     case 18 : if (caract[POURCENTAGE]==0)
-                                       {force_xml(ooo,"+1","+2","+750","3","16%");taco_tmp=taco-1;bonus=+2;}
+                                       {force_xml(ooo,ooo_GM,"+1","+2","+750","3","16%");taco_tmp=taco-1;bonus=+2;}
                               else if (caract[POURCENTAGE]<51)
-                                       {force_xml(ooo,"+1","+3","1000","3","20%");taco_tmp=taco-1;bonus=+3;}
+                                       {force_xml(ooo,ooo_GM,"+1","+3","1000","3","20%");taco_tmp=taco-1;bonus=+3;}
                               else if (caract[POURCENTAGE]<76)
-                                       {force_xml(ooo,"+2","+3","+1250","4","25%");taco_tmp=taco-2;bonus=+3;}
+                                       {force_xml(ooo,ooo_GM,"+2","+3","+1250","4","25%");taco_tmp=taco-2;bonus=+3;}
                               else if (caract[POURCENTAGE]<91)
-                                       {force_xml(ooo,"+2","+4","+1500","4","30%");taco_tmp=taco-2;bonus=+4;}
+                                       {force_xml(ooo,ooo_GM,"+2","+4","+1500","4","30%");taco_tmp=taco-2;bonus=+4;}
                               else if (caract[POURCENTAGE]<100)
-                                       {force_xml(ooo,"+2","+5","+2000","4","35%");taco_tmp=taco-2;bonus=+5;}
+                                       {force_xml(ooo,ooo_GM,"+2","+5","+2000","4","35%");taco_tmp=taco-2;bonus=+5;}
                               else
-                                       {force_xml(ooo,"+3","+6","+3000","5","40%");taco_tmp=taco-3;bonus=+6;}
+                                       {force_xml(ooo,ooo_GM,"+3","+6","+3000","5","40%");taco_tmp=taco-3;bonus=+6;}
                               break;
-                    case 19 : force_xml(ooo,"+3","+7","4500","7","50%");taco_tmp=taco-3;bonus=+7;break;
-                    case 20 : force_xml(ooo,"+3","+8","5000","7","60%");taco_tmp=taco-3;bonus=+8;break;
-                    case 21 : force_xml(ooo,"+4","+9","6000","9","70%");taco_tmp=taco-4;bonus=+9;break;
-                    case 22 : force_xml(ooo,"+4","+10","7500","11","80%");taco_tmp=taco-4;bonus=+10;break;
-                    case 23 : force_xml(ooo,"+5","+11","9000","11","90%");taco_tmp=taco-5;bonus=+11;break;
-                    case 24 : force_xml(ooo,"+6","+12","12000","19","100%");taco_tmp=taco-6;bonus=+12;break;
-                    case 25 : force_xml(ooo,"+7","+14","15000","19","100%");taco_tmp=taco-7;bonus=+14;break;
+                    case 19 : force_xml(ooo,ooo_GM,"+3","+7","4500","7","50%");taco_tmp=taco-3;bonus=+7;break;
+                    case 20 : force_xml(ooo,ooo_GM,"+3","+8","5000","7","60%");taco_tmp=taco-3;bonus=+8;break;
+                    case 21 : force_xml(ooo,ooo_GM,"+4","+9","6000","9","70%");taco_tmp=taco-4;bonus=+9;break;
+                    case 22 : force_xml(ooo,ooo_GM,"+4","+10","7500","11","80%");taco_tmp=taco-4;bonus=+10;break;
+                    case 23 : force_xml(ooo,ooo_GM,"+5","+11","9000","11","90%");taco_tmp=taco-5;bonus=+11;break;
+                    case 24 : force_xml(ooo,ooo_GM,"+6","+12","12000","19","100%");taco_tmp=taco-6;bonus=+12;break;
+                    case 25 : force_xml(ooo,ooo_GM,"+7","+14","15000","19","100%");taco_tmp=taco-7;bonus=+14;break;
                     default : break;
                 }
             }
@@ -1352,53 +1416,56 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             {
                 switch(caract[FORCE])
                 {
-                    case 1  : force_xml(ooo,"-5","-4","1/3","1","0%");taco_tmp=taco+5;bonus=-4;break;
-                    case 2  : force_xml(ooo,"-3","-2","1/5","1","0%");taco_tmp=taco+4;bonus=-2;break;
-                    case 3  : force_xml(ooo,"-3","-1","5/10","2","0%");taco_tmp=taco+3;bonus=-1;break;
+                    case 1  : force_xml(ooo,ooo_GM,"-5","-4","1/3","1","0%");taco_tmp=taco+5;bonus=-4;break;
+                    case 2  : force_xml(ooo,ooo_GM,"-3","-2","1/5","1","0%");taco_tmp=taco+4;bonus=-2;break;
+                    case 3  : force_xml(ooo,ooo_GM,"-3","-1","5/10","2","0%");taco_tmp=taco+3;bonus=-1;break;
                     case 4  :
-                    case 5  : force_xml(ooo,"-2","-1","10/25","3","0%");taco_tmp=taco+2;bonus=-1;break;
+                    case 5  : force_xml(ooo,ooo_GM,"-2","-1","10/25","3","0%");taco_tmp=taco+2;bonus=-1;break;
                     case 6  :
-                    case 7  : force_xml(ooo,"-1","","20/55","4","0%");taco_tmp=taco+1;break;
+                    case 7  : force_xml(ooo,ooo_GM,"-1","","20/55","4","0%");taco_tmp=taco+1;break;
                     case 8  :
-                    case 9  : force_xml(ooo,"","","35/90","5","1%");break;
+                    case 9  : force_xml(ooo,ooo_GM,"","","35/90","5","1%");break;
                     case 10 :
-                    case 11 : force_xml(ooo,"","","40/115","6","2%");break;
+                    case 11 : force_xml(ooo,ooo_GM,"","","40/115","6","2%");break;
                     case 12 :
-                    case 13 : force_xml(ooo,"","","45/140","7","4%");break;
+                    case 13 : force_xml(ooo,ooo_GM,"","","45/140","7","4%");break;
                     case 14 :
-                    case 15 : force_xml(ooo,"","","55/170","8","7%");break;
-                    case 16 : force_xml(ooo,"","+1","70/195","9","10%");bonus=+1;break;
-                    case 17 : force_xml(ooo,"+1","+1","85/220","10","13%");taco_tmp=taco-1;bonus=+1;break;
+                    case 15 : force_xml(ooo,ooo_GM,"","","55/170","8","7%");break;
+                    case 16 : force_xml(ooo,ooo_GM,"","+1","70/195","9","10%");bonus=+1;break;
+                    case 17 : force_xml(ooo,ooo_GM,"+1","+1","85/220","10","13%");taco_tmp=taco-1;bonus=+1;break;
                     case 18 : if (caract[POURCENTAGE]==0)
-                                       {force_xml(ooo,"+1","+2","110/235","11","16%");taco_tmp=taco-1;bonus=+2;}
+                                       {force_xml(ooo,ooo_GM,"+1","+2","110/235","11","16%");taco_tmp=taco-1;bonus=+2;}
                               else if (caract[POURCENTAGE]<51)
-                                       {force_xml(ooo,"+1","+3","135/280","12","20%");taco_tmp=taco-1;bonus=+3;}
+                                       {force_xml(ooo,ooo_GM,"+1","+3","135/280","12","20%");taco_tmp=taco-1;bonus=+3;}
                               else if (caract[POURCENTAGE]<76)
-                                       {force_xml(ooo,"+2","+3","160/305","13","25%");taco_tmp=taco-2;bonus=+3;}
+                                       {force_xml(ooo,ooo_GM,"+2","+3","160/305","13","25%");taco_tmp=taco-2;bonus=+3;}
                               else if (caract[POURCENTAGE]<91)
-                                       {force_xml(ooo,"+2","+4","185/330","14","30%");taco_tmp=taco-2;bonus=+4;}
+                                       {force_xml(ooo,ooo_GM,"+2","+4","185/330","14","30%");taco_tmp=taco-2;bonus=+4;}
                               else if (caract[POURCENTAGE]<100)
-                                       {force_xml(ooo,"+2","+5","235/380","15(3)","35%");taco_tmp=taco-2;bonus=+5;}
+                                       {force_xml(ooo,ooo_GM,"+2","+5","235/380","15(3)","35%");taco_tmp=taco-2;bonus=+5;}
                               else /* 100 */
-                                       {force_xml(ooo,"+3","+6","335/340","16(6)","40%");taco_tmp=taco-3;bonus=+6;}
+                                       {force_xml(ooo,ooo_GM,"+3","+6","335/340","16(6)","40%");taco_tmp=taco-3;bonus=+6;}
                               break;
-                    case 19 : force_xml(ooo,"+3","+7","485/640","16(8)","50%");taco_tmp=taco-3;bonus=+7;break;
-                    case 20 : force_xml(ooo,"+3","+8","535/700","17(10)","60%");taco_tmp=taco-3;bonus=+8;break;
-                    case 21 : force_xml(ooo,"+4","+9","635/810","17(12)","70%");taco_tmp=taco-4;bonus=+9;break;
-                    case 22 : force_xml(ooo,"+4","+10","785/970","18(14)","80%");taco_tmp=taco-4;bonus=+10;break;
-                    case 23 : force_xml(ooo,"+5","+11","935/1130","18(16)","90%");taco_tmp=taco-5;bonus=+11;break;
-                    case 24 : force_xml(ooo,"+6","+12","1235/1440","19(17)","95%");taco_tmp=taco-6;bonus=+12;break;
-                    case 25 : force_xml(ooo,"+7","+14","1535/1750","19(18)","99%");taco_tmp=taco-7;bonus=+14;break;
+                    case 19 : force_xml(ooo,ooo_GM,"+3","+7","485/640","16(8)","50%");taco_tmp=taco-3;bonus=+7;break;
+                    case 20 : force_xml(ooo,ooo_GM,"+3","+8","535/700","17(10)","60%");taco_tmp=taco-3;bonus=+8;break;
+                    case 21 : force_xml(ooo,ooo_GM,"+4","+9","635/810","17(12)","70%");taco_tmp=taco-4;bonus=+9;break;
+                    case 22 : force_xml(ooo,ooo_GM,"+4","+10","785/970","18(14)","80%");taco_tmp=taco-4;bonus=+10;break;
+                    case 23 : force_xml(ooo,ooo_GM,"+5","+11","935/1130","18(16)","90%");taco_tmp=taco-5;bonus=+11;break;
+                    case 24 : force_xml(ooo,ooo_GM,"+6","+12","1235/1440","19(17)","95%");taco_tmp=taco-6;bonus=+12;break;
+                    case 25 : force_xml(ooo,ooo_GM,"+7","+14","1535/1750","19(18)","99%");taco_tmp=taco-7;bonus=+14;break;
                     default : break;
                 }
             }
             modif_xml(g_markup_dom_nom (ooo,"intelligence1","name"),nb_texte(ch,caract[INTELLIGENCE]));
-            intelligence_xml(ooo,caract[INTELLIGENCE],_version);
+            modif_xml(g_markup_dom_nom (ooo_GM,"intelligence1","name"),nb_texte(ch,caract[INTELLIGENCE]));
+            intelligence_xml(ooo,ooo_GM,caract[INTELLIGENCE],_version);
             modif_xml(g_markup_dom_nom (ooo,"sagesse1","name"),nb_texte(ch,caract[SAGESSE]));
-            sagesse_xml(ooo,caract[SAGESSE]);
+            modif_xml(g_markup_dom_nom (ooo_GM,"sagesse1","name"),nb_texte(ch,caract[SAGESSE]));
+            sagesse_xml(ooo,ooo_GM,caract[SAGESSE]);
             modif_xml(g_markup_dom_nom (ooo,"dexterite1","name"),nb_texte(ch,caract[DEXTERITE]));
+            modif_xml(g_markup_dom_nom (ooo_GM,"dexterite1","name"),nb_texte(ch,caract[DEXTERITE]));
 
-            dexterite_xml(ooo,caract[DEXTERITE],_version);
+            dexterite_xml(ooo,ooo_GM,caract[DEXTERITE],_version);
             if (sscanf(tabl_dexterite[_version][caract[DEXTERITE]-1][1],"%hd",&taco_lan)!=1)
             {/* pas de bonus au taco projectile */
                  taco_lan=0;
@@ -1415,7 +1482,8 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             {
             }
             modif_xml(g_markup_dom_nom (ooo,"constitution1","name"),nb_texte(ch,caract[CONSTITUTION]));
-            constitution_xml(ooo,caract[CONSTITUTION]);
+            modif_xml(g_markup_dom_nom (ooo_GM,"constitution1","name"),nb_texte(ch,caract[CONSTITUTION]));
+            constitution_xml(ooo,ooo_GM,caract[CONSTITUTION]);
             modif_xml(g_markup_dom_nom (ooo,"charisme1","name"),nb_texte(ch,caract[CHARISME]));
             if (_version==ADD1)
             {
