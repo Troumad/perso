@@ -690,6 +690,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
 
             sprintf(affichage,"Sexe : %s",nom_sexe[sexe]);
             modif_xml(g_markup_dom_nom (ooo,"sexe","name"),affichage);
+            modif_xml(g_markup_dom_nom (ooo_GM,"sexe","name"),affichage);
             if (_version==ADD || race->add[ADD2].nom==NULL)
             { /* choix de la version pour afficher la race */
                 vers_race=ADD;
@@ -700,6 +701,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             }
             sprintf(affichage,"Race : %s",race->add[vers_race].nom);
             modif_xml(g_markup_dom_nom (ooo,"race","name"),affichage);
+            modif_xml(g_markup_dom_nom (ooo_GM,"race","name"),affichage);
 
             ch[0]=0;
             if (caract[SAGESSE]>18 && _version!=ADD1)
@@ -776,41 +778,52 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             }
             sprintf(ch,"%hd cm",_perso->perso.taille);
             modif_xml(g_markup_dom_nom (ooo,"taille","name"),ch);
+            modif_xml(g_markup_dom_nom (ooo_GM,"taille","name"),ch);
             sprintf(ch,"%hd kg",_perso->perso.poids);
             modif_xml(g_markup_dom_nom (ooo,"poids","name"),ch);
+            modif_xml(g_markup_dom_nom (ooo_GM,"poids","name"),ch);
             if (!str_isspace (_perso->perso.cheveux))
             {
                 modif_xml(g_markup_dom_nom (ooo,"cheveux","name"),_perso->perso.cheveux);
+                modif_xml(g_markup_dom_nom (ooo_GM,"cheveux","name"),_perso->perso.cheveux);
             }
             else
             {
                 modif_xml(g_markup_dom_nom (ooo,"cheveux","name")," - ");
+                modif_xml(g_markup_dom_nom (ooo_GM,"cheveux","name")," - ");
             }
             if (!str_isspace (_perso->perso.peau))
             {
                 modif_xml(g_markup_dom_nom (ooo,"peau","name"),_perso->perso.peau);
+                modif_xml(g_markup_dom_nom (ooo_GM,"peau","name"),_perso->perso.peau);
             }
             else
             {
                 modif_xml(g_markup_dom_nom (ooo,"peau","name")," - ");
+                modif_xml(g_markup_dom_nom (ooo_GM,"peau","name")," - ");
             }
             if (!str_isspace (_perso->perso.yeux))
             {
                 modif_xml(g_markup_dom_nom (ooo,"yeux","name"),_perso->perso.yeux);
+                modif_xml(g_markup_dom_nom (ooo_GM,"yeux","name"),_perso->perso.yeux);
             }
             else
             {
                 modif_xml(g_markup_dom_nom (ooo,"yeux","name")," - ");
+                modif_xml(g_markup_dom_nom (ooo_GM,"yeux","name")," - ");
             }
             if (!str_isspace (_perso->perso.sociale))
             {
                 modif_xml(g_markup_dom_nom (ooo,"classe sociale","name"),_perso->perso.sociale);
+                modif_xml(g_markup_dom_nom (ooo_GM,"classe sociale","name"),_perso->perso.sociale);
             }
             else
             {
                 modif_xml(g_markup_dom_nom (ooo,"classe sociale","name")," - ");
+                modif_xml(g_markup_dom_nom (ooo_GM,"classe sociale","name")," - ");
             }
             modif_xml(g_markup_dom_nom (ooo,"age","name"),nb_texte(ch,_perso->perso.age));
+            modif_xml(g_markup_dom_nom (ooo_GM,"age","name"),nb_texte(ch,_perso->perso.age));
             modif_xml(g_markup_dom_nom (ooo,"alignement","name"),algnm[_perso->perso.alignement]);
             if (_perso->perso.dieu!=NULL && _perso->perso.dieu[0]!=0)
             {
@@ -2994,7 +3007,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
          }
          tmp1=chemin_exe();
          nom_de_fichier=NULL;
-         fichier=enregistre_tmp_xml(ooo,&nom_de_fichier);
+         fichier=enregistre_tmp_xml(ooo_GM,&nom_de_fichier);
          sprintf(affichage,"%s%cLibO%cGM%cfeuille_GM.odt",tmp1,SEPARATEUR,SEPARATEUR,SEPARATEUR);
          copie_fichier(ch,affichage);
          if (nom_de_fichier)

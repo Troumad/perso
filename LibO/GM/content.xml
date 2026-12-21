@@ -1310,8 +1310,8 @@
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.G1" table:number-columns-spanned="13" office:value-type="string">
 						<text:p text:style-name="P2" loext:marker-style-name="T2">
-							<text:span text:style-name="T2">
-								Humain							</text:span>
+							<text:span text:style-name="T2" name="race">
+								?							</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
 					</table:table-cell>
@@ -1354,8 +1354,8 @@
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.w1" table:number-columns-spanned="14" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T2">
-							<text:span text:style-name="T2">
-								1, 72 m							</text:span>
+							<text:span text:style-name="T2" name="taille">
+								?							</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
 					</table:table-cell>
@@ -1415,8 +1415,8 @@
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.G1" table:number-columns-spanned="13" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T2">
-							<text:span text:style-name="T2">
-								M							</text:span>
+							<text:span text:style-name="T2" name="sexe">
+								?							</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
 					</table:table-cell>
@@ -1457,8 +1457,8 @@
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.w2" table:number-columns-spanned="14" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T2">
-							<text:span text:style-name="T2">
-								85 kgs							</text:span>
+							<text:span text:style-name="T2" name="poids">
+								?							</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
 					</table:table-cell>
@@ -1516,8 +1516,8 @@
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.G1" table:number-columns-spanned="13" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T2">
-							<text:span text:style-name="T2">
-								21							</text:span>
+							<text:span text:style-name="T2" name=age>
+								?							</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
 					</table:table-cell>
@@ -1558,8 +1558,8 @@
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.w3" table:number-columns-spanned="14" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T2">
-							<text:span text:style-name="T2">
-								Noirs							</text:span>
+							<text:span text:style-name="T2" name="cheveux">
+								?							</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
 					</table:table-cell>
@@ -1659,8 +1659,8 @@
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.w4" table:number-columns-spanned="14" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T2">
-							<text:span text:style-name="T2">
-								Verts							</text:span>
+							<text:span text:style-name="T2" name="yeux">
+								?							</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
 					</table:table-cell>
@@ -1717,9 +1717,9 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.G1" table:number-columns-spanned="13" office:value-type="string">
-						<text:p text:style-name="P1" loext:marker-style-name="T2">
+						<text:p text:style-name="P1" loext:marker-style-name="T2" name="classe sociale">
 							<text:span text:style-name="T2">
-								Inférieure							</text:span>
+								?							</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
 					</table:table-cell>
@@ -1760,8 +1760,8 @@
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.w5" table:number-columns-spanned="14" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T2">
-							<text:span text:style-name="T2">
-								Bronzé							</text:span>
+							<text:span text:style-name="T2" name="peau">
+								?							</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
 					</table:table-cell>
@@ -2671,7 +2671,7 @@
 					<table:table-cell table:style-name="Tableau1.M15" table:number-columns-spanned="14" office:value-type="string">
 						<text:p text:style-name="P4" loext:marker-style-name="T2">
 							<text:span text:style-name="T2" name="intelligence4" />
-						</text.p>
+						</text:p>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -2689,7 +2689,7 @@
 					<table:table-cell table:style-name="Tableau1.a15" table:number-columns-spanned="15" office:value-type="string">
 						<text:p text:style-name="P4" loext:marker-style-name="T2">
 							<text:span text:style-name="T2" name="intelligence7" />
-						</text.p>
+						</text:p>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -2708,7 +2708,7 @@
 					<table:table-cell table:style-name="Tableau1.p15" table:number-columns-spanned="19" office:value-type="string">
 						<text:p text:style-name="P4" loext:marker-style-name="T2">
 							<text:span text:style-name="T2" name="intelligence5" />
-						</text.p>
+						</text:p>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
