@@ -29,7 +29,7 @@ void intelligence_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned shor
 void sagesse_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned short sage);
 void dexterite_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned short dexterite,signed short vers_);
 void constitution_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned short constit);
-void charisme_xml(GMarkupDomNode * ooo,gchar * ch2,gchar * ch3,gchar * ch4);
+void charisme_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,gchar * ch2,gchar * ch3,gchar * ch4);
 void vade_retro(signed short niv, signed short vers_, GMarkupDomNode * ooo );
 signed long but_xp_classe(struct_classe * s_c,struct_race * s_r,unsigned short niv,unsigned short version_t);
 void trouve_modif(char * ch,unsigned short * car ,float * coef);
@@ -255,11 +255,15 @@ void constitution_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,unsigned shor
     modif_xml(g_markup_dom_nom (ooo_GM,"constitution6","name"),tabl_constit[constit][4]);
 }
 
-void charisme_xml(GMarkupDomNode * ooo,gchar * ch2,gchar * ch3,gchar * ch4)
+void charisme_xml(GMarkupDomNode * ooo,GMarkupDomNode * ooo_GM,gchar * ch2,gchar * ch3,gchar * ch4)
 {
     modif_xml(g_markup_dom_nom (ooo,"charisme2","name"),ch2);
     modif_xml(g_markup_dom_nom (ooo,"charisme3","name"),ch3);
     modif_xml(g_markup_dom_nom (ooo,"charisme4","name"),ch4);
+
+    modif_xml(g_markup_dom_nom (ooo_GM,"charisme2","name"),ch2);
+    modif_xml(g_markup_dom_nom (ooo_GM,"charisme3","name"),ch3);
+    modif_xml(g_markup_dom_nom (ooo_GM,"charisme4","name"),ch4);
 }
 
 void vade_retro(signed short niv, signed short vers_, GMarkupDomNode * ooo )
@@ -1349,6 +1353,8 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             modif_xml(g_markup_dom_nom (ooo,"but_xp","name"),but_xp);
             modif_xml(g_markup_dom_nom (ooo,"bonus_xp","name"),bonus_xp);
             /* on repère si on a affiché des sorts */
+
+
             if (mag==0 && clerc==0)
             {
                 xml_sup_node(g_markup_dom_nom(ooo,"section_sorts","name"));
@@ -1485,35 +1491,36 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             modif_xml(g_markup_dom_nom (ooo_GM,"constitution1","name"),nb_texte(ch,caract[CONSTITUTION]));
             constitution_xml(ooo,ooo_GM,caract[CONSTITUTION]);
             modif_xml(g_markup_dom_nom (ooo,"charisme1","name"),nb_texte(ch,caract[CHARISME]));
+            modif_xml(g_markup_dom_nom (ooo_GM,"charisme1","name"),nb_texte(ch,caract[CHARISME]));
             if (_version==ADD1)
             {
                 switch(caract[CHARISME])
                 {
-                    case 1  : charisme_xml(ooo,"0","-40%","-35%");break;
-                    case 2  : charisme_xml(ooo,"1","-35%","-30%");break;
-                    case 3  : charisme_xml(ooo,"1","-30%","-25%");break;
-                    case 4  : charisme_xml(ooo,"1","-25%","-20%");break;
-                    case 5  : charisme_xml(ooo,"2","-20%","-15%");break;
-                    case 6  : charisme_xml(ooo,"2","-15%","-10%");break;
-                    case 7  : charisme_xml(ooo,"3","-10%","-5%");break;
-                    case 8  : charisme_xml(ooo,"3","-5%","");break;
+                    case 1  : charisme_xml(ooo,ooo_GM,"0","-40%","-35%");break;
+                    case 2  : charisme_xml(ooo,ooo_GM,"1","-35%","-30%");break;
+                    case 3  : charisme_xml(ooo,ooo_GM,"1","-30%","-25%");break;
+                    case 4  : charisme_xml(ooo,ooo_GM,"1","-25%","-20%");break;
+                    case 5  : charisme_xml(ooo,ooo_GM,"2","-20%","-15%");break;
+                    case 6  : charisme_xml(ooo,ooo_GM,"2","-15%","-10%");break;
+                    case 7  : charisme_xml(ooo,ooo_GM,"3","-10%","-5%");break;
+                    case 8  : charisme_xml(ooo,ooo_GM,"3","-5%","");break;
                     case 9  :
                     case 10 :
-                    case 11 : charisme_xml(ooo,"4","","");break;
-                    case 12 : charisme_xml(ooo,"5","","");break;
-                    case 13 : charisme_xml(ooo,"5","","+5%");break;
-                    case 14 : charisme_xml(ooo,"6","+5%","+10%");break;
-                    case 15 : charisme_xml(ooo,"7","+15%","+15%");break;
-                    case 16 : charisme_xml(ooo,"8","+20%","+25%");break;
-                    case 17 : charisme_xml(ooo,"10","+30%","+30%");break;
-                    case 18 : charisme_xml(ooo,"15","+40%","+35%");break;
-                    case 19 : charisme_xml(ooo,"20","+50%","+40%");break;
-                    case 20 : charisme_xml(ooo,"25","+60%","+45%");break;
-                    case 21 : charisme_xml(ooo,"30","+70%","+50%");break;
-                    case 22 : charisme_xml(ooo,"35","+80%","+55%");break;
-                    case 23 : charisme_xml(ooo,"40","+90%","+60%");break;
-                    case 24 : charisme_xml(ooo,"45","+100%","+70%");break;
-                    case 25 : charisme_xml(ooo,"50","+100%","+75%");break;;
+                    case 11 : charisme_xml(ooo,ooo_GM,"4","","");break;
+                    case 12 : charisme_xml(ooo,ooo_GM,"5","","");break;
+                    case 13 : charisme_xml(ooo,ooo_GM,"5","","+5%");break;
+                    case 14 : charisme_xml(ooo,ooo_GM,"6","+5%","+10%");break;
+                    case 15 : charisme_xml(ooo,ooo_GM,"7","+15%","+15%");break;
+                    case 16 : charisme_xml(ooo,ooo_GM,"8","+20%","+25%");break;
+                    case 17 : charisme_xml(ooo,ooo_GM,"10","+30%","+30%");break;
+                    case 18 : charisme_xml(ooo,ooo_GM,"15","+40%","+35%");break;
+                    case 19 : charisme_xml(ooo,ooo_GM,"20","+50%","+40%");break;
+                    case 20 : charisme_xml(ooo,ooo_GM,"25","+60%","+45%");break;
+                    case 21 : charisme_xml(ooo,ooo_GM,"30","+70%","+50%");break;
+                    case 22 : charisme_xml(ooo,ooo_GM,"35","+80%","+55%");break;
+                    case 23 : charisme_xml(ooo,ooo_GM,"40","+90%","+60%");break;
+                    case 24 : charisme_xml(ooo,ooo_GM,"45","+100%","+70%");break;
+                    case 25 : charisme_xml(ooo,ooo_GM,"50","+100%","+75%");break;;
                     default : break;
                 }
             }
@@ -1521,31 +1528,31 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             {
                 switch(caract[CHARISME])
                 {
-                    case 1  : charisme_xml(ooo,"0","-8","-7");break;
-                    case 2  : charisme_xml(ooo,"1","-7","-6");break;
-                    case 3  : charisme_xml(ooo,"1","-6","-5");break;
-                    case 4  : charisme_xml(ooo,"1","-5","-4");break;
-                    case 5  : charisme_xml(ooo,"2","-4","-3");break;
-                    case 6  : charisme_xml(ooo,"2","-3","-2");break;
-                    case 7  : charisme_xml(ooo,"3","-2","-1");break;
-                    case 8  : charisme_xml(ooo,"3","-1","");break;
+                    case 1  : charisme_xml(ooo,ooo_GM,"0","-8","-7");break;
+                    case 2  : charisme_xml(ooo,ooo_GM,"1","-7","-6");break;
+                    case 3  : charisme_xml(ooo,ooo_GM,"1","-6","-5");break;
+                    case 4  : charisme_xml(ooo,ooo_GM,"1","-5","-4");break;
+                    case 5  : charisme_xml(ooo,ooo_GM,"2","-4","-3");break;
+                    case 6  : charisme_xml(ooo,ooo_GM,"2","-3","-2");break;
+                    case 7  : charisme_xml(ooo,ooo_GM,"3","-2","-1");break;
+                    case 8  : charisme_xml(ooo,ooo_GM,"3","-1","");break;
                     case 9  :
                     case 10 :
-                    case 11 : charisme_xml(ooo,"4","","");break;
-                    case 12 : charisme_xml(ooo,"5","","");break;
-                    case 13 : charisme_xml(ooo,"5","","+1");break;
-                    case 14 : charisme_xml(ooo,"6","+1","+2");break;
-                    case 15 : charisme_xml(ooo,"7","+3","+3");break;
-                    case 16 : charisme_xml(ooo,"8","+4","+5");break;
-                    case 17 : charisme_xml(ooo,"10","+6","+6");break;
-                    case 18 : charisme_xml(ooo,"15","+8","+7");break;
-                    case 19 : charisme_xml(ooo,"20","+10","+8");break;
-                    case 20 : charisme_xml(ooo,"25","+12","+9");break;
-                    case 21 : charisme_xml(ooo,"30","+14","+10");break;
-                    case 22 : charisme_xml(ooo,"35","+16","+11");break;
-                    case 23 : charisme_xml(ooo,"40","+18","+12");break;
-                    case 24 : charisme_xml(ooo,"45","+20","+13");break;
-                    case 25 : charisme_xml(ooo,"50","+20","+14");break;
+                    case 11 : charisme_xml(ooo,ooo_GM,"4","","");break;
+                    case 12 : charisme_xml(ooo,ooo_GM,"5","","");break;
+                    case 13 : charisme_xml(ooo,ooo_GM,"5","","+1");break;
+                    case 14 : charisme_xml(ooo,ooo_GM,"6","+1","+2");break;
+                    case 15 : charisme_xml(ooo,ooo_GM,"7","+3","+3");break;
+                    case 16 : charisme_xml(ooo,ooo_GM,"8","+4","+5");break;
+                    case 17 : charisme_xml(ooo,ooo_GM,"10","+6","+6");break;
+                    case 18 : charisme_xml(ooo,ooo_GM,"15","+8","+7");break;
+                    case 19 : charisme_xml(ooo,ooo_GM,"20","+10","+8");break;
+                    case 20 : charisme_xml(ooo,ooo_GM,"25","+12","+9");break;
+                    case 21 : charisme_xml(ooo,ooo_GM,"30","+14","+10");break;
+                    case 22 : charisme_xml(ooo,ooo_GM,"35","+16","+11");break;
+                    case 23 : charisme_xml(ooo,ooo_GM,"40","+18","+12");break;
+                    case 24 : charisme_xml(ooo,ooo_GM,"45","+20","+13");break;
+                    case 25 : charisme_xml(ooo,ooo_GM,"50","+20","+14");break;
                     default : break;
                 }
             }
@@ -3049,14 +3056,14 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
         }
          sprintf(ch,"%s",_perso->perso.nom_fichier);
          i=strlen(ch);
-         ch[i-4]='_';
-         ch[i-3]='G';
-         ch[i-2]='M';
-         ch[i-1]='.';
-         ch[i]='o';
-         ch[i+1]='d';
-         ch[i+2]='t';
-         ch[i+3]=0;
+         ch[i-5]='_';
+         ch[i-4]='G';
+         ch[i-3]='M';
+         ch[i-2]='.';
+         ch[i-1]='o';
+         ch[i]='d';
+         ch[i+1]='t';
+         ch[i+2]=0;
          fichier = g_fopen(ch, "rb");
          if (fichier!=NULL) /* Le fichier existe déjà */
          {
