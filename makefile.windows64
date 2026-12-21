@@ -30,7 +30,8 @@ all: $(EXEC)
 $(EXEC) : $(OBJ)
 		x86_64-w64-mingw32-windres icone.rc icone.obj
 		$(CC) -o $@ icone.obj $^ $(LDFLAGS)
-		wine "c:\Program Files\Inno Setup 6\iscc.exe" /q perso4_64.iss
+		wine "c:\Program Files\Inno Setup 7\iscc.exe" /q perso4_64.iss
+		#wine "c:\Program Files\Inno Setup 6\iscc.exe" /q perso4_64.iss
 		#wine "c:\Program Files\Inno Setup 5\Compil32.exe" /cc perso4_64.iss
 		rm -f perso.exe
 		

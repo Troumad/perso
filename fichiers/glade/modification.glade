@@ -2178,7 +2178,7 @@ d'éventuels doublons.</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
                             <property name="draw-indicator">True</property>
-                            <property name="tooltip-text" translatable="yes">N'affiche plus la liste complète des sorts en fin de page avec les informations sur les sorts, mais juste une liste simplifiées des sorts non utilisables dans le livres.</property>
+                            <property name="tooltip-text" translatable="yes">N'affiche plus la liste complète des sorts en fin de page avec les informations sur les sorts, mais juste une liste simplifiée des sorts non utilisables dans le livres.</property>
                             <signal name="toggled" handler="modif_aff_sort" swapped="no"/>
                           </object>
                           <packing>
