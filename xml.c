@@ -1010,3 +1010,25 @@ void ecrit_xml(FILE * sortie, char * ch) /* prise en compte des caractères spé
         printf("Erreur appel de ecrit_xml avec un pointeur nul\n");
     }
 }
+
+signed short place_item(GMarkupDomNode * node)
+/* renvoie la position de la node dans les fils de son père, -1 si erreur */
+{
+    GMarkupDomNode * parent;
+    signed short i, retour=-1;
+
+    if (node!=NULL && node->parent!=NULL)
+    {
+        parent=node->parent;
+        for (i=0;i<parent->nb_fils;i++)
+        {
+            if (parent->fils+i==node)
+            {
+                retour=i;
+                i=parent->nb_fils;
+            }
+        }
+
+    }
+    return i;
+}

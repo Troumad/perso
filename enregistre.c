@@ -622,7 +622,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
     struct_classe * _classe=CLASSE;
     char ch[LONG],aff[LONG],affichage[LONG], * chemin=NULL, * tmp1=NULL, * nom_de_fichier=NULL;
     FILE * fichier;
-    GMarkupDomNode * ooo, * ooo_GM,* tmp_node, *tmp1_node,* node;
+    GMarkupDomNode * ooo, * ooo_GM,* tmp_node, *tmp1_node,* node, *node_GM;
     signed short bonus=0,taco=20,taco_lan,spmp=20,spp=20,sbb=20,ssou=20,ssor=20,nm=-5,bt=1,taco_tmp=20,bt_tmp=1;
     signed short ca1=0,ca2=0,bonus_ca=0;
     char but_xp[LONG]={0};
@@ -1075,8 +1075,23 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             aff[0]=0;
             if (classe!=NULL)
             {
+
                 for (i=0;classe[i]>=0;i++)
                 { /* parcours des classes */
+                    node_GM = g_markup_dom_nom (ooo_GM,"colonne classe","name");  /* une seule recherche */
+                    niv     = place_item(node_GM);
+                    ajoute_node(node_GM->parent,niv+1,"table:table-row");
+                    node_GM = g_markup_dom_nom (ooo_GM,"colonne classe","name");  /* une seule recherche \*/
+                    copie_node(node_GM->parent->fils+niv+1,node_GM);
+
+
+                    //node_GM = g_markup_dom_nom (ooo_GM,"colonne classe","name");  /* une seule recherche */
+                    //niv     = place_item(node_GM);
+                    //ajoute_node(node_GM->parent,niv,"table:table-row");           /* insertion AVANT la ligne trouvée */
+                    //node_GM = g_markup_dom_nom (ooo_GM,"colonne classe","name");
+                    //copie_node(node_GM->parent->fils+niv,node_GM);
+                    //node_GM = node_GM->parent->fils+niv;                          /* mémorise la NOUVELLE ligne pour la remplir */
+
                     init_liste_sort();
                     if (affichage[0]!=0)
                     {

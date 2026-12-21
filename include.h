@@ -738,6 +738,7 @@ void xml_sup_node(GMarkupDomNode *node); /* supprime la node passée en paramèt
 void modif_xml(GMarkupDomNode *item,const gchar * ch);
 unsigned char echange_node(GMarkupDomNode *node,GMarkupDomNode *node1);
 void ecrit_xml(FILE * sortie, char * ch); /* prise en compte des caractères spéciaux du xml */
+signed short place_item(GMarkupDomNode * node);
 
 /* sorts.c */
 void lire_sorts(char * ici);
