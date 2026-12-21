@@ -17,6 +17,7 @@ share64/
 *.zip
 *.svg
 perso
+xml_indent
 obj/
 token
 vgcore.*

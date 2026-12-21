@@ -11,6 +11,7 @@ option:
 	@echo "option lin pour créer un exécutable linux"
 	@echo "option lin install ou lin_install pour créer un exécutable linux avec mise en place de l'icône dans le système"
 	@echo "option lin uninstall ou lin_uninstall pour désinstaller l'exécutable linux"
+	@echo "option xml pour créer l'utilitaire d'indentation XML"
 	@echo ""
 	@echo "exemple pour créer un exécutabe pour windows 64 bits : \"man win64\""
 
@@ -34,6 +35,8 @@ lin_uninstall:
 linux: 
 	 make -f makefile.linux
 
+xml:
+	make -f makefile.xml
 
 clean:
 		rm *.o *.obj *.obj32
