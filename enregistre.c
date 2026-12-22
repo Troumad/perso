@@ -1093,12 +1093,13 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                     //node_GM = node_GM->parent->fils+niv;                          /* mémorise la NOUVELLE ligne pour la remplir */
 
                     init_liste_sort();
+                    xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"classe","name"),_classe[classe[i]].nom);
                     if (affichage[0]!=0)
                     {
                         sprintf(ch,", %s",_classe[classe[i]].nom);
                         g_strlcat(affichage,ch,LONG);
                         sprintf(ch,", %hu",niv_cl[i]);
-                        g_strlcat(aff,ch,LONG);
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"niv_classe","name"),ch+2);
                     }
                     else
                     {
@@ -1106,8 +1107,9 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                         sprintf(aff,"Niveau : ");
                         g_strlcat(affichage,_classe[classe[i]].nom,LONG);
                         sprintf(ch,"%hu",niv_cl[i]);
-                        g_strlcat(aff,ch,LONG);
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"niv_classe","name"),ch);
                     }
+                    g_strlcat(aff,ch,LONG);
                     if (i!=0)       /* clerc et mag commence à 0 et à chaque classe, ils s'incrémentent si la classe utilisent des sorts de clerc ou de mag */
                     {
                         but_xp[strlen(but_xp)+1]=0;
@@ -1121,6 +1123,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                     sprintf(ch_tmp, "%ld",but_xp_classe(_classe+classe[i],race,niv_cl[i],_version));
                     g_strlcat(but_xp,ch_tmp,LONG);
                     sprintf(ch_tmp,"%lu",_perso->perso.XP[i]);
+                    xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"XP_classe","name"),ch_tmp);
                     g_strlcat(actu_xp,ch_tmp,LONG);
 
                      /* calcul des save et taco */
@@ -1168,10 +1171,12 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                         if (j==1)
                         {
                             g_strlcat(bonus_xp," 10 % -",LONG);
+                            xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"XP_B_classe","name"),"10%");
                         }
                         else
                         {
                             g_strlcat(bonus_xp," 0 % -",LONG);
+                            xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"XP_B_classe","name"),"0%");
                         }
                         for(niv=0;niv<niv_cl[i] && _classe[classe[i]].add[ADD].backstab[niv]!=FIN;niv++);
                         if (niv>0)
@@ -2164,6 +2169,14 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                 }
                 for (i=0;arme[i]>=0;i++)
                 {
+                    node_GM = g_markup_dom_nom (ooo_GM,"ligne arme","name");  /* une seule recherche */
+                    niv     = place_item(node_GM);
+                    ajoute_node(node_GM->parent,niv+1,"table:table-row");
+                    node_GM = g_markup_dom_nom (ooo_GM,"colonne classe","name");  /* une seule recherche \*/
+                    copie_node(node_GM->parent->fils+niv+1,node_GM);
+
+                    xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"nom_arme","name"),ARME[arme[i]].nom);
+
                     sprintf(aff,"nom_arme%hu",i+1);
                     if (ARME[arme[i]].groupe==1)
                     {
@@ -2410,6 +2423,11 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                             sprintf(aff,"cap_a%hu",i+1);
                             modif_xml(g_markup_dom_nom (ooo,aff,"name"),affichage);
                         }
+                        sprintf(affichage,"%hd",ARME[arme[i]].vitesse);
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"FV_arme","name"),affichage);
+                        sprintf(affichage,"%hd",ARME[arme[i]].longueur);
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"L_arme","name"),affichage);
+
 
                         sprintf(aff,"d_p/m_a%hu",i+1);
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),ARME[arme[i]].PM);

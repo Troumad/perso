@@ -3804,8 +3804,8 @@
 				<table:table-row table:style-name="Tableau1.24" name="colonne classe">
 					<table:table-cell table:style-name="Tableau1.A26" table:number-columns-spanned="9" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T2">
-							<text:span text:style-name="T2">
-								-							</text:span>
+							<text:span text:style-name="T2" name="classe">
+															</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
 					</table:table-cell>
@@ -3818,18 +3818,18 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.J26" table:number-columns-spanned="3" office:value-type="string">
-						<text:p text:style-name="P4" loext:marker-style-name="T2"/>
+						<text:p text:style-name="P4" loext:marker-style-name="T2" name="niv_classe"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.M26" table:number-columns-spanned="4" office:value-type="string">
-						<text:p text:style-name="P4" loext:marker-style-name="T2"/>
+						<text:p text:style-name="P4" loext:marker-style-name="T2" name="XP_B_classe"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.Q26" table:number-columns-spanned="9" office:value-type="string">
-						<text:p text:style-name="P4" loext:marker-style-name="T2"/>
+						<text:p text:style-name="P4" loext:marker-style-name="T2" name="XP_classe" />
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -3926,7 +3926,7 @@
 					<table:table-cell table:style-name="Tableau1.AJ26" table:number-columns-spanned="5" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T3">
 							<text:span text:style-name="T2" name="pdv_9">
-								=							</text:span>
+								-							</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
 					</table:table-cell>
@@ -5102,10 +5102,10 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 				</table:table-row>
-				<table:table-row table:style-name="Tableau1.1">
+				<table:table-row table:style-name="Tableau1.1" name="ligne arme">
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="8" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T3">
-							<text:span text:style-name="T3">
+							<text:span text:style-name="T3" name="nom_arme">
 								Arc CS							</text:span>
 							<text:span text:style-name="T3"/>
 						</text:p>
@@ -5119,8 +5119,8 @@
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="7" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T3">
-							<text:span text:style-name="T3">
-								+2							</text:span>
+							<text:span text:style-name="T3" name="TACO_ST_arme">
+															</text:span>
 							<text:span text:style-name="T3"/>
 						</text:p>
 					</table:table-cell>
@@ -5131,7 +5131,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="8" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
+						<text:p text:style-name="P5" loext:marker-style-name="T3" name="TACO_SP_arme"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -5141,14 +5141,14 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="4" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
+					<text:p text:style-name="P5" loext:marker-style-name="T3"  name="TACO_T_arme"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="7" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T3">
-							<text:span text:style-name="T3">
+							<text:span text:style-name="T3" name="PM_arme">
 								1d6							</text:span>
 							<text:span text:style-name="T3"/>
 						</text:p>
@@ -5161,7 +5161,7 @@
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="6" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T3">
-							<text:span text:style-name="T3">
+							<text:span text:style-name="T3" name="G_arme">
 								1d6							</text:span>
 							<text:span text:style-name="T3"/>
 						</text:p>
@@ -5172,7 +5172,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="9" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
+						<text:p text:style-name="P5" loext:marker-style-name="T3" name="B_ST_arme"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -5183,7 +5183,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="8" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
+						<text:p text:style-name="P5" loext:marker-style-name="T3" name="B_SP_arme"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -5193,7 +5193,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="6" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
+						<text:p text:style-name="P5" loext:marker-style-name="T3" name="B_T_arme"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -5202,7 +5202,7 @@
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="7" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T3">
-							<text:span text:style-name="T3">
+							<text:span text:style-name="T3" name="FV_arme">
 								6							</text:span>
 							<text:span text:style-name="T3"/>
 						</text:p>
@@ -5214,7 +5214,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="5" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
+						<text:p text:style-name="P5" loext:marker-style-name="T3" name="L_arme"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>

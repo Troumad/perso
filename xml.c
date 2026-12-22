@@ -1030,5 +1030,5 @@ signed short place_item(GMarkupDomNode * node)
         }
 
     }
-    return i;
+    return retour;
 }
