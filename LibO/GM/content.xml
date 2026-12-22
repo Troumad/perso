@@ -5106,7 +5106,7 @@
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="8" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T3">
 							<text:span text:style-name="T3" name="nom_arme">
-								Arc CS							</text:span>
+								-							</text:span>
 							<text:span text:style-name="T3"/>
 						</text:p>
 					</table:table-cell>
@@ -5149,7 +5149,7 @@
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="7" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T3">
 							<text:span text:style-name="T3" name="PM_arme">
-								1d6							</text:span>
+								-							</text:span>
 							<text:span text:style-name="T3"/>
 						</text:p>
 					</table:table-cell>
@@ -5162,7 +5162,7 @@
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="6" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T3">
 							<text:span text:style-name="T3" name="G_arme">
-								1d6							</text:span>
+								-							</text:span>
 							<text:span text:style-name="T3"/>
 						</text:p>
 					</table:table-cell>
@@ -5203,7 +5203,7 @@
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="7" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T3">
 							<text:span text:style-name="T3" name="FV_arme">
-								6							</text:span>
+								-							</text:span>
 							<text:span text:style-name="T3"/>
 						</text:p>
 					</table:table-cell>

@@ -24,6 +24,9 @@
  </armure>
  <save spmp='9' sbb='5' spp='7' ssor='6' ssoo='9' />
  <armes>
+  <arme niv='1' num='0' taco='14' degat='0' mag='0' autre_t='0' autre_d='0'>arbalète de poing</arme>
+  <arme niv='1' num='31' taco='17' degat='0' mag='0' autre_t='0' autre_d='0'>Bâton 2,4m</arme>
+  <arme niv='1' num='127' taco='0' degat='0' mag='0' autre_t='0' autre_d='0'>Lames</arme>
  </armes>
  <pdv>
   <pdv_n niv='1'>6</pdv_n>

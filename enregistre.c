@@ -2172,12 +2172,10 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                     node_GM = g_markup_dom_nom (ooo_GM,"ligne arme","name");  /* une seule recherche */
                     niv     = place_item(node_GM);
                     ajoute_node(node_GM->parent,niv+1,"table:table-row");
-                    node_GM = g_markup_dom_nom (ooo_GM,"colonne classe","name");  /* une seule recherche \*/
+                    node_GM = g_markup_dom_nom (ooo_GM,"ligne arme","name");  /* une seule recherche \*/
                     copie_node(node_GM->parent->fils+niv+1,node_GM);
 
-                    xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"nom_arme","name"),ARME[arme[i]].nom);
-
-                    sprintf(aff,"nom_arme%hu",i+1);
+                                        sprintf(aff,"nom_arme%hu",i+1);
                     if (ARME[arme[i]].groupe==1)
                     {
                         j=(ARME[arme[i]].vitesse==0?taco_lan:taco_tmp)-taco;
@@ -2197,6 +2195,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                                      break;
                         }
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),ch);
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"nom_arme","name"),ch);
 
                         sprintf(aff,"bt_f_a%hu",i+1);
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),affichage);
@@ -2431,8 +2430,10 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
 
                         sprintf(aff,"d_p/m_a%hu",i+1);
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),ARME[arme[i]].PM);
+                        modif_xml(g_markup_dom_nom (node_GM,"PM_arme","name"),ARME[arme[i]].PM);
                         sprintf(aff,"d_g_a%hu",i+1);
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),ARME[arme[i]].G);
+                        modif_xml(g_markup_dom_nom (node_GM,"G_arme","name"),ARME[arme[i]].G);
                     }
                     else
                     {
@@ -2449,8 +2450,18 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                             sprintf(ch,"%s, grand groupe",ARME[arme[i]].nom);
                         }
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),ch);
-                    }
-
+                        modif_xml(g_markup_dom_nom (node_GM,"nom_arme","name"),ch);
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"FV_arme","name"),"");
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"L_arme","name"),"");
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"G_arme","name"),"");
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"PM_arme","name"),"");
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"B_ST_arme","name"),"");
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"B_T_arme","name"),"");
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"B_SP_arme","name"),"");
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"TACO_ST_arme","name"),"");
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"TACO_T_arme","name"),"");
+                        xml_ecrit_dernier_texte(g_markup_dom_nom (node_GM,"TACO_SP_arme","name"),"");
+                   }
                 }
             }
             else
