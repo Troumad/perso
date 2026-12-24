@@ -2140,7 +2140,7 @@
 					<table:table-cell table:style-name="Tableau1.A10" table:number-columns-spanned="75" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T4">
 							<text:span text:style-name="T4">
-								CARACTERISTIQUES							</text:span>
+								CARACTÉRISTIQUES							</text:span>
 							<text:span text:style-name="T4"/>
 						</text:p>
 					</table:table-cell>
@@ -4786,7 +4786,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="7" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
+						<text:p text:style-name="P5" loext:marker-style-name="T3" name="taco"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -5542,7 +5542,7 @@
 					<table:table-cell table:style-name="Tableau1.A53" table:number-columns-spanned="75" office:value-type="string">
 						<text:p text:style-name="P1" loext:marker-style-name="T6">
 							<text:span text:style-name="T6">
-								Jets de protection ; bonus sagesse et dextérité +2, non compris							</text:span>
+								Jets de protection ; bonus sagesse à modifieret dextérité à modifier, non compris							</text:span>
 							<text:span text:style-name="T6"/>
 						</text:p>
 					</table:table-cell>
@@ -5646,7 +5646,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.R54" table:number-columns-spanned="5" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
+						<text:p text:style-name="P5" loext:marker-style-name="T3" name="spmp"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -5679,7 +5679,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.q54" table:number-columns-spanned="5" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
+						<text:p text:style-name="P5" loext:marker-style-name="T3" name="sbb"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -5718,7 +5718,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.AV54" table:number-columns-spanned="2" office:value-type="string">
-						<text:p text:style-name="P4" loext:marker-style-name="T2"/>
+						<text:p text:style-name="P4" loext:marker-style-name="T2" name="spp"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 				</table:table-row>
@@ -5747,7 +5747,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.R55" table:number-columns-spanned="5" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
+						<text:p text:style-name="P5" loext:marker-style-name="T3" name="ssou"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -5780,7 +5780,7 @@
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
 					<table:table-cell table:style-name="Tableau1.q55" table:number-columns-spanned="5" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
+						<text:p text:style-name="P5" loext:marker-style-name="T3" name="ssor"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>
@@ -7328,101 +7328,6 @@
 								1							</text:span>
 							<text:span text:style-name="T2"/>
 						</text:p>
-					</table:table-cell>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="9" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="13" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="8" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="8" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-				</table:table-row>
-				<table:table-row table:style-name="Tableau1.1">
-					<table:table-cell table:style-name="Tableau1.A1" table:number-columns-spanned="4" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:table-cell table:style-name="Tableau1.E72" table:number-columns-spanned="7" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:table-cell table:style-name="Tableau1.L72" table:number-columns-spanned="10" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:table-cell table:style-name="Tableau1.V72" table:number-columns-spanned="7" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:covered-table-cell/>
-					<table:table-cell table:style-name="Tableau1.c72" table:number-columns-spanned="9" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
 					</table:table-cell>
 					<table:covered-table-cell/>
 					<table:covered-table-cell/>

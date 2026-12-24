@@ -25,8 +25,10 @@
  <save spmp='9' sbb='5' spp='7' ssor='6' ssoo='9' />
  <armes>
   <arme niv='1' num='0' taco='14' degat='0' mag='0' autre_t='0' autre_d='0'>arbalète de poing</arme>
-  <arme niv='1' num='31' taco='17' degat='0' mag='0' autre_t='0' autre_d='0'>Bâton 2,4m</arme>
+  <arme niv='2' num='31' taco='16' degat='2' mag='0' autre_t='0' autre_d='0'>Bâton 2,4m</arme>
   <arme niv='1' num='127' taco='0' degat='0' mag='0' autre_t='0' autre_d='0'>Lames</arme>
+  <arme niv='0' num='42' taco='19' degat='1' mag='1' autre_t='0' autre_d='0'>Dague</arme>
+  <arme niv='1' num='49' taco='17' degat='0' mag='0' autre_t='0' autre_d='0'>Épée, large</arme>
  </armes>
  <pdv>
   <pdv_n niv='1'>6</pdv_n>

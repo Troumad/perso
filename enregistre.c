@@ -620,7 +620,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
     signed short * arme=_perso->perso.arme;
     signed short * competence=_perso->perso.competence;
     struct_classe * _classe=CLASSE;
-    char ch[LONG],aff[LONG],affichage[LONG], * chemin=NULL, * tmp1=NULL, * nom_de_fichier=NULL;
+    char ch[LONG],aff[LONG],affichage[LONG],ch_GM[LONG],* chemin=NULL, * tmp1=NULL, * nom_de_fichier=NULL;
     FILE * fichier;
     GMarkupDomNode * ooo, * ooo_GM,* tmp_node, *tmp1_node,* node, *node_GM;
     signed short bonus=0,taco=20,taco_lan,spmp=20,spp=20,sbb=20,ssou=20,ssor=20,nm=-5,bt=1,taco_tmp=20,bt_tmp=1;
@@ -1803,16 +1803,22 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
 
             sprintf(affichage,"%hd",spmp);
             modif_xml(g_markup_dom_nom (ooo,"spmp","name"),affichage);
+            modif_xml(g_markup_dom_nom (ooo_GM,"spmp","name"),affichage);
             sprintf(affichage,"%hd",sbb);
             modif_xml(g_markup_dom_nom (ooo,"sbb","name"),affichage);
+            modif_xml(g_markup_dom_nom (ooo_GM,"sbb","name"),affichage);
             sprintf(affichage,"%hd",spp);
             modif_xml(g_markup_dom_nom (ooo,"spp","name"),affichage);
+            modif_xml(g_markup_dom_nom (ooo_GM,"spp","name"),affichage);
             sprintf(affichage,"%hd",ssor);
             modif_xml(g_markup_dom_nom (ooo,"ssor","name"),affichage);
+            modif_xml(g_markup_dom_nom (ooo_GM,"ssor","name"),affichage);
             sprintf(affichage,"%hd",ssou);
             modif_xml(g_markup_dom_nom (ooo,"ssou","name"),affichage);
+            modif_xml(g_markup_dom_nom (ooo_GM,"ssou","name"),affichage);
             sprintf(affichage,"%hd",taco);
             modif_xml(g_markup_dom_nom (ooo,"taco","name"),affichage);
+            modif_xml(g_markup_dom_nom (ooo_GM,"taco","name"),affichage);
 
             arm_nat=race->add[vers_race].CA;
             ca1=ARMURE[_perso->perso.armure1].ac-_perso->perso.mag_armure1;
@@ -2073,7 +2079,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
             {
 
                 for(k=0;k<(signed short)(node->fils[i].nb_fils);k++)
-                {
+                { /* renommer les champs name de la feuille AD&D */
                     for(l=0;l<(signed short)node->fils[i].fils[k].fils[0].nb_att;l++)
                     {
                         if (strcmp("nom_arme3",node->fils[i].fils[k].fils[0].attributs[l].value)==0)
@@ -2175,23 +2181,30 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                     node_GM = g_markup_dom_nom (ooo_GM,"ligne arme","name");  /* une seule recherche \*/
                     copie_node(node_GM->parent->fils+niv+1,node_GM);
 
-                                        sprintf(aff,"nom_arme%hu",i+1);
+                    sprintf(aff,"nom_arme%hu",i+1);
                     if (ARME[arme[i]].groupe==1)
                     {
                         j=(ARME[arme[i]].vitesse==0?taco_lan:taco_tmp)-taco;
+                        sprintf(ch_GM,"%+hd",-j);
+                        modif_xml(g_markup_dom_nom (node_GM,"TACO_ST_arme","name"),ch_GM);
+
                         switch (_perso->perso.niv_arme[i])
                         {
-                            case 0 : sprintf(affichage,"%+hd%+hd",-j,nm);j-=nm;
+                            case 0 : sprintf(ch_GM,"%+hd%+hd",nm,_perso->perso.mag_arme[i]);
+                                     sprintf(affichage,"%+hd%+hd",-j,nm);j-=nm;
                                      sprintf(ch,"%s n-m",ARME[arme[i]].nom);
                                      break;
                             case 2 : sprintf(affichage,"%+hd+1",-j);j-=1;
                                      sprintf(ch,"%s (SP)",ARME[arme[i]].nom);
+                                     sprintf(ch_GM,"1%+hd",_perso->perso.mag_arme[i]);
                                      break;
                             case 3 : sprintf(affichage,"%+hd+3",-j);j-=3;
                                      sprintf(ch,"%s (2SP)",ARME[arme[i]].nom);
+                                     sprintf(ch_GM,"2%+hd",_perso->perso.mag_arme[i]);
                                      break;
                             default: sprintf(affichage,"%+hd",-j);
                                      sprintf(ch,"%s",ARME[arme[i]].nom);
+                                     sprintf(ch_GM,"%+hd",_perso->perso.mag_arme[i]);
                                      break;
                         }
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),ch);
@@ -2208,9 +2221,11 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                         else
                         {
                             sprintf(affichage,"%+hd%+hd",_perso->perso.mag_arme[i],_perso->perso.arme_autre_t[i]);
+                            sprintf(ch_GM+strlen(ch_GM),"%+hd",_perso->perso.arme_autre_t[i]);
                         }
                         sprintf(aff,"bt_m_a%hu",i+1);
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),affichage);
+                        modif_xml(g_markup_dom_nom (node_GM,"TACO_SP_arme","name"),ch_GM);
                         if (_perso->perso.arme_autre_d[i]==0)
                         {
                             sprintf(affichage,"%+hd",_perso->perso.mag_arme[i]);
@@ -2236,6 +2251,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                         sprintf(affichage,"%hd",j);
                         sprintf(aff,"taco_a%hu",i+1);
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),affichage);
+                        modif_xml(g_markup_dom_nom (node_GM,"TACO_T_arme","name"),affichage);
                         taco_a=g_realloc(taco_a,(i+1)*sizeof(signed short));
                         taco_a[i]=j;
 
@@ -2250,9 +2266,15 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                         }
                         switch (_perso->perso.niv_arme[i])
                         {
-                            case 2 : sprintf(affichage,"%+hd+2",k);k+=2;break;
-                            case 3 : sprintf(affichage,"%+hd+3",k);k+=3;break;
-                            default: sprintf(affichage,"%+hd",k);break;
+                            case 2 :
+                                sprintf(affichage,"%+hd+2",k);k+=2;
+                                break;
+                            case 3 :
+                                sprintf(affichage,"%+hd+3",k);k+=3;
+                                break;
+                            default:
+                                sprintf(affichage,"%+hd",k);
+                                break;
                         }
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),affichage);
 
