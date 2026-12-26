@@ -894,23 +894,19 @@ void supprime_node(GMarkupDomNode * pere,guint i)          /* supprime la ième 
 
 GMarkupDomNode * ajoute_node(GMarkupDomNode * pere,guint i,char * texte)  /* ajoute la ième node                           */
 {                                                          /* Attention : non testé avec les textes et les commentaires    */
-    if (pere->nb_fils==0)
+    if (pere==NULL)
     {
-        i=0;
-        xml_ajoute_fin(pere,texte);                        /* si c'est le premier, on prend la fonction qui met à la fin   */
+        return NULL;
+    }
+    if (i>=pere->nb_fils)
+    {
+        return xml_ajoute_fin(pere,texte);
     }
     else
     {
         unsigned short j,k;
         guint tmp;
 
-        if (i>pere->nb_fils)
-        {                                                      /* cas anormal, mais je mets un garde fou                      */
-            i=pere->nb_fils;                                   /* ce sera le dernier élément                                  */
-        }
-        else
-        {
-        }
         tmp=pere->fils[i].item;                                /* tmp est l'indice de la nouvelle node                         */
         pere->nb_fils++;                                       /* la node mère aura un enfant de plus                          */
         pere->fils=(GMarkupDomNode *)g_realloc(pere->fils,pere->nb_fils*sizeof(GMarkupDomNode)); /* place pour le nouveau        */
@@ -941,6 +937,7 @@ GMarkupDomNode * ajoute_node(GMarkupDomNode * pere,guint i,char * texte)  /* ajo
                 /* le commentaire est avant la nouvelle node : pas besoin de changer sa place */
              }
         }
+        pere->fils[i].item=tmp;
         pere->fils[i].nom=g_strdup(texte);                     /* nom de la nouvelle node                                      */
         pere->fils[i].niveau=pere->niveau+1;                   /* niveau de la nouvelle node                                   */
         pere->fils[i].texte=NULL;
