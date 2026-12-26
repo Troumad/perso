@@ -689,17 +689,17 @@ typedef struct
 
 struct _GMarkupDomNode
 {
-  gchar *nom;
+  gchar * nom;
   guint item; /* numéro de l'item dans la liste des items du père */
   guint niveau;
   contenu * texte;/* tableau d’entrée texte */
   guint nb_texte; /* nombre d'entrées texte */
-  xml_attr *attributs; /* tableau d'attributs */
+  xml_attr * attributs; /* tableau d'attributs */
   guint nb_att; /* nombre d'attributs */
   contenu * com; /* tableau de commentaires */
   guint nb_com; /* nombre de commentaires */
-  struct _GMarkupDomNode *parent;
-  struct _GMarkupDomNode *fils;
+  struct _GMarkupDomNode * parent;
+  struct _GMarkupDomNode * fils;
   guint nb_fils; /* nombre de nodes fille */
 };
 
@@ -707,8 +707,8 @@ struct _GMarkupDomContext
 {
   guint niveau;
   guint item;
-  GMarkupDomNode *root;
-  GMarkupDomNode *current;
+  GMarkupDomNode * root;
+  GMarkupDomNode * current;
 };
 
 struct _xml_attr

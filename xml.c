@@ -121,6 +121,7 @@ void dom_print (GMarkupDomNode *root,FILE * sortie,gint pos)
   guint fils=0;
   guint com=0;
   guint i;
+  gchar passage=1;
 
   if (root != NULL)
   {
@@ -149,8 +150,10 @@ g_fprintf(sortie,">\n");
 #else
 g_fprintf(sortie,">");
 #endif
-      while (texte<root->nb_texte || fils<root->nb_fils || com<root->nb_com)
+      passage=1;
+      while ((texte<root->nb_texte || fils<root->nb_fils || com<root->nb_com) && passage==1)
       {
+        passage=0;
         if (root->nb_com>com && root->com[com].item==(texte+fils+com))
         {
 #ifdef PRESENTATION
@@ -159,6 +162,7 @@ g_fprintf(sortie,">");
             g_fprintf(sortie,"%s\n", root->com[com].texte);
             //g_print("%s\n", root->com[com].texte);
             com++;
+            passage=1;
         }
         if (root->nb_texte>texte && root->texte[texte].item==(texte+fils+com))
         {
@@ -171,12 +175,18 @@ g_fprintf(sortie,">");
             }
             //fputc('\n',sortie);
             texte++;
+            passage=1;
         }
         if (root->nb_fils>fils && root->fils[fils].item==(fils+texte+com))
         {
             dom_print (root->fils+fils,sortie,pos+1);
             fils++;
+            passage=1;
         }
+      }
+      if (passage==0)
+      {
+        printf("Node anormale, protection activée.\n");
       }
       if (root->niveau)
       {
@@ -1015,7 +1025,8 @@ signed short place_item(GMarkupDomNode * node)
 /* renvoie la position de la node dans les fils de son père, -1 si erreur */
 {
     GMarkupDomNode * parent;
-    signed short i, retour=-1;
+    signed short retour=-1;
+    guint i;
 
     if (node!=NULL && node->parent!=NULL)
     {
