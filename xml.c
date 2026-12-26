@@ -186,7 +186,7 @@ g_fprintf(sortie,">");
       }
       if (passage==0)
       {
-        printf("Node anormale, protection activée.\n");
+        printf("Node \n%s\nanormale, protection activée.\nNb com = %d, Nb texte=%d et Nb fils=%d\n",root->nom,root->nb_com,root->nb_texte,root->nb_fils);
       }
       if (root->niveau)
       {
