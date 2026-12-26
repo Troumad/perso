@@ -22,6 +22,14 @@
 #include "include.h"
 #include <string.h>
 
+typedef enum
+{
+    PERS_ERREUR_COPIE=-2,
+    PERS_IRRECUPERABLE=-1,
+    PERS_VALIDE=0,
+    PERS_RESTAURE=1
+} EtatPreparationPerso;
+
 void ouverture_liste(GtkWidget *ChildWidget , struct widgets * widgets);
 void ouvre_recent (GtkRecentChooser *chooser, gpointer          user_data);
 void nom_perso_repertoire(GtkFileChooser *chooser,  struct widgets * _widgets);
@@ -30,13 +38,6 @@ static gboolean pers_est_valide(const char *nom);
 static EtatPreparationPerso preparer_ouverture_perso(const char *nom);
 static void message_ouverture(const char *texte,GtkMessageType type);
 
-typedef enum
-{
-    PERS_ERREUR_COPIE=-2,
-    PERS_IRRECUPERABLE=-1,
-    PERS_VALIDE=0,
-    PERS_RESTAURE=1
-} EtatPreparationPerso;
 
 void ouverture(GtkWidget *ChildWidget, struct widgets * _widgets)
 {
@@ -256,7 +257,7 @@ FenetrePerso * ouvre_perso(char * _nom)
                         g_snprintf(ch,LONG,"Ni %s ni %s~ ne sont valides. Aucun fichier n'a été modifié.",nom_abs,nom_abs);
                         message_ouverture(ch,GTK_MESSAGE_ERROR);
                         g_free(nom_abs);
-                        return;
+                        return NULL;
                     case PERS_ERREUR_COPIE :
                                             g_snprintf(ch,LONG,"Restauration de %s impossible. Vérifiez les droits d'écriture et l'existence de %s.corrompu. La sauvegarde %s~ est conservée.",nom_abs,nom_abs,nom_abs);
                         message_ouverture(ch,GTK_MESSAGE_ERROR);
