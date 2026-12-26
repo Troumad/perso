@@ -684,30 +684,6 @@
 		<style:style style:name="Decoupe08_Tableau1.AO26" style:family="table-cell">
 			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#ffd7d7"/>
 		</style:style>
-		<style:style style:name="Decoupe10_Tableau1.A31" style:family="table-cell">
-			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#abb10d"/>
-		</style:style>
-		<style:style style:name="Decoupe10_Tableau1.J31" style:family="table-cell">
-			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#abb10d"/>
-		</style:style>
-		<style:style style:name="Decoupe10_Tableau1.O31" style:family="table-cell">
-			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#abb10d"/>
-		</style:style>
-		<style:style style:name="Decoupe10_Tableau1.e31" style:family="table-cell">
-			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#abb10d"/>
-		</style:style>
-		<style:style style:name="Decoupe10_Tableau1.h31" style:family="table-cell">
-			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#abb10d"/>
-		</style:style>
-		<style:style style:name="Decoupe10_Tableau1.AA31" style:family="table-cell">
-			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#abb10d"/>
-		</style:style>
-		<style:style style:name="Decoupe10_Tableau1.AD31" style:family="table-cell">
-			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#abb10d"/>
-		</style:style>
-		<style:style style:name="Decoupe10_Tableau1.AW31" style:family="table-cell">
-			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#abb10d"/>
-		</style:style>
 		<style:style style:name="Decoupe12_Tableau1.A35" style:family="table-cell">
 			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#dedce7"/>
 		</style:style>
@@ -956,9 +932,6 @@
 		</style:style>
 		<style:style style:name="Decoupe18_Tableau1.f65" style:family="table-cell">
 			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#ffd7d7"/>
-		</style:style>
-		<style:style style:name="Decoupe19_Tableau1.A68" style:family="table-cell">
-			<style:table-cell-properties style:vertical-align="middle" fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#ffffff"/>
 		</style:style>
 		<style:style style:name="Decoupe20_Tableau1.A1" style:family="table-cell">
 			<style:table-cell-properties fo:padding-left="0.191cm" fo:padding-right="0.191cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border="0.5pt solid #000000" style:writing-mode="lr-tb" fo:background-color="#d4ea6b"/>
@@ -2255,116 +2228,7 @@
 								Carrières							</text:span>
 							<text:span text:style-name="T6"/>
 						</text:p>
-			<table:table table:name="TableauDecoupe10_Carrieres" table:style-name="Tableau1">
-				<table:table-column table:style-name="Tableau1.A"/>
-				<table:table-column table:style-name="Tableau1.B"/>
-				<table:table-column table:style-name="Tableau1.C"/>
-				<table:table-column table:style-name="Tableau1.D"/>
-				<table:table-column table:style-name="Tableau1.E"/>
-				<table:table-column table:style-name="Tableau1.F"/>
-				<table:table-column table:style-name="Tableau1.G"/>
-				<table:table-column table:style-name="Tableau1.H"/>
-				<table:table-column table:style-name="Tableau1.I"/>
-				<table:table-column table:style-name="Tableau1.J"/>
-				<table:table-column table:style-name="Tableau1.K"/>
-				<table:table-column table:style-name="Tableau1.L"/>
-				<table:table-column table:style-name="Tableau1.M"/>
-				<table:table-column table:style-name="Tableau1.N"/>
-				<table:table-column table:style-name="Tableau1.O"/>
-				<table:table-column table:style-name="Tableau1.P"/>
-				<table:table-column table:style-name="Tableau1.Q"/>
-				<table:table-column table:style-name="Tableau1.R"/>
-				<table:table-column table:style-name="Tableau1.S"/>
-				<table:table-column table:style-name="Tableau1.T"/>
-				<table:table-column table:style-name="Tableau1.U"/>
-				<table:table-column table:style-name="Tableau1.V"/>
-				<table:table-column table:style-name="Tableau1.W"/>
-				<table:table-column table:style-name="Tableau1.X"/>
-				<table:table-column table:style-name="Tableau1.Y"/>
-				<table:table-column table:style-name="Tableau1.Z"/>
-				<table:table-column table:style-name="Tableau1.Y"/>
-				<table:table-column table:style-name="Tableau1.b"/>
-				<table:table-column table:style-name="Tableau1.c"/>
-				<table:table-column table:style-name="Tableau1.d"/>
-				<table:table-column table:style-name="Tableau1.e"/>
-				<table:table-column table:style-name="Tableau1.f"/>
-				<table:table-column table:style-name="Tableau1.g"/>
-				<table:table-column table:style-name="Tableau1.Q"/>
-				<table:table-column table:style-name="Tableau1.i"/>
-				<table:table-column table:style-name="Tableau1.Y"/>
-				<table:table-column table:style-name="Tableau1.k"/>
-				<table:table-column table:style-name="Tableau1.l"/>
-				<table:table-column table:style-name="Tableau1.m"/>
-				<table:table-column table:style-name="Tableau1.n"/>
-				<table:table-column table:style-name="Tableau1.o"/>
-				<table:table-column table:style-name="Tableau1.F"/>
-				<table:table-column table:style-name="Tableau1.q"/>
-				<table:table-column table:style-name="Tableau1.r"/>
-				<table:table-column table:style-name="Tableau1.s"/>
-				<table:table-column table:style-name="Tableau1.t"/>
-				<table:table-column table:style-name="Tableau1.u"/>
-				<table:table-column table:style-name="Tableau1.S"/>
-				<table:table-column table:style-name="Tableau1.w"/>
-				<table:table-column table:style-name="Tableau1.x"/>
-				<table:table-column table:style-name="Tableau1.y"/>
-				<table:table-column table:style-name="Tableau1.z"/>
-				<table:table-column table:style-name="Tableau1.AA"/>
-				<table:table-column table:style-name="Tableau1.AB"/>
-				<table:table-column table:style-name="Tableau1.AC"/>
-				<table:table-column table:style-name="Tableau1.AD"/>
-				<table:table-column table:style-name="Tableau1.B"/>
-				<table:table-column table:style-name="Tableau1.AF"/>
-				<table:table-column table:style-name="Tableau1.AG"/>
-				<table:table-column table:style-name="Tableau1.AH"/>
-				<table:table-column table:style-name="Tableau1.AI"/>
-				<table:table-column table:style-name="Tableau1.AJ"/>
-				<table:table-column table:style-name="Tableau1.AD"/>
-				<table:table-column table:style-name="Tableau1.AJ"/>
-				<table:table-column table:style-name="Tableau1.AM"/>
-				<table:table-column table:style-name="Tableau1.z"/>
-				<table:table-column table:style-name="Tableau1.AO"/>
-				<table:table-column table:style-name="Tableau1.AP"/>
-				<table:table-column table:style-name="Tableau1.AQ"/>
-				<table:table-column table:style-name="Tableau1.AR"/>
-				<table:table-column table:style-name="Tableau1.N"/>
-				<table:table-column table:style-name="Tableau1.AT"/>
-				<table:table-column table:style-name="Tableau1.AU"/>
-				<table:table-column table:style-name="Tableau1.AV"/>
-				<table:table-column table:style-name="Tableau1.AW"/>
-				<table:table-row table:style-name="Tableau1.24">
-					<table:table-cell table:style-name="Decoupe10_Tableau1.A31" table:number-columns-spanned="9" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell table:number-columns-repeated="8"/>
-					<table:table-cell table:style-name="Decoupe10_Tableau1.J31" table:number-columns-spanned="5" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell table:number-columns-repeated="4"/>
-					<table:table-cell table:style-name="Decoupe10_Tableau1.O31" table:number-columns-spanned="16" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell table:number-columns-repeated="15"/>
-					<table:table-cell table:style-name="Decoupe10_Tableau1.e31" table:number-columns-spanned="3" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell table:number-columns-repeated="2"/>
-					<table:table-cell table:style-name="Decoupe10_Tableau1.h31" table:number-columns-spanned="19" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell table:number-columns-repeated="18"/>
-					<table:table-cell table:style-name="Decoupe10_Tableau1.AA31" table:number-columns-spanned="3" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell table:number-columns-repeated="2"/>
-					<table:table-cell table:style-name="Decoupe10_Tableau1.AD31" table:number-columns-spanned="19" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-					<table:covered-table-cell table:number-columns-repeated="18"/>
-					<table:table-cell table:style-name="Decoupe10_Tableau1.AW31" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3"/>
-					</table:table-cell>
-				</table:table-row>
-			</table:table>
+			<text:p text:style-name="Standard"/>
 			<text:p text:style-name="P1" loext:marker-style-name="T3">
 							<text:span text:style-name="T3">
 								Bonus suivant la caractéristique : 15, + 1, 16 + 2, 17 + 3, 18 + 4							</text:span>
@@ -3439,91 +3303,9 @@
 								Pouvoirs donnés :							</text:span>
 							<text:span text:style-name="T11"/>
 						</text:p>
-			<table:table table:name="TableauDecoupe19_Divinite" table:style-name="Tableau1">
-				<table:table-column table:style-name="Tableau1.A"/>
-				<table:table-column table:style-name="Tableau1.B"/>
-				<table:table-column table:style-name="Tableau1.C"/>
-				<table:table-column table:style-name="Tableau1.D"/>
-				<table:table-column table:style-name="Tableau1.E"/>
-				<table:table-column table:style-name="Tableau1.F"/>
-				<table:table-column table:style-name="Tableau1.G"/>
-				<table:table-column table:style-name="Tableau1.H"/>
-				<table:table-column table:style-name="Tableau1.I"/>
-				<table:table-column table:style-name="Tableau1.J"/>
-				<table:table-column table:style-name="Tableau1.K"/>
-				<table:table-column table:style-name="Tableau1.L"/>
-				<table:table-column table:style-name="Tableau1.M"/>
-				<table:table-column table:style-name="Tableau1.N"/>
-				<table:table-column table:style-name="Tableau1.O"/>
-				<table:table-column table:style-name="Tableau1.P"/>
-				<table:table-column table:style-name="Tableau1.Q"/>
-				<table:table-column table:style-name="Tableau1.R"/>
-				<table:table-column table:style-name="Tableau1.S"/>
-				<table:table-column table:style-name="Tableau1.T"/>
-				<table:table-column table:style-name="Tableau1.U"/>
-				<table:table-column table:style-name="Tableau1.V"/>
-				<table:table-column table:style-name="Tableau1.W"/>
-				<table:table-column table:style-name="Tableau1.X"/>
-				<table:table-column table:style-name="Tableau1.Y"/>
-				<table:table-column table:style-name="Tableau1.Z"/>
-				<table:table-column table:style-name="Tableau1.Y"/>
-				<table:table-column table:style-name="Tableau1.b"/>
-				<table:table-column table:style-name="Tableau1.c"/>
-				<table:table-column table:style-name="Tableau1.d"/>
-				<table:table-column table:style-name="Tableau1.e"/>
-				<table:table-column table:style-name="Tableau1.f"/>
-				<table:table-column table:style-name="Tableau1.g"/>
-				<table:table-column table:style-name="Tableau1.Q"/>
-				<table:table-column table:style-name="Tableau1.i"/>
-				<table:table-column table:style-name="Tableau1.Y"/>
-				<table:table-column table:style-name="Tableau1.k"/>
-				<table:table-column table:style-name="Tableau1.l"/>
-				<table:table-column table:style-name="Tableau1.m"/>
-				<table:table-column table:style-name="Tableau1.n"/>
-				<table:table-column table:style-name="Tableau1.o"/>
-				<table:table-column table:style-name="Tableau1.F"/>
-				<table:table-column table:style-name="Tableau1.q"/>
-				<table:table-column table:style-name="Tableau1.r"/>
-				<table:table-column table:style-name="Tableau1.s"/>
-				<table:table-column table:style-name="Tableau1.t"/>
-				<table:table-column table:style-name="Tableau1.u"/>
-				<table:table-column table:style-name="Tableau1.S"/>
-				<table:table-column table:style-name="Tableau1.w"/>
-				<table:table-column table:style-name="Tableau1.x"/>
-				<table:table-column table:style-name="Tableau1.y"/>
-				<table:table-column table:style-name="Tableau1.z"/>
-				<table:table-column table:style-name="Tableau1.AA"/>
-				<table:table-column table:style-name="Tableau1.AB"/>
-				<table:table-column table:style-name="Tableau1.AC"/>
-				<table:table-column table:style-name="Tableau1.AD"/>
-				<table:table-column table:style-name="Tableau1.B"/>
-				<table:table-column table:style-name="Tableau1.AF"/>
-				<table:table-column table:style-name="Tableau1.AG"/>
-				<table:table-column table:style-name="Tableau1.AH"/>
-				<table:table-column table:style-name="Tableau1.AI"/>
-				<table:table-column table:style-name="Tableau1.AJ"/>
-				<table:table-column table:style-name="Tableau1.AD"/>
-				<table:table-column table:style-name="Tableau1.AJ"/>
-				<table:table-column table:style-name="Tableau1.AM"/>
-				<table:table-column table:style-name="Tableau1.z"/>
-				<table:table-column table:style-name="Tableau1.AO"/>
-				<table:table-column table:style-name="Tableau1.AP"/>
-				<table:table-column table:style-name="Tableau1.AQ"/>
-				<table:table-column table:style-name="Tableau1.AR"/>
-				<table:table-column table:style-name="Tableau1.N"/>
-				<table:table-column table:style-name="Tableau1.AT"/>
-				<table:table-column table:style-name="Tableau1.AU"/>
-				<table:table-column table:style-name="Tableau1.AV"/>
-				<table:table-column table:style-name="Tableau1.AW"/>
-				<table:table-row table:style-name="Tableau1.1">
-					<table:table-cell table:style-name="Decoupe19_Tableau1.A68" table:number-columns-spanned="75" office:value-type="string">
-						<text:p text:style-name="P5" loext:marker-style-name="T3">
+			<text:p text:style-name="P5" loext:marker-style-name="T3">
 							<text:bookmark text:name="_Hlk122370716"/>
 						</text:p>
-					</table:table-cell>
-					<table:covered-table-cell table:number-columns-repeated="74"/>
-				</table:table-row>
-			</table:table>
 			<text:p text:style-name="P1" loext:marker-style-name="T6">
 							<text:span text:style-name="T4">
 								<text:s/>
