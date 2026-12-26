@@ -34,8 +34,8 @@ void ouverture_liste(GtkWidget *ChildWidget , struct widgets * widgets);
 void ouvre_recent (GtkRecentChooser *chooser, gpointer          user_data);
 void nom_perso_repertoire(GtkFileChooser *chooser,  struct widgets * _widgets);
 unsigned short trouve_origine(GMarkupDomNode * node,char * tab,signed short version);
-static gboolean pers_est_valide(const char *nom);
-static EtatPreparationPerso preparer_ouverture_perso(const char *nom);
+static gboolean pers_est_valide(const char *nom_fichier);
+static EtatPreparationPerso preparer_ouverture_perso(const char *nom_fichier);
 static void message_ouverture(const char *texte,GtkMessageType type);
 
 
@@ -163,7 +163,7 @@ void  info_fichier(GtkFileChooser *chooser,  struct widgets * _widgets)
     (void)_widgets;
 }
 
-static gboolean pers_est_valide(const char *nom)
+static gboolean pers_est_valide(const char *nom_fichier)
 {
     GStatBuf st;
     GError *error=NULL;
@@ -171,9 +171,9 @@ static gboolean pers_est_valide(const char *nom)
     signed short index_race;
     gboolean valide=FALSE;
 
-    if (g_stat(nom,&st)!=0 || st.st_size<=0) return FALSE;
+    if (g_stat(nom_fichier,&st)!=0 || st.st_size<=0) return FALSE;
 
-    root=g_markup_dom_new(nom,&error);
+    root=g_markup_dom_new(nom_fichier,&error);
     if (root!=NULL && error==NULL)
     {
         document=g_markup_dom_node(root,"document");
@@ -194,28 +194,28 @@ static gboolean pers_est_valide(const char *nom)
     return valide;
 }
 
-static EtatPreparationPerso preparer_ouverture_perso(const char *nom)
+static EtatPreparationPerso preparer_ouverture_perso(const char *nom_fichier)
 {
     char sauvegarde[LONG],corrompu[LONG];
 
-    if (pers_est_valide(nom)) return PERS_VALIDE;
+    if (pers_est_valide(nom_fichier)) return PERS_VALIDE;
 
-    g_snprintf(sauvegarde,LONG,"%s~",nom);
+    g_snprintf(sauvegarde,LONG,"%s~",nom_fichier);
     if (!pers_est_valide(sauvegarde)) return PERS_IRRECUPERABLE;
 
-    g_snprintf(corrompu,LONG,"%s.corrompu",nom);
+    g_snprintf(corrompu,LONG,"%s.corrompu",nom_fichier);
     if (g_file_test(corrompu,G_FILE_TEST_EXISTS)) return PERS_ERREUR_COPIE;
-    if (copie_fichier(corrompu,nom)!=0) return PERS_ERREUR_COPIE;
+    if (copie_fichier(corrompu,nom_fichier)!=0) return PERS_ERREUR_COPIE;
 
-    if (copie_fichier(nom,sauvegarde)!=0)
+    if (copie_fichier(nom_fichier,sauvegarde)!=0)
     {
-        copie_fichier(nom,corrompu);
+        copie_fichier(nom_fichier,corrompu);
         return PERS_ERREUR_COPIE;
     }
 
-    if (!pers_est_valide(nom))
+    if (!pers_est_valide(nom_fichier))
     {
-        copie_fichier(nom,corrompu);
+        copie_fichier(nom_fichier,corrompu);
         return PERS_ERREUR_COPIE;
     }
 
@@ -254,7 +254,15 @@ FenetrePerso * ouvre_perso(char * _nom)
                     switch(preparer_ouverture_perso(nom_abs))
                     {
                     case PERS_IRRECUPERABLE :
-                        g_snprintf(ch,LONG,"Ni %s ni %s~ ne sont valides. Aucun fichier n'a été modifié.",nom_abs,nom_abs);
+                        g_snprintf(ch,LONG,"%s~",nom_abs);
+                        if (!g_file_test(ch,G_FILE_TEST_EXISTS))
+                        {
+                            g_snprintf(ch,LONG,"Le fichier %s est invalide et sa sauvegarde %s~ est absente. Aucun fichier n'a été modifié.",nom_abs,nom_abs);
+                        }
+                        else
+                        {
+                            g_snprintf(ch,LONG,"Ni %s ni %s~ ne sont valides. Aucun fichier n'a été modifié.",nom_abs,nom_abs);
+                        }
                         message_ouverture(ch,GTK_MESSAGE_ERROR);
                         g_free(nom_abs);
                         return NULL;
@@ -266,7 +274,13 @@ FenetrePerso * ouvre_perso(char * _nom)
                     case PERS_RESTAURE :
                         g_snprintf(ch,LONG,"%s a été restauré depuis %s~. L'ancien fichier est conservé sous %s.corrompu.",nom_abs,nom_abs,nom_abs);
                         message_ouverture(ch,GTK_MESSAGE_INFO);
+                        break;
+                    case PERS_VALIDE :
+                        break;
+                    default :
+                        break;
                     }
+                }
 
                 _perso=gestion_fenetre (NULL,nom_abs, NULL);
                 _nom=nom_abs;

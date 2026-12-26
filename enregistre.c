@@ -737,7 +737,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                 xml_ajoute_fin(node,"text:span"); /* ajout du pourcentage         */
                 node=node->fils+node->nb_fils-1;  /* accès au dernier fils        */
                 xml_ajoute_fin_attribut(node);    /* rajouter un élément attribut */
-                xml_ecrit_dernier_attribut(node,"text:style-name","T2");
+                xml_ecrit_dernier_attribut(node,"text:style-name","T2b");
                 sprintf(ch,"%02hd %%",caract[POURCENTAGE]);
                 xml_ajoute_fin_texte(node);
                 xml_ecrit_dernier_texte(node,ch);
