@@ -616,7 +616,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
     signed short _version=_perso->perso.version,vers_race;
     signed short sexe=_perso->perso.sexe;
     signed short niv,mag=0,clerc=0,bonus_init=0;
-    struct_race * race=RACE+_perso->perso.race;
+    struct_race * race=NULL;
     signed short * arme=_perso->perso.arme;
     signed short * competence=_perso->perso.competence;
     struct_classe * _classe=CLASSE;
@@ -643,6 +643,14 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
     GtkWidget *p_dialog = NULL;
     signed short * taco_a=NULL, *degat_a=NULL;
 
+    if (_perso->perso.race<0 || _perso->perso.race>=NB_RACE)
+    {
+        p_dialog=gtk_message_dialog_new(NULL,GTK_DIALOG_MODAL,GTK_MESSAGE_WARNING,GTK_BUTTONS_CLOSE,"Race absente ou invalide : on prend la première de la liste.");
+        gtk_dialog_run(GTK_DIALOG(p_dialog));
+        gtk_widget_destroy(p_dialog);
+        _perso->perso.race=0;
+    }
+    race=RACE+_perso->perso.race;
 
     if (_perso->perso.nom_fichier!=NULL)
     {

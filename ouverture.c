@@ -26,7 +26,17 @@ void ouverture_liste(GtkWidget *ChildWidget , struct widgets * widgets);
 void ouvre_recent (GtkRecentChooser *chooser, gpointer          user_data);
 void nom_perso_repertoire(GtkFileChooser *chooser,  struct widgets * _widgets);
 unsigned short trouve_origine(GMarkupDomNode * node,char * tab,signed short version);
+static gboolean pers_est_valide(const char *nom);
+static EtatPreparationPerso preparer_ouverture_perso(const char *nom);
+static void message_ouverture(const char *texte,GtkMessageType type);
 
+typedef enum
+{
+    PERS_ERREUR_COPIE=-2,
+    PERS_IRRECUPERABLE=-1,
+    PERS_VALIDE=0,
+    PERS_RESTAURE=1
+} EtatPreparationPerso;
 
 void ouverture(GtkWidget *ChildWidget, struct widgets * _widgets)
 {
@@ -152,6 +162,74 @@ void  info_fichier(GtkFileChooser *chooser,  struct widgets * _widgets)
     (void)_widgets;
 }
 
+static gboolean pers_est_valide(const char *nom)
+{
+    GStatBuf st;
+    GError *error=NULL;
+    GMarkupDomNode *root=NULL,*document,*race;
+    signed short index_race;
+    gboolean valide=FALSE;
+
+    if (g_stat(nom,&st)!=0 || st.st_size<=0) return FALSE;
+
+    root=g_markup_dom_new(nom,&error);
+    if (root!=NULL && error==NULL)
+    {
+        document=g_markup_dom_node(root,"document");
+        race=g_markup_dom_node(root,"race");
+
+        if (document!=NULL &&
+            g_markup_dom_nom(document,"perso","type")==document &&
+            g_markup_dom_node(root,"perso")!=NULL &&
+            race!=NULL && race->nb_texte>0)
+        {
+            index_race=race_entier(race->texte[0].texte);
+            valide=(index_race>=0 && index_race<NB_RACE);
+        }
+    }
+
+    if (root!=NULL) g_markup_dom_free(root);
+    if (error!=NULL) g_error_free(error);
+    return valide;
+}
+
+static EtatPreparationPerso preparer_ouverture_perso(const char *nom)
+{
+    char sauvegarde[LONG],corrompu[LONG];
+
+    if (pers_est_valide(nom)) return PERS_VALIDE;
+
+    g_snprintf(sauvegarde,LONG,"%s~",nom);
+    if (!pers_est_valide(sauvegarde)) return PERS_IRRECUPERABLE;
+
+    g_snprintf(corrompu,LONG,"%s.corrompu",nom);
+    if (g_file_test(corrompu,G_FILE_TEST_EXISTS)) return PERS_ERREUR_COPIE;
+    if (copie_fichier(corrompu,nom)!=0) return PERS_ERREUR_COPIE;
+
+    if (copie_fichier(nom,sauvegarde)!=0)
+    {
+        copie_fichier(nom,corrompu);
+        return PERS_ERREUR_COPIE;
+    }
+
+    if (!pers_est_valide(nom))
+    {
+        copie_fichier(nom,corrompu);
+        return PERS_ERREUR_COPIE;
+    }
+
+    return PERS_RESTAURE;
+}
+
+static void message_ouverture(const char *texte,GtkMessageType type)
+{
+    GtkWidget *dialog;
+
+    dialog=gtk_message_dialog_new(NULL,GTK_DIALOG_MODAL,type,GTK_BUTTONS_CLOSE,"%s",texte);
+    gtk_dialog_run(GTK_DIALOG(dialog));
+    gtk_widget_destroy(dialog);
+}
+
 FenetrePerso * ouvre_perso(char * _nom)
 {
     GMarkupDomNode * nodeo=NULL, *noded=NULL;
@@ -168,6 +246,27 @@ FenetrePerso * ouvre_perso(char * _nom)
             nom_abs=chemin_absolu(_nom);
             if (nom_abs!=NULL)
             {
+                if (g_file_test(nom_abs,G_FILE_TEST_IS_REGULAR) &&
+                    strlen(nom_abs)>5 &&
+                    compare_sans_casse(nom_abs+strlen(nom_abs)-5,".pers")==0)
+                {
+                    switch(preparer_ouverture_perso(nom_abs))
+                    {
+                    case PERS_IRRECUPERABLE :
+                        g_snprintf(ch,LONG,"Ni %s ni %s~ ne sont valides. Aucun fichier n'a été modifié.",nom_abs,nom_abs);
+                        message_ouverture(ch,GTK_MESSAGE_ERROR);
+                        g_free(nom_abs);
+                        return;
+                    case PERS_ERREUR_COPIE :
+                                            g_snprintf(ch,LONG,"Restauration de %s impossible. Vérifiez les droits d'écriture et l'existence de %s.corrompu. La sauvegarde %s~ est conservée.",nom_abs,nom_abs,nom_abs);
+                        message_ouverture(ch,GTK_MESSAGE_ERROR);
+                        g_free(nom_abs);
+                        return NULL;
+                    case PERS_RESTAURE :
+                        g_snprintf(ch,LONG,"%s a été restauré depuis %s~. L'ancien fichier est conservé sous %s.corrompu.",nom_abs,nom_abs,nom_abs);
+                        message_ouverture(ch,GTK_MESSAGE_INFO);
+                    }
+
                 _perso=gestion_fenetre (NULL,nom_abs, NULL);
                 _nom=nom_abs;
             }

@@ -523,7 +523,12 @@ GMarkupDomNode *g_markup_dom_new (const gchar *filename, GError **error)
      /* passe tout le fichier filename dans la chaîne de caractères text dont la longueur sera dans lenght */
      if (pere!=NULL && text != NULL) /* si on a récupéré le fichier */
      {
-        g_markup_parse_context_parse (markup_parse_context, text, length, error);  /* on lance le parsage du fichier xml */
+        if (!g_markup_parse_context_parse (markup_parse_context, text, length, error) ||
+            !g_markup_parse_context_end_parse (markup_parse_context, error))
+        {
+            g_markup_dom_free(pere);
+            pere=NULL;
+        }
         g_free (text), text = NULL;
      }
 
@@ -896,9 +901,8 @@ GMarkupDomNode * ajoute_node(GMarkupDomNode * pere,guint i,char * texte)  /* ajo
 {                                                          /* Attention : non testé avec les textes et les commentaires    */
     if (pere!=NULL)
     {
-        if (pere->nb_fils==0 || i>pere->nb_fils)
+        if (i>=pere->nb_fils)
         {
-            i=0;
             pere=xml_ajoute_fin(pere,texte);                        /* si c'est le premier, on prend la fonction qui met à la fin   */
         }
         else
