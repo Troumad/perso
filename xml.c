@@ -894,74 +894,76 @@ void supprime_node(GMarkupDomNode * pere,guint i)          /* supprime la ième 
 
 GMarkupDomNode * ajoute_node(GMarkupDomNode * pere,guint i,char * texte)  /* ajoute la ième node                           */
 {                                                          /* Attention : non testé avec les textes et les commentaires    */
-    if (pere->nb_fils==0)
+    if (pere!=NULL)
     {
-        i=0;
-        xml_ajoute_fin(pere,texte);                        /* si c'est le premier, on prend la fonction qui met à la fin   */
-    }
-    else
-    {
-        unsigned short j,k;
-        guint tmp;
-
-        if (i>pere->nb_fils)
-        {                                                      /* cas anormal, mais je mets un garde fou                      */
-            i=pere->nb_fils;                                   /* ce sera le dernier élément                                  */
+        if (pere->nb_fils==0 || i>pere->nb_fils)
+        {
+            i=0;
+            pere=xml_ajoute_fin(pere,texte);                        /* si c'est le premier, on prend la fonction qui met à la fin   */
         }
         else
         {
-        }
-        tmp=pere->fils[i].item;                                /* tmp est l'indice de la nouvelle node                         */
-        pere->nb_fils++;                                       /* la node mère aura un enfant de plus                          */
-        pere->fils=(GMarkupDomNode *)g_realloc(pere->fils,pere->nb_fils*sizeof(GMarkupDomNode)); /* place pour le nouveau        */
-        for(j=pere->nb_fils-1;j>i;j--)
-        {
-            pere->fils[j]=pere->fils[j-1];                     /* rapatrie le noeud suivant                                    */
-            pere->fils[j].item++;                              /* incrémenter sa place                                         */
-        }
-        for (j=0;j<pere->nb_texte;j++)                         /* parcours des textes                                          */
-        {
-            if (pere->texte[j].item>tmp)                       /* si le texte est après la nouvelle place                      */
+            unsigned short j,k;
+            guint tmp=pere->fils[i].item;
+
+            pere->nb_fils++;                                       /* la node mère aura un enfant de plus                          */
+            pere->fils=(GMarkupDomNode *)g_realloc(pere->fils,pere->nb_fils*sizeof(GMarkupDomNode)); /* place pour le nouveau        */
+            for(j=pere->nb_fils-1;j>i;j--)
             {
-                 pere->texte[j].item++;                        /* incrémenter sa place                                         */
+                pere->fils[j]=pere->fils[j-1];                     /* rapatrie le noeud suivant                                    */
+                pere->fils[j].item++;                              /* incrémenter sa place                                         */
             }
-            else
+            for (j=0;j<pere->nb_texte;j++)                         /* parcours des textes                                          */
             {
-                /* le texte est avant la nouvelle node : pas besoin de changer sa place */
+                if (pere->texte[j].item>tmp)                       /* si le texte est après la nouvelle place                      */
+                {
+                     pere->texte[j].item++;                        /* incrémenter sa place                                         */
+                }
+                else
+                {
+                    /* le texte est avant la nouvelle node : pas besoin de changer sa place */
+                }
             }
-        }
-        for (j=0;j<pere->nb_com;j++)                           /* parcours des commentaires                                    */
-        {
-             if (pere->com[j].item>tmp)                        /* si le commentaire est après la nouvelle place                */
-             {
-                  pere->com[j].item++;                         /* incrémenter sa place                                         */
-             }
-             else
-             {
-                /* le commentaire est avant la nouvelle node : pas besoin de changer sa place */
-             }
-        }
-        pere->fils[i].nom=g_strdup(texte);                     /* nom de la nouvelle node                                      */
-        pere->fils[i].niveau=pere->niveau+1;                   /* niveau de la nouvelle node                                   */
-        pere->fils[i].texte=NULL;
-        pere->fils[i].nb_texte=0;
-        pere->fils[i].attributs=NULL;
-        pere->fils[i].nb_att=0;
-        pere->fils[i].com=NULL;
-        pere->fils[i].nb_com=0;
-        pere->fils[i].parent=pere;
-        pere->fils[i].fils=NULL;
-        pere->fils[i].nb_fils=0;
-        for (k=0;k<pere->nb_fils;k++)
-        {   /* mettre à jour les fils du fils à cause du realloc                    */
-            for(j=0;j<pere->fils[k].nb_fils;j++)
+            for (j=0;j<pere->nb_com;j++)                           /* parcours des commentaires                                    */
             {
-                 pere->fils[k].fils[j].parent=pere->fils+k;
+                 if (pere->com[j].item>tmp)                        /* si le commentaire est après la nouvelle place                */
+                 {
+                      pere->com[j].item++;                         /* incrémenter sa place                                         */
+                 }
+                 else
+                 {
+                    /* le commentaire est avant la nouvelle node : pas besoin de changer sa place */
+                 }
             }
+            pere->fils[i].item=tmp;
+            pere->fils[i].nom=g_strdup(texte);                     /* nom de la nouvelle node                                      */
+            pere->fils[i].niveau=pere->niveau+1;                   /* niveau de la nouvelle node                                   */
+            pere->fils[i].texte=NULL;
+            pere->fils[i].nb_texte=0;
+            pere->fils[i].attributs=NULL;
+            pere->fils[i].nb_att=0;
+            pere->fils[i].com=NULL;
+            pere->fils[i].nb_com=0;
+            pere->fils[i].parent=pere;
+            pere->fils[i].fils=NULL;
+            pere->fils[i].nb_fils=0;
+            for (k=0;k<pere->nb_fils;k++)
+            {   /* mettre à jour les fils du fils à cause du realloc                    */
+                for(j=0;j<pere->fils[k].nb_fils;j++)
+                {
+                     pere->fils[k].fils[j].parent=pere->fils+k;
+                }
+            }
+            pere=pere->fils + i;
         }
+
+    }
+    else
+    {
+         /* évite de déréférencer un pointeur nul */
     }
 
-    return pere->fils + i;
+    return pere;
 }
 
 void xml_sup_node(GMarkupDomNode *node) /* supprime la node passée en paramètre */
