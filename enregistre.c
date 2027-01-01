@@ -2198,7 +2198,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
 
                         switch (_perso->perso.niv_arme[i])
                         {
-                            case 0 : sprintf(ch_GM,"%+hd%+hd",nm,_perso->perso.mag_arme[i]);
+                            case 0 : sprintf(ch_GM,"%+hd",_perso->perso.mag_arme[i]);
                                      sprintf(affichage,"%+hd%+hd",-j,nm);j-=nm;
                                      sprintf(ch,"%s n-m",ARME[arme[i]].nom);
                                      break;
@@ -2208,7 +2208,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                                      break;
                             case 3 : sprintf(affichage,"%+hd+3",-j);j-=3;
                                      sprintf(ch,"%s (2SP)",ARME[arme[i]].nom);
-                                     sprintf(ch_GM,"2%+hd",_perso->perso.mag_arme[i]);
+                                     sprintf(ch_GM,"3%+hd",_perso->perso.mag_arme[i]);
                                      break;
                             default: sprintf(affichage,"%+hd",-j);
                                      sprintf(ch,"%s",ARME[arme[i]].nom);
@@ -2234,6 +2234,7 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                         sprintf(aff,"bt_m_a%hu",i+1);
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),affichage);
                         modif_xml(g_markup_dom_nom (node_GM,"TACO_SP_arme","name"),ch_GM);
+
                         if (_perso->perso.arme_autre_d[i]==0)
                         {
                             sprintf(affichage,"%+hd",_perso->perso.mag_arme[i]);
@@ -2272,23 +2273,42 @@ void enregistre_perso(GtkWidget *ChildWidget, FenetrePerso * _perso)
                         {
                             k=bonus; /* seules les armes de jets doivent avoir 0 ou rien en vitesse */
                         }
+                        sprintf(affichage,"%+hd",k);
+                        modif_xml(g_markup_dom_nom (node_GM,"B_ST_arme","name"),affichage);
                         switch (_perso->perso.niv_arme[i])
                         {
                             case 2 :
                                 sprintf(affichage,"%+hd+2",k);k+=2;
+                                sprintf(ch_GM,"2%+hd",_perso->perso.mag_arme[i]);
                                 break;
                             case 3 :
                                 sprintf(affichage,"%+hd+3",k);k+=3;
+                                sprintf(ch_GM,"3%+hd",_perso->perso.mag_arme[i]);
                                 break;
                             default:
                                 sprintf(affichage,"%+hd",k);
+                                sprintf(ch_GM,"0%+hd",_perso->perso.mag_arme[i]);
                                 break;
                         }
+
+
+
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),affichage);
 
                         sprintf(aff,"bd_t_a%hu",i+1);
                         sprintf(affichage,"%+hd",k+_perso->perso.mag_arme[i]+_perso->perso.arme_autre_d[i]);
+                        if (_perso->perso.arme_autre_d[i]==0)
+                        {
+                            sprintf(affichage,"%+hd",k+_perso->perso.mag_arme[i]);
+                        }
+                        else
+                        {
+                            sprintf(affichage,"%+hd",k+_perso->perso.mag_arme[i]+_perso->perso.arme_autre_d[i]);
+                            sprintf(ch_GM+strlen(ch_GM),"%+hd",_perso->perso.arme_autre_d[i]);
+                        }
+                        modif_xml(g_markup_dom_nom (node_GM,"B_SP_arme","name"),ch_GM);
                         modif_xml(g_markup_dom_nom (ooo,aff,"name"),affichage);
+                        modif_xml(g_markup_dom_nom (node_GM,"B_T_arme","name"),affichage);
                         degat_a=g_realloc(degat_a,(i+1)*sizeof(signed short));
                         degat_a[i]=k+_perso->perso.mag_arme[i];
 
